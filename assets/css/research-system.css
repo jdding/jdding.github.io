@@ -959,7 +959,9 @@
 .program-examples p { margin: 4px 0 0; }
 .program-examples .program-paper-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
 .program-evidence { display: block; margin-top: 6px; color: var(--muted); font-size: var(--type-small); }
+.homepage .research-program-block, .homepage .contact-closing { grid-template-columns: minmax(0, 1fr); }
 .research-history { max-width: 75ch; margin: 24px 0 0; color: var(--muted); }
+.research-resource-link { margin: 10px 0 0; }
 .research-site h3.internship-directions { margin-top: 32px; }
 .program-more { border-top: 1px solid var(--line); padding: 16px 24px; }
 .program-more summary { cursor: pointer; color: var(--accent); font-weight: 650; }

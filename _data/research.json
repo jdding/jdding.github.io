@@ -20,10 +20,9 @@
   },
   "collaborations": [
     {
-      "name": "Nanjing University",
-      "location": "Nanjing, China",
+      "name": "Fudan University",
+      "location": "Shanghai, China",
       "status": "Current",
-      "focus": "Recommender systems and efficient learning",
       "period": "Ongoing collaboration"
     },
     {
@@ -32,6 +31,13 @@
       "status": "Current",
       "focus": "Recommendation and data intelligence",
       "period": "Ongoing collaboration"
+    },
+    {
+      "name": "Nanjing University",
+      "location": "Nanjing, China",
+      "status": "Past",
+      "focus": "Recommender systems and efficient learning",
+      "period": "Past collaboration"
     },
     {
       "name": "Tongji University",

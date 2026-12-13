@@ -21,17 +21,48 @@
   digest_label: Digest
   digest_note: A sole-authored WSDM 2027 Main Track paper introducing FocalSwap to test whether the latest search episode contributes to a recommendation.
   digest_sources:
-    - label: arXiv v1 · abstract and reported results
-      url: https://arxiv.org/abs/2611.06044
+    - label: arXiv v3 · abstract and reported results
+      url: https://arxiv.org/abs/2611.06044v3
   digest_blocks:
     - title: Problem
       text: Aggregate gains from search-augmented recommendation do not establish whether the latest search episode, earlier searches, or a change in the model input explains the result.
     - title: Approach
-      text: FocalSwap holds the recommendation target, candidates, pre-search history, and scorer fixed while changing the latest search slot or all search inputs. It compares neutral masking with matched observed-search replacements and measures ranking changes and reciprocal-rank differences.
+      text: FocalSwap holds the recommendation target, candidate set, each model’s recommendation-history input, and trained scorer fixed while masking or replacing the latest search episode or the full search history. It compares neutral masking with matched observed-search replacements and measures ranking changes and reciprocal-rank differences.
     - title: Public evidence
       text: Across three UniSAR checkpoints, estimates for all-search contribution depended on the control used. The primary neutral-mask and category-matched tests did not establish a positive contribution from the latest search slot for SESRec or UniSAR. These results concern the evaluated checkpoints and controls.
     - title: Takeaway
       text: Comparing masking with matched observed-search replacements helps distinguish sensitivity to the intervention from evidence that a specific search episode contributes to a recommendation.
+- id: gridbd-rec
+  title: "GridBD-Rec: Boosting Generative Sequential Recommendation by Grid-Structured Semantic IDs and Block Discrete Diffusion"
+  year: 2027
+  venue: WSDM 2027 Main Track
+  venue_short: WSDM
+  display_venue: WSDM 2027 Main Track
+  venue_type: conference
+  authors: Bingzhe Yu, Hongxu Ma, Chenghou Jin, Jiandong Ding, Jihong Guan, Shuigeng Zhou
+  topic: recommender-systems
+  selected: false
+  status: accepted
+  assigned_doi: 10.1145/3862322.3863508
+  digest_url: "/gridbd-rec/"
+  digest_label: Paper record
+  digest_note: Accepted to the WSDM 2027 Main Track.
+
+- id: lcd4ts
+  title: "Local Causal Discovery from Multivariate Time Series in the Presence of Latent Variables"
+  year: 2027
+  venue: AAAI 2027 Main Track
+  venue_short: AAAI
+  display_venue: AAAI 2027 Main Track
+  venue_type: conference
+  authors: Haocheng Zhang, Yixin Ren, Yewei Xia, Yang Wang, Jiandong Ding, Jihong Guan, Shuigeng Zhou
+  topic: data-mining
+  selected: false
+  status: accepted
+  digest_url: "/lcd4ts/"
+  digest_label: Paper record
+  digest_note: Accepted to the AAAI 2027 Main Track.
+
 - id: skillcontrast
   contribution:
     label: SkillContrast
@@ -150,6 +181,7 @@
   year: 2026
   venue: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (EMNLP '26)"
   venue_short: EMNLP
+  display_venue: EMNLP 2026 Industry Track
   authors: Wei Zhou, Tiandeng Wu, Jiandong Ding, Zhufeng Fan, Yi Cao
   preprint_date: "2026-09-04"
   topic: llm-agents
@@ -167,7 +199,7 @@
   image_width: 1600
   image_height: 894
   digest_image: true
-  selected_label: EMNLP 2026
+  selected_label: EMNLP 2026 Industry Track
   selected_summary: Uses catalog evidence to optimize search policies without model training, so query behavior can adapt to the inventory that is actually available.
   selected_evidence: '14-day online A/B test of the full system: 3.17% relative CTR lift and 38.9% fewer audited bad cases.'
   paper_url: https://aclanthology.org/2026.emnlp-industry.7/
@@ -516,7 +548,8 @@
     - title: Scope
       text: The benchmark covers a bounded set of databases and business questions. Partial similarity is useful for diagnosis, but should not be mistaken for permission to execute an incorrect business query.
   title: 'BIS: NL2SQL Service Evaluation Benchmark for Business Intelligence Scenarios'
-  year: 2025
+  year: 2024
+  citation_year: 2025
   venue: International Conference on Service-Oriented Computing (ICSOC '24), Lecture Notes in Computer Science 15405, 357-372
   venue_short: ICSOC
   venue_year: "2024"
@@ -720,6 +753,7 @@
   year: 2021
   venue: ICIS 2021 Proceedings (ICIS '21)
   venue_short: ICIS
+  display_venue: ICIS 2021 Short Paper
   authors: Lingli Wang, Yumei He, Jiandong Ding, Nina Huang, Yili Hong, Xunhua Guo, De Liu, Guoqing Chen
   topic: data-mining
   level: a

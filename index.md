@@ -11,7 +11,6 @@ classes: wide
 {% assign topics = site.data.topics | sort: "order" %}
 {% assign programs = site.data.research_programs | sort: "order" %}
 {% assign selected_papers = site.data.publications | where_exp: "item", "item.hidden != true" | where: "selected", true %}
-{% assign publications = site.data.publications | where_exp: "item", "item.hidden != true" %}
 
 <main id="main" class="research-site homepage">
   <section class="research-hero">
@@ -40,7 +39,6 @@ classes: wide
         <div class="hero-actions" aria-label="Primary actions">
           <a class="button primary" href="#research" data-scroll-ignore>Explore research</a>
           <a class="text-link" href="/publications/">Publications</a>
-          <a class="text-link" href="/collaborations/#research-intern">Research internships</a>
           <a class="mobile-selected-link" href="#selected" data-scroll-ignore>Selected papers →</a>
         </div>
       </div>
@@ -59,28 +57,12 @@ classes: wide
           <div class="program-overview">
             <h3><a class="paper-title-link" href="{{ program.url }}">{{ program.title }}</a></h3>
             <p>{{ program.summary }}</p>
-            <a class="text-link program-detail-link" href="{{ program.url }}">Research line &amp; papers →</a>
           </div>
-          <ul class="program-examples">
-            {% for paper_id in program.representative_publication_ids %}
-            {% assign paper = publications | where: "id", paper_id | first %}
-            {% if paper %}
-            <li data-publication-id="{{ paper.id }}">
-              <div class="program-paper-meta">
-                <a class="program-paper-link" href="{{ paper.digest_url }}">{{ paper.contribution.label }}</a>
-                <span class="paper-venue">{% include publication-venue.html paper=paper %}</span>
-                {% include publication-status.html paper=paper %}
-                {% if paper.contribution.author_role %}<span class="paper-context">{{ paper.contribution.author_role | escape }}</span>{% endif %}
-              </div>
-              <p>{{ paper.contribution.mechanism }} <span class="program-evidence">{{ paper.contribution.evidence }}</span></p>
-            </li>
-            {% endif %}
-            {% endfor %}
-          </ul>
         </article>
         {% endfor %}
       </div>
-      <p id="trajectory" class="research-history">My earlier work spans biological sequence analysis, weak supervision, text classification, and graph learning. Alongside recommendation and retrieval, I also study AI systems in operation, including disaggregated LLM serving, and maintain <a class="text-link" href="https://jdding.github.io/recarch/">RecArch</a>, a bilingual atlas of production recommender architectures for humans and AI agents.</p>
+      <p id="trajectory" class="research-history">My earlier work spans bioinformatics, text learning, and graph learning.</p>
+      <p class="research-resource-link"><a class="text-link" href="https://jdding.github.io/recarch/">Explore RecArch →</a> A bilingual atlas of production recommender architectures.</p>
     </div>
   </section>
 
@@ -126,11 +108,8 @@ classes: wide
       <div class="contact-closing">
         <div class="contact-intro">
           <h2>Collaboration and internships</h2>
-          <p>{{ site.data.internships.status }} at Huawei.</p>
-          <a class="text-link" href="/collaborations/#research-intern">Requirements and application →</a>
-        </div>
-        <div class="contact-actions">
-          <a href="mailto:{{ site.data.internships.email }}?subject=Research%20collaboration%20or%20internship">{{ site.data.internships.email }}</a>
+          <p>{{ site.data.internships.homepage_summary }}</p>
+          <a class="text-link" href="/collaborations/#research-intern">2027 research internships: requirements and application →</a>
         </div>
       </div>
     </div>

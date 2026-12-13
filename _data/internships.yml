@@ -1,8 +1,18 @@
 status: Recruiting student research interns
+title: 2027 Research Internships at Huawei
+homepage_summary: "I’m recruiting research interns at Huawei for 2027 in agentic recommendation, joint search and recommendation, and generative recommendation."
+intro: "I’m looking for students interested in how recommendation systems retrieve, rank, and adapt in practice. In 2027, I’m recruiting in three areas:"
+directions:
+  - title: "Agentic recommendation"
+    description: "Design agents that gather evidence, use tools, and refine recommendations as user intent becomes clearer. Evaluate when those extra steps improve the result."
+  - title: "Joint search and recommendation modeling"
+    description: "Model search queries and recommendation interactions together. Study when search context helps rank the next item, and when the two tasks are better kept separate."
+  - title: "Generative recommendation"
+    description: "Develop semantic item representations and generative retrieval models, with attention to candidate quality and how models handle changes to the catalog."
 email: dingjiandong2@huawei.com
 subject: Research Intern Application — [Name] — [Research direction]
-logistics: A minimum commitment of 6 months is required. Internships are onsite; remote work is not supported. The work location is confirmed during the initial conversation.
-preference: Applicants with papers in CCF-A conferences or journals are preferred.
+logistics: Internships are onsite and require at least six months.
+preference: Publications at CCF-A venues are a plus, not a requirement.
 email_body: |
   Hello Jiandong,
   

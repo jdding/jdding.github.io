@@ -63,6 +63,8 @@
             {% if paper.preprint_date %}<div><dt>Preprint posted</dt><dd>{{ paper.preprint_date }}</dd></div>{% endif %}
             {% if paper.acceptance_date %}<div><dt>Accepted</dt><dd>{{ paper.acceptance_date }}</dd></div>{% endif %}
             {% if paper.published_date %}<div><dt>First published</dt><dd>{{ paper.published_date }}</dd></div>{% endif %}
+            {% if paper.assigned_doi %}<div><dt>Assigned DOI</dt><dd>{{ paper.assigned_doi }}</dd></div>{% endif %}
+            {% if paper.citation_year %}<div><dt>Publisher citation year</dt><dd>{{ paper.citation_year }}</dd></div>{% endif %}
             {% if paper.venue_year and paper.venue_year != paper.year %}<div><dt>Proceedings year</dt><dd>{{ paper.year }}</dd></div>{% endif %}
           </dl>
         </section>

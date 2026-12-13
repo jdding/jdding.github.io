@@ -1,4 +1,6 @@
-{%- if include.paper.venue_type == "journal" -%}
+{%- if include.paper.display_venue -%}
+  {{- include.paper.display_venue -}}
+{%- elsif include.paper.venue_type == "journal" -%}
   {{- include.paper.venue -}}
 {%- elsif include.paper.status == "preprint" -%}
   arXiv {{ include.paper.year }}

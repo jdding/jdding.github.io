@@ -24,21 +24,19 @@ description: "Research collaboration, student research internship, invited talk,
   <section id="research-intern" class="research-section">
     <div class="research-shell">
       <div class="section-head">
-        <h2>Research internships</h2>
-        <p><strong>{{ internship.status }}.</strong> Work with me on recommendation and auditable AI retrieval at Huawei.</p>
+        <h2>{{ internship.title }}</h2>
+        <p>{{ internship.intro }}</p>
       </div>
-      <h3>Background and availability</h3>
-      <p>Solid machine-learning fundamentals and hands-on Python experience.</p>
-      <ul>
-        <li>{{ internship.logistics }}</li>
-        <li>{{ internship.preference }}</li>
-      </ul>
-      <h3>Apply by email</h3>
-      <ol>
-        <li>Choose a direction and describe one question you would like to explore.</li>
-        <li>Attach your CV and include one or two research or code links.</li>
-        <li>Include your available dates, duration (at least 6 months), days per week and ability to work onsite.</li>
+      <h3>Research directions</h3>
+      <ol class="internship-directions">
+        {% for direction in internship.directions %}
+        <li><strong>{{ direction.title }}.</strong> {{ direction.description }}</li>
+        {% endfor %}
       </ol>
+      <h3>Background and availability</h3>
+      <p>Applicants should have strong machine-learning fundamentals and hands-on Python experience. {{ internship.logistics }} {{ internship.preference }}</p>
+      <h3>Apply by email</h3>
+      <p>To apply, email <a href="mailto:{{ internship.email }}">{{ internship.email }}</a> with your CV, the direction you’re interested in, one research question you’d like to explore, and one or two links to relevant papers or code. Please include your earliest start date, how long you can stay, and how many days per week you can work onsite.</p>
       <div class="hero-actions">
         <a class="button primary" href="mailto:{{ internship.email }}?subject={{ internship.subject | uri_escape }}&amp;body={{ internship.email_body | uri_escape }}">Draft application</a>
         <a class="button secondary" href="/resources/">Explore the code</a>
@@ -49,13 +47,6 @@ description: "Research collaboration, student research internship, invited talk,
         <p><strong>Subject:</strong> {{ internship.subject }}</p>
         <pre class="application-template">{{ internship.email_body | escape }}</pre>
       </details>
-      <h3 class="internship-directions">Find a research question</h3>
-      <p>Possible starting points for a conversation; the project scope is agreed together.</p>
-      <ul>
-        <li><strong>Adaptive recommendation:</strong> how should models use stale user histories or adapt under limited computation? Explore <a href="/deltagate/">DeltaGate</a>.</li>
-        <li><strong>Semantic-ID diagnostics:</strong> what do mapping collisions and prefix structure reveal before training a generator? Explore <a href="/sidinspector/">SIDInspector</a> and <a href="/sidscope/">SIDScope</a>.</li>
-        <li><strong>Agent skill retrieval:</strong> how can retrieval distinguish similar skills with different conditions of use? Explore <a href="/skillcontrast/">SkillContrast</a>.</li>
-      </ul>
     </div>
   </section>
 
@@ -65,27 +56,41 @@ description: "Research collaboration, student research internship, invited talk,
         <h2>Institutional collaboration history</h2>
         <p>Current and past institutional collaborations.</p>
       </div>
+      {% assign ongoing_collaborations = collaborations | where: "status", "Current" %}
+      {% assign past_collaborations = collaborations | where: "status", "Past" %}
       <div class="record-list">
-        <section class="year-block">
-          <div class="year-label">Institutions</div>
+        <section class="year-block" aria-labelledby="ongoing-collaborations">
+          <h3 id="ongoing-collaborations" class="year-label">Ongoing collaborations</h3>
           <div class="record-stack">
-            {% for item in collaborations %}
+            {% for item in ongoing_collaborations %}
             <article class="record-item">
               <div>
-                <h3>{{ item.name }}</h3>
+                <h4>{{ item.name }}</h4>
                 <div class="record-meta meta-lines">
                   <span>{{ item.location }}</span>
-                  <span>{{ item.focus }}</span>
+                  {% if item.focus %}<span>{{ item.focus }}</span>{% endif %}
                 </div>
-              </div>
-              <div class="record-actions">
-                <span class="pill link">{{ item.status }}</span>
-                <span class="pill">{{ item.period }}</span>
               </div>
             </article>
             {% endfor %}
           </div>
         </section>
+        <details class="program-more" id="past-collaborations">
+          <summary>Past collaborations ({{ past_collaborations.size }})</summary>
+          <div class="record-stack">
+            {% for item in past_collaborations %}
+            <article class="record-item">
+              <div>
+                <h4>{{ item.name }}</h4>
+                <div class="record-meta meta-lines">
+                  <span>{{ item.location }}</span>
+                  {% if item.focus %}<span>{{ item.focus }}</span>{% endif %}
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </details>
       </div>
     </div>
   </section>
