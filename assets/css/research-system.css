@@ -1154,11 +1154,20 @@
   line-height: 1.5;
   border-radius: var(--radius);
 }
+.research-hero #choose-a-resource {
+  margin: 28px 0 12px;
+  font-size: 1.25rem;
+}
 .research-site .resource-picker {
   display: table;
   width: 100%;
   margin: 0 0 20px;
   table-layout: fixed;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
   color: var(--ink);
   background: var(--surface);
   font-size: var(--type-small);
@@ -1166,11 +1175,18 @@
 }
 .resource-picker :is(th, td) {
   padding: 10px clamp(6px, 2vw, 16px);
+  border: 0;
+  border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
+  text-align: left;
   vertical-align: top;
 }
-.resource-picker thead th { background: var(--surface-soft); }
+.resource-picker thead th {
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--line-strong);
+}
 .resource-picker tbody th { font-weight: 600; }
+.resource-picker tbody tr:last-child :is(th, td) { border-bottom: 0; }
 .resource-picker th:first-child { width: 27%; }
 .resource-picker th:last-child { width: 30%; }
 .research-site .resource-picker .text-link { font-size: inherit; }

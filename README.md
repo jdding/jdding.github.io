@@ -11,10 +11,12 @@
 | 页面 | 内容 |
 | --- | --- |
 | [首页](https://jdding.github.io/) | 研究主线、代表性贡献、精选论文及合作入口 |
+| 研究主线 | [自适应推荐](https://jdding.github.io/research/adaptive-recommendation/) · [可审计 AI 检索与接口](https://jdding.github.io/research/auditable-retrieval/) |
 | [论文列表](https://jdding.github.io/publications/) | 按年份整理的已发表、已录用及预印本记录 |
 | 研究主题 | [LLM Agents](https://jdding.github.io/topics/llm-agents/) · [推荐系统](https://jdding.github.io/topics/recommender-systems/) · [数据挖掘](https://jdding.github.io/topics/data-mining/) |
 | [论文详情](https://jdding.github.io/sidinspector/) | 单篇论文的书目信息、来源链接及研究摘要 |
 | [研究资源](https://jdding.github.io/resources/) | 公开代码、资源说明与快速上手指南 |
+| [RecArch](https://jdding.github.io/recarch/) | 配套的工业推荐系统架构图谱（独立仓库维护，面向人与 AI Agent） |
 | [合作与实习](https://jdding.github.io/collaborations/) | 研究实习要求、申请方式与合作信息 |
 | [专利](https://jdding.github.io/patents/) | 已公开的专利记录 |
 | [机器可读数据](https://jdding.github.io/api/) | 论文、研究主题、项目及知识图谱等 JSON 数据 |
@@ -30,6 +32,7 @@
 | `_data/research.json`、`_data/news.yml`、`_data/projects.yml`、`_data/patents.yml` | 个人资料、合作与动态、项目和专利数据 |
 | `_includes/`、`_layouts/` | 共享 Liquid 组件与页面布局 |
 | `topics/`、`api/` | 研究主题页面及构建时生成的机器可读 JSON 端点 |
+| `research/` | 两条活跃研究主线专题页（`/research/adaptive-recommendation/` 与 `/research/auditable-retrieval/`） |
 | `assets/` | 样式表与网站图片 |
 | `docs/`、`scripts/` | 维护文档、站点检查脚本与辅助资源工具 |
 | `_config.yml`、`Gemfile` | Jekyll 配置与 Ruby 依赖声明 |

@@ -161,7 +161,7 @@
   status: preprint
   paper_url: https://arxiv.org/abs/2608.18779
   paper_label: arXiv
-  code_url: https://github.com/jdding/sidscope
+  code_url: https://github.com/jdding/SIDscope
   code_label: Code
   digest_url: "/sidscope/"
   digest_label: Digest

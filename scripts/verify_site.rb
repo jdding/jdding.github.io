@@ -226,7 +226,7 @@ resources = html.call('/resources/')
 open_source = data.call('open_source')
 picker = resources.css('.resource-picker tbody tr')
 picker_links = picker.map { |row| row.at_css('th[scope="row"] a')&.[]('href') }
-check.call(picker_links == open_source.map { |resource| "##{resource['id']}" } + ['https://jdding.github.io/recarch/'], 'resource picker links out of sync')
+check.call(picker_links == open_source.map { |resource| "##{resource['id']}" } + ['https://github.com/jdding/SameCapRisk', 'https://jdding.github.io/recarch/'], 'resource picker links out of sync')
 check.call(picker.all? { |row| row.css('td').size == 2 && row.css('td').none? { |cell| cell.text.strip.empty? } }, 'resource picker needs a use and stage per row')
 open_source.each do |resource|
   start = resource.fetch('onboarding')
