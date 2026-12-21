@@ -10,7 +10,8 @@ classes: wide
 
 {% assign topics = site.data.topics | sort: "order" %}
 {% assign programs = site.data.research_programs | sort: "order" %}
-{% assign selected_papers = site.data.publications | where_exp: "item", "item.hidden != true" | where: "selected", true %}
+{% assign all_public_papers = site.data.publications | where_exp: "item", "item.hidden != true" %}
+{% assign selected_papers = all_public_papers | where: "selected", true %}
 
 <main id="main" class="research-site homepage">
   <section class="research-hero">
@@ -35,6 +36,10 @@ classes: wide
             <span>Current focus</span>
             <p>Adaptive recommendation · Auditable AI retrieval</p>
           </div>
+          <div>
+            <span>Track record</span>
+            <p>IBM · Bosch · Alibaba DAMO · Huawei <span class="fact-meta">(since 2012)</span></p>
+          </div>
         </div>
         <div class="hero-actions" aria-label="Primary actions">
           <a class="button primary" href="#research" data-scroll-ignore>Explore research</a>
@@ -53,16 +58,31 @@ classes: wide
       </div>
       <div class="research-program-stack">
         {% for program in programs %}
-        <article id="program-{{ program.id }}" class="research-program-block">
+        {% assign line_papers = all_public_papers | where: "program", program.id %}
+        {% assign line_code = line_papers | where_exp: "item", "item.code_url" %}
+        <article id="program-{{ program.id }}" class="research-program-block program-card" data-program="{{ program.id }}">
           <div class="program-overview">
             <h3><a class="paper-title-link" href="{{ program.url }}">{{ program.title }}</a></h3>
             <p>{{ program.summary }}</p>
+            <div class="program-card-foot">
+              <span class="program-metrics">{{ line_papers.size }} papers · {{ line_code.size }} code repos</span>
+              <a class="text-link" href="{{ program.url }}">Explore line →</a>
+            </div>
           </div>
         </article>
         {% endfor %}
       </div>
       <p id="trajectory" class="research-history">My earlier work spans bioinformatics, text learning, and graph learning.</p>
-      <p class="research-resource-link"><a class="text-link" href="https://jdding.github.io/recarch/">Explore RecArch →</a> A bilingual atlas of production recommender architectures.</p>
+      <div class="research-resource-link recarch-banner">
+        <div class="recarch-banner-copy">
+          <strong>RecArch · Production Recommender Architecture Atlas</strong>
+          <p>A bilingual library of industrial search, ranking, and generative recommendation architectures, built for engineers and AI agents.</p>
+        </div>
+        <div class="recarch-banner-actions">
+          <a class="text-link" href="https://jdding.github.io/recarch/">Explore RecArch →</a>
+          <a class="pill link" href="https://jdding.github.io/recarch/en/ai/">AI / llms.txt</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -80,7 +100,7 @@ classes: wide
         {% for paper in selected_papers %}
         {% assign topic = topics | where: "slug", paper.topic | first %}
         {% if paper.program %}{% assign program = programs | where: "id", paper.program | first %}{% else %}{% assign program = nil %}{% endif %}
-        <article class="paper-card">
+        <article class="paper-card" data-program="{{ paper.program | default: 'other' }}">
           <div class="paper-body">
             <div class="paper-meta">
               <span class="paper-venue">{% include publication-venue.html paper=paper %}</span>

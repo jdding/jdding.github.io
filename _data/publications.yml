@@ -544,6 +544,7 @@
   digest_image: true
   selected_label: AAAI 2026
   selected_summary: Uses a kernel-based invariance regularizer across video-duration groups to reduce duration confounding in counterfactual watch-time prediction.
+  selected_evidence: 'Evaluated on public benchmarks and a large-scale production dataset against duration-bias baselines (no numeric metrics in public abstract).'
   digest_url: "/aaai-difl/"
   digest_label: Digest
   doi_url: https://doi.org/10.1609/aaai.v40i17.38518
@@ -574,6 +575,7 @@
   digest_image: true
   selected_label: WSDM 2026
   selected_summary: Uses a hashtable neighborhood memory to supply short-term co-occurrence and relative-position signals to dynamic retrieval at low additional cost.
+  selected_evidence: 'Evaluated across multiple datasets on mainstream retrieval models with minimal overhead (no numeric metrics in public abstract).'
   paper_url: https://dl.acm.org/doi/epdf/10.1145/3773966.3778006
   paper_label: PDF
   digest_url: "/rpe4rec/"

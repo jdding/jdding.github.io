@@ -53,7 +53,7 @@
         <section class="digest-block">
           <h2>Bibliographic details</h2>
           <dl class="digest-record">
-            <div><dt>Authors</dt><dd>{{ paper.authors }}</dd></div>
+            <div><dt>Authors</dt><dd>{% include author-list.html authors=paper.authors %}</dd></div>
             <div><dt>Venue</dt><dd>{% include publication-venue.html paper=paper %}</dd></div>
             {% if paper.volume %}<div><dt>Volume / issue</dt><dd>{{ paper.volume }}{% if paper.issue %}({{ paper.issue }}){% endif %}{% if paper.pages %}, pp. {{ paper.pages }}{% endif %}</dd></div>{% endif %}
             {% if paper.issue_date %}<div><dt>Issue date</dt><dd>{{ paper.issue_date }} (assigned issue; online publication date not recorded here)</dd></div>{% endif %}

@@ -120,9 +120,9 @@
                 <div>
                   <h3><a class="record-title-link" href="{{ paper.digest_url }}">{{ paper.title }}</a></h3>
                   <div class="record-meta meta-lines">
-                    <span>{{ paper.authors | replace: "Jiandong Ding", "<strong>Jiandong Ding</strong>" }}</span>
+                    <span class="record-authors">{% include author-list.html authors=paper.authors %}</span>
                     <span class="record-venue">
-                      <span>{% include publication-venue.html paper=paper %}</span>
+                      <span class="venue-name">{% include publication-venue.html paper=paper %}</span>
                       {% include publication-status.html paper=paper %}
                     </span>
                     {% if paper.digest_note %}<span>{{ paper.digest_note }}</span>{% endif %}
@@ -161,9 +161,9 @@
                 <div>
                   <h3><a class="record-title-link" href="{{ paper.digest_url }}">{{ paper.title }}</a></h3>
                   <div class="record-meta meta-lines">
-                    <span>{{ paper.authors | replace: "Jiandong Ding", "<strong>Jiandong Ding</strong>" }}</span>
+                    <span class="record-authors">{% include author-list.html authors=paper.authors %}</span>
                     <span class="record-venue">
-                      <span>{% include publication-venue.html paper=paper %}</span>
+                      <span class="venue-name">{% include publication-venue.html paper=paper %}</span>
                       {% include publication-status.html paper=paper %}
                     </span>
                     {% if paper.digest_note %}<span>{{ paper.digest_note }}</span>{% endif %}
