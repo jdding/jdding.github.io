@@ -48,6 +48,68 @@
   digest_label: Paper record
   digest_note: Accepted to the WSDM 2027 Main Track.
 
+- id: onhc
+  title: "Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation"
+  year: 2027
+  venue: Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining
+  venue_short: WSDM
+  display_venue: WSDM 2027 Short Paper
+  venue_type: conference
+  authors: Jiandong Ding
+  topic: recommender-systems
+  program: adaptive-recommendation
+  selected: false
+  status: accepted
+  acceptance_reported_date: "2026-12-20"
+  code_url: https://github.com/jdding/old-histories-new-catalogs
+  code_label: Code
+  digest_url: "/onhc/"
+  digest_label: Digest
+  digest_note: Diagnoses whether reweighting existing recommendation signals can bring a returning shopper’s next purchase into the top results.
+  digest_sources:
+    - label: Public results and reproduction guide
+      url: https://github.com/jdding/old-histories-new-catalogs#key-findings
+  digest_blocks:
+    - title: Problem
+      text: When a shopper returns after a long gap, their first purchase may fall outside the top results. The catalog and purchase history can change how much a ranking model can recover by adjusting its weights.
+    - title: Approach
+      text: The audit compares each purchased item with candidates on centroid similarity to the user’s old purchases, density similarity to those purchases, and popularity. If ten candidates match or exceed the purchase on every signal and beat it on at least one, any scorer strictly increasing in those signals ranks the purchase outside the top ten.
+    - title: Public evidence
+      text: Across three offline H&M windows, 91.91–93.80% of first purchases after at least a year of inactivity met this condition with a fixed catalog and popularity measured before the shopper returned.
+    - title: Takeaway
+      text: The test identifies cases where recovering the purchase requires a change to the signals, candidate set, or scoring rule. For the remaining cases, it leaves open whether a single set of weights will improve ranking on held-out shoppers.
+
+- id: onsetcheck
+  title: "When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions"
+  year: 2027
+  venue: Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining
+  venue_short: WSDM
+  display_venue: WSDM 2027 Short Paper
+  venue_type: conference
+  authors: Jiandong Ding
+  topic: recommender-systems
+  program: auditable-retrieval
+  selected: false
+  status: accepted
+  acceptance_reported_date: "2026-12-20"
+  code_url: https://github.com/jdding/onsetprediction
+  code_label: Code
+  digest_url: "/onsetcheck/"
+  digest_label: Digest
+  digest_note: Audits whether the apparent accuracy of search-onset prediction depends on historical outcomes that are still pending at prediction time.
+  digest_sources:
+    - label: Public results and reproduction guide
+      url: https://github.com/jdding/onsetprediction#results
+  digest_blocks:
+    - title: Problem
+      text: A prior feed impression may already be in a user’s history while its search outcome is still unknown. An offline model can inadvertently use a later search both as historical evidence and as the event it is supposed to predict.
+    - title: Approach
+      text: The audit holds the historical impressions and their order fixed. One evaluation supplies the final labels at impression time. The other exposes each label only once its outcome is observable.
+    - title: Public evidence
+      text: On dense Qilin test impressions, the neural point process scored 0.571 average precision with early label access and 0.252 when labels were delayed until they resolved. The timing baseline scored 0.302, and the ranking reversed in all three seeds. At Qilin session starts, the retained labels had already resolved and the tested tree model produced identical scores under both rules.
+    - title: Takeaway
+      text: Search-onset evaluations need to check when historical outcomes become observable, even when every historical impression predates the prediction.
+
 - id: lcd4ts
   title: "Local Causal Discovery from Multivariate Time Series in the Presence of Latent Variables"
   year: 2027

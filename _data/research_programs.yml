@@ -13,8 +13,8 @@
     - id: reactivation-and-sequences
       title: User reactivation and structured sequence modeling
       summary: Adapting to returning users with stale histories and modeling hierarchical preference structure beyond flat interaction logs.
-      reading_order: Start with DeltaGate for zero-observation reactivation on a frozen backbone, then read HPGR for session-aware generative ranking.
-      publication_ids: [deltagate, hpgr]
+      reading_order: Start with DeltaGate for zero-observation reactivation on a frozen backbone and Old Histories, New Catalogs for the limits of reweighting stale signals. Then read HPGR for session-aware generative ranking.
+      publication_ids: [deltagate, onhc, hpgr]
     - id: dynamic-retrieval-and-graphs
       title: Dynamic retrieval and incremental graph refresh
       summary: Keeping short-term co-occurrence signals and billion-scale heterogeneous graphs fresh under cold-start and evolving interactions.
@@ -69,9 +69,9 @@
   subtracks:
     - id: search-rec-attribution
       title: Search–recommendation interaction and attribution
-      summary: Testing whether search-augmented recommenders actually rely on the latest search episode rather than earlier history or input perturbations.
-      reading_order: Start with FocalSwap to see how neutral masking and matched observed-search replacements separate real attribution from intervention sensitivity.
-      publication_ids: [focalswap]
+      summary: Testing what search behavior contributes to recommendation rankings and when past search outcomes become valid inputs to a feed prediction.
+      reading_order: Start with FocalSwap for controlled tests of the latest search episode, then read OnsetCheck for an audit of historical label availability at prediction time.
+      publication_ids: [focalswap, onsetcheck]
     - id: semantic-id-diagnostics
       title: Semantic-ID interface diagnostics
       summary: Auditing exported item-to-code mappings for capacity, aliasing, prefix alignment, candidate exposure, and generator reuse after mapping refresh.
