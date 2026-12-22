@@ -71,12 +71,17 @@
   selected: false
   status: accepted
   acceptance_reported_date: "2026-12-20"
+  preprint_date: "2026-12-21"
+  paper_url: https://arxiv.org/abs/2612.34130
+  paper_label: arXiv
   code_url: https://github.com/jdding/old-histories-new-catalogs
   code_label: Code
   digest_url: "/onhc/"
   digest_label: Digest
   digest_note: Diagnoses whether reweighting existing recommendation signals can bring a returning shopper’s next purchase into the top results.
   digest_sources:
+    - label: arXiv v1 · abstract and reported results
+      url: https://arxiv.org/abs/2612.34130v1
     - label: Public results and reproduction guide
       url: https://github.com/jdding/old-histories-new-catalogs#key-findings
   digest_blocks:
@@ -103,12 +108,17 @@
   selected: false
   status: accepted
   acceptance_reported_date: "2026-12-20"
+  preprint_date: "2026-12-21"
+  paper_url: https://arxiv.org/abs/2612.33828
+  paper_label: arXiv
   code_url: https://github.com/jdding/onsetprediction
   code_label: Code
   digest_url: "/onsetcheck/"
   digest_label: Digest
   digest_note: Audits whether the apparent accuracy of search-onset prediction depends on historical outcomes that are still pending at prediction time.
   digest_sources:
+    - label: arXiv v1 · abstract and reported results
+      url: https://arxiv.org/abs/2612.33828v1
     - label: Public results and reproduction guide
       url: https://github.com/jdding/onsetprediction#results
   digest_blocks:
