@@ -29,6 +29,12 @@ end
 html = lambda { |url| Nokogiri::HTML(File.read(File.join(SITE, url.sub(%r{^/}, ''), 'index.html'))) }
 check.call(papers.map { |p| p['id'] }.uniq.size == papers.size, 'duplicate publication IDs')
 check.call(papers.select { |p| p['selected'] }.map { |p| p['id'] } == selected, 'selected membership or order changed')
+papers.group_by { |p| p['year'] }.each do |year, group|
+  acc_dates = group.map { |p| p['acceptance_date'] || p['acceptance_reported_date'] }.compact
+  check.call(acc_dates == acc_dates.sort.reverse, "#{year}: accepted papers are not in reverse acceptance-date order #{acc_dates.inspect}")
+  pre_dates = group.select { |p| p['status'] == 'preprint' }.map { |p| p['preprint_date'] }.compact
+  check.call(pre_dates == pre_dates.sort.reverse, "#{year}: preprints are not in reverse preprint-date order #{pre_dates.inspect}")
+end
 tkde = by_id.fetch('dygraph')
 check.call(tkde['status'] == 'published' && tkde['issue_date'] == '2026-11', 'TKDE must reflect its released November issue')
 papers.each do |p|
