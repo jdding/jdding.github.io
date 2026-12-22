@@ -22,6 +22,11 @@
   code_label: Code
   digest_url: "/focalswap/"
   digest_label: Digest
+  image: "/assets/images/FocalSwap.png"
+  image_webp: "/assets/images/FocalSwap.webp"
+  image_width: 1600
+  image_height: 900
+  digest_image: true
   digest_note: A sole-authored WSDM 2027 Main Track paper introducing FocalSwap to test whether the latest search episode contributes to a recommendation.
   digest_sources:
     - label: arXiv v3 · abstract and reported results
@@ -183,7 +188,7 @@
   topic: recommender-systems
   program: adaptive-recommendation
   level: a
-  selected: false
+  selected: true
   status: published
   published_date: "2026-11-13"
   volume: "44"
@@ -193,10 +198,14 @@
   digest_sources:
     - label: ACM journal publication · formal record and abstract
       url: https://doi.org/10.1145/3856798
-  image: "/assets/images/TOIS2026.png"
+  image: "/assets/images/Mult-BiW.png"
+  image_webp: "/assets/images/Mult-BiW.webp"
+  image_width: 1600
+  image_height: 900
   digest_image: true
   selected_label: ACM Transactions on Information Systems (TOIS)
   selected_summary: Global listwise learning with progressive bi-weighting to mitigate popularity bias in recommendation.
+  selected_evidence: 'Evaluated on real-world recommendation datasets against debiasing baselines (journal abstract reports no numeric metrics).'
   paper_url: https://doi.org/10.1145/3856798
   paper_label: Publisher
   digest_url: "/tois-popularity-bias/"
@@ -552,7 +561,7 @@
   topic: recommender-systems
   program: adaptive-recommendation
   level: a
-  selected: true
+  selected: false
   status: published
   image: "/assets/images/Invariant-Feature-Learning.webp"
   image_width: 800

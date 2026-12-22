@@ -19,7 +19,7 @@ papers = data.call('publications').reject { |p| p['hidden'] }
 by_id = papers.to_h { |p| [p['id'], p] }
 programs = data.call('research_programs')
 program_ids = programs.map { |p| p['id'] }
-selected = %w[focalswap igpo-ai-search deltagate hpgr invariant-feature-learning pd-serve]
+selected = %w[focalswap tois-popularity-bias igpo-ai-search deltagate hpgr pd-serve]
 expected_date = lambda do |p|
   case p['status']
   when 'published' then (p['published_date'] || p['issue_date'] || p['year']).to_s
