@@ -4,19 +4,24 @@ author_profile: false
 title: "Patents"
 permalink: /patents/
 classes: wide
-description: "Patents by Jiandong Ding spanning recommendation, interactive media, mobility intelligence, data platforms, and sequence analysis."
+description: "Granted patents by Jiandong Ding spanning mobility intelligence, data platforms, interactive media, bioinformatics, and applied predictive systems."
 ---
 
 {% assign patents = site.data.patents | where: "status", "Granted" %}
 {% assign first_inventor = patents | where: "role", "First Inventor" %}
-{% assign jurisdictions = patents | map: "jurisdiction" | uniq %}
+{% assign jurisdictions = patents | map: "jurisdiction" | uniq | sort %}
+{% assign mobility_count = patents | where: "area", "Mobility and spatial intelligence" | size %}
+{% assign platform_count = patents | where: "area", "Data and platform systems" | size %}
+{% assign media_count = patents | where: "area", "Interactive media and content generation" | size %}
+{% assign bio_count = patents | where: "area", "Bioinformatics" | size %}
+{% assign other_count = patents.size | minus: mobility_count | minus: platform_count | minus: media_count | minus: bio_count %}
 
 <div class="research-site">
   <section class="research-hero">
     <div class="research-shell hero-layout">
       <div>
         <h1>Patents</h1>
-        <p class="lede">Granted patents across interactive media, mobility intelligence, data platforms, user modeling, and earlier sequence-analysis work.</p>
+        <p class="lede">Granted patents across mobility and spatial intelligence, data platforms, interactive media, bioinformatics, and applied predictive systems.</p>
         <div class="hero-actions">
           <a class="button primary" href="#patent-record">View records</a>
         </div>
@@ -24,7 +29,7 @@ description: "Patents by Jiandong Ding spanning recommendation, interactive medi
       <aside class="summary-board" aria-label="Patent summary">
         <div class="summary-row"><strong>{{ patents.size }}</strong><span>granted patents</span></div>
         <div class="summary-row"><strong>{{ first_inventor.size }}</strong><span>as first inventor</span></div>
-        <div class="summary-row"><strong>{{ jurisdictions.size }}</strong><span>jurisdictions (CN, US, DE)</span></div>
+        <div class="summary-row"><strong>{{ jurisdictions.size }}</strong><span>jurisdictions ({{ jurisdictions | join: ", " }})</span></div>
       </aside>
     </div>
   </section>
@@ -33,14 +38,14 @@ description: "Patents by Jiandong Ding spanning recommendation, interactive medi
     <div class="research-shell">
       <div class="section-head">
         <h2>Applied areas</h2>
-        <p>The records fall into five applied areas, from current industrial AI systems to earlier sequence-analysis work.</p>
+        <p>The {{ patents.size }} granted patents span five applied areas, from industrial mobility, platform, and media systems to earlier bioinformatics work.</p>
       </div>
       <div class="topic-overview">
-        <article class="topic-card"><h3>User modeling and applied systems</h3><p>Resource-gap prediction models and applied control systems in industrial platforms.</p></article>
-        <article class="topic-card"><h3>Interactive media</h3><p>Virtual streaming, live broadcast interaction, sound effects, video preview, and content generation.</p></article>
-        <article class="topic-card"><h3>Mobility and spatial intelligence</h3><p>Road networks, traffic analysis, spatial-region modeling, route search, and trip-mode recommendation.</p></article>
-        <article class="topic-card"><h3>Data and platform systems</h3><p>ETL processing, service registration, resource allocation, data visualization, and test-data expansion.</p></article>
-        <article class="topic-card"><h3>Bioinformatics and sequence analysis</h3><p>Gene sequence management, genome compression, and protein-sequence analysis.</p></article>
+        <article class="topic-card"><h3>Mobility and spatial intelligence ({{ mobility_count }})</h3><p>Road network generation, traffic analysis, spatial object identification, region clustering, trajectory reconstruction, and candidate path search.</p></article>
+        <article class="topic-card"><h3>Data and platform systems ({{ platform_count }})</h3><p>Service registration, ETL task processing, resource allocation, test-data expansion, and power-network topology detection.</p></article>
+        <article class="topic-card"><h3>Interactive media and content generation ({{ media_count }})</h3><p>Virtual streaming management, virtual anchor behavior control, video preview animation, and text creation.</p></article>
+        <article class="topic-card"><h3>Bioinformatics and sequence analysis ({{ bio_count }})</h3><p>Genome compression and decompression, gene-order management, and protein-sequence property analysis.</p></article>
+        <article class="topic-card"><h3>Predictive and control systems ({{ other_count }})</h3><p>Resource-gap prediction modeling and applied control devices for industrial platforms.</p></article>
       </div>
     </div>
   </section>
@@ -61,7 +66,7 @@ description: "Patents by Jiandong Ding spanning recommendation, interactive medi
                 <div class="patent-meta meta-lines">
                   <span><a href="{{ patent.source_url }}">{{ patent.number }}</a></span>
                   <span>{{ patent.inventors }}</span>
-                  <span>{{ patent.year }} / {{ patent.area }}</span>
+                  <span>Granted {{ patent.grant_date }} · {{ patent.area }}</span>
                 </div>
               </div>
               <div class="patent-tags">

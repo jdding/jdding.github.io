@@ -37,7 +37,7 @@ sitemap: false
         </article>
         <article class="topic-card">
           <h3>Patents</h3>
-          <p>The <a href="/patents/">patents page</a> lists 56 records across recommendation, media interaction, data systems, mobility intelligence, and sequence analysis.</p>
+          <p>The <a href="/patents/">patents page</a> lists {{ site.data.patents | where: "status", "Granted" | size }} granted patents across mobility intelligence, data platforms, interactive media, bioinformatics, and applied predictive systems.</p>
         </article>
       </div>
     </div>

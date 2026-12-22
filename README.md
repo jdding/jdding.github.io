@@ -18,7 +18,7 @@
 | [研究资源](https://jdding.github.io/resources/) | 公开代码、资源说明与快速上手指南 |
 | [RecArch](https://jdding.github.io/recarch/) | 配套的工业推荐系统架构图谱（独立仓库维护，面向人与 AI Agent） |
 | [合作与实习](https://jdding.github.io/collaborations/) | 研究实习要求、申请方式与合作信息 |
-| [专利](https://jdding.github.io/patents/) | 已公开的专利记录 |
+| [专利](https://jdding.github.io/patents/) | 已授权专利记录（CN / US / DE） |
 | [机器可读数据](https://jdding.github.io/api/) | 论文、研究主题、项目及知识图谱等 JSON 数据 |
 
 ## 仓库结构
