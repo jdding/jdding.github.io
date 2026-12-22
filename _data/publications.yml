@@ -62,6 +62,7 @@
   year: 2027
   venue: Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining
   venue_short: WSDM
+  ccf_rank: CCF-B
   display_venue: WSDM 2027 Short Paper
   venue_type: conference
   authors: Jiandong Ding
@@ -93,6 +94,7 @@
   year: 2027
   venue: Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining
   venue_short: WSDM
+  ccf_rank: CCF-B
   display_venue: WSDM 2027 Short Paper
   venue_type: conference
   authors: Jiandong Ding
@@ -260,6 +262,7 @@
   year: 2026
   venue: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (EMNLP '26)"
   venue_short: EMNLP
+  ccf_rank: CCF-B
   display_venue: EMNLP 2026 Industry Track
   authors: Wei Zhou, Tiandeng Wu, Jiandong Ding, Zhufeng Fan, Yi Cao
   preprint_date: "2026-09-04"
