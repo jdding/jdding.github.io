@@ -1154,6 +1154,28 @@ a.meta-topic:hover {
 .status-published { background: #e4eee7; color: #254d38; }
 .status-accepted { background: #e4edf9; color: #174482; }
 .status-preprint { background: #e8ece9; color: #45544a; }
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.rank-ccf {
+  border-color: rgba(23, 33, 38, 0.24);
+  background: #f6f7f5;
+  color: var(--ink);
+}
+.rank-cas {
+  border-color: rgba(33, 87, 74, 0.28);
+  background: rgba(33, 87, 74, 0.06);
+  color: #21574a;
+}
 .record-venue { gap: 4px 8px; }
 .publication-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; margin: 20px 0 0; }
 .publication-filters label { display: grid; gap: 3px; min-width: 0; font-size: var(--type-small); font-weight: 650; }
@@ -1177,7 +1199,7 @@ a.meta-topic:hover {
   justify-items: center;
   align-content: end;
   gap: 3px;
-  min-width: 58px;
+  min-width: 64px;
   padding: 7px 10px 6px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -1188,29 +1210,19 @@ a.meta-topic:hover {
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 .year-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
-.year-bar {
-  position: relative;
-  display: block;
-  width: 22px;
-  height: 22px;
-  border-bottom: 1px solid var(--line-strong);
-}
-.year-bar::after {
-  content: "";
-  position: absolute;
-  inset: auto 4px 0 4px;
-  height: max(3px, var(--bar, 0%));
-  border-radius: 2px 2px 0 0;
-  background: var(--accent);
-  opacity: 0.78;
-}
-.year-chip:hover .year-bar::after { opacity: 1; }
+.year-scale-svg { display: block; color: var(--muted); overflow: visible; }
+.year-scale-svg .scale-line { stroke: currentColor; stroke-opacity: 0.34; stroke-width: 0.9; }
+.year-scale-svg .scale-note { fill: var(--accent); }
+.year-scale-svg .scale-stem { stroke: var(--accent); stroke-width: 1.25; stroke-linecap: round; }
 .year-chip-num { color: var(--accent); font-family: var(--font-mono); font-size: var(--type-small); font-weight: 700; line-height: 1.1; }
-.year-chip-count { color: var(--muted); font-family: var(--font-mono); font-size: var(--type-micro); line-height: 1; }
+.year-chip-ganzhi { color: var(--muted); font-family: var(--font-body); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; line-height: 1.1; }
 .research-site h2.year-label {
   position: sticky;
   top: 76px;
   align-self: start;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
   margin: 0;
   color: var(--accent);
   font-family: var(--font-mono);
@@ -1219,13 +1231,9 @@ a.meta-topic:hover {
   font-variant-numeric: tabular-nums;
   border-right: 0;
 }
-.year-label .year-count {
-  display: block;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: var(--type-micro);
-  font-weight: 500;
-}
+.year-heading-text { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; }
+.year-ganzhi { color: var(--muted); font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; }
+.year-label-scale { display: block; }
 .digest-page .research-hero { padding-bottom: 24px; }
 .digest-page .research-section { padding-top: 12px; }
 .digest-sources { margin: 0; padding-inline-start: 20px; }
@@ -1370,13 +1378,11 @@ a.meta-topic:hover {
   }
 
   .research-site h2.year-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     position: static;
-  }
-
-  .year-label .year-count {
-    display: inline;
-    margin-top: 0;
-    margin-left: 8px;
   }
 
   .year-block > .record-stack {

@@ -1,0 +1,24 @@
+{%- assign c = include.count | plus: 0 -%}
+{%- if c <= 1 -%}{%- assign note_y = 21 -%}
+{%- elsif c == 2 -%}{%- assign note_y = 19 -%}
+{%- elsif c == 3 -%}{%- assign note_y = 17 -%}
+{%- elsif c == 4 -%}{%- assign note_y = 15 -%}
+{%- elsif c == 5 -%}{%- assign note_y = 13 -%}
+{%- elsif c <= 7 -%}{%- assign note_y = 11 -%}
+{%- elsif c <= 10 -%}{%- assign note_y = 9 -%}
+{%- elsif c == 11 -%}{%- assign note_y = 7 -%}
+{%- else -%}{%- assign note_y = 5 -%}
+{%- endif -%}
+<svg class="year-scale-svg" viewBox="0 0 34 26" width="34" height="26" aria-hidden="true" focusable="false">
+  <line class="scale-line" x1="2" y1="5" x2="32" y2="5" />
+  <line class="scale-line" x1="2" y1="9" x2="32" y2="9" />
+  <line class="scale-line" x1="2" y1="13" x2="32" y2="13" />
+  <line class="scale-line" x1="2" y1="17" x2="32" y2="17" />
+  <line class="scale-line" x1="2" y1="21" x2="32" y2="21" />
+  {%- if note_y > 13 -%}
+  <line class="scale-stem" x1="20" y1="{{ note_y | minus: 1 }}" x2="20" y2="{{ note_y | minus: 10 }}" />
+  {%- else -%}
+  <line class="scale-stem" x1="14" y1="{{ note_y | plus: 1 }}" x2="14" y2="{{ note_y | plus: 10 }}" />
+  {%- endif -%}
+  <ellipse class="scale-note" cx="17" cy="{{ note_y }}" rx="3.3" ry="2.3" transform="rotate(-18 17 {{ note_y }})" />
+</svg>

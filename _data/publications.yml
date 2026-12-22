@@ -4,6 +4,7 @@
   year: 2027
   venue: Proceedings of the ACM International Conference on Web Search and Data Mining (WSDM '27)
   venue_short: WSDM
+  ccf_rank: CCF-B
   venue_type: conference
   authors: Jiandong Ding
   topic: recommender-systems
@@ -37,6 +38,7 @@
   year: 2027
   venue: WSDM 2027 Main Track
   venue_short: WSDM
+  ccf_rank: CCF-B
   display_venue: WSDM 2027 Main Track
   venue_type: conference
   authors: Bingzhe Yu, Hongxu Ma, Chenghou Jin, Jiandong Ding, Jihong Guan, Shuigeng Zhou
@@ -115,6 +117,7 @@
   year: 2027
   venue: AAAI 2027 Main Track
   venue_short: AAAI
+  ccf_rank: CCF-A
   display_venue: AAAI 2027 Main Track
   venue_type: conference
   authors: Haocheng Zhang, Yixin Ren, Yewei Xia, Yang Wang, Jiandong Ding, Jihong Guan, Shuigeng Zhou
@@ -168,6 +171,9 @@
   year: 2026
   venue: ACM Transactions on Information Systems (TOIS)
   venue_short: TOIS
+  ccf_rank: CCF-A
+  cas_tier: CAS Q2
+  cas_detail: "CAS 2025 Q2 (Computer Science; Information Systems Q1)"
   venue_type: journal
   authors: Tianyu Zhu, Jiandong Ding, Yansong Shi, Guoqing Chen, Jian-Yun Nie
   preprint_date: "2026-09-28"
@@ -285,6 +291,9 @@
   year: 2026
   venue: IEEE Transactions on Knowledge and Data Engineering (TKDE)
   venue_short: TKDE
+  ccf_rank: CCF-A
+  cas_tier: CAS Q1 Top
+  cas_detail: "CAS 2025 Q1 Top (Computer Science)"
   venue_type: journal
   authors: Mabiao Long, Jiaxi Liu, Yufeng Li, Kefan Wang, Yi Cao, Jiandong Ding, Hao Xiong, Junchi Yan
   topic: recommender-systems
@@ -323,6 +332,7 @@
   year: 2026
   venue: Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM '26)
   venue_short: CIKM
+  ccf_rank: CCF-B
   authors: Fuyuan Liu, Tiandeng Wu, Yaqun Fang, Wei Zhou, Zehao Zhou, Wenping Chen, Qishun Mei, Jiaxin Zhou, Heng Chang, Yi Cao, Jiandong Ding
   preprint_date: "2026-09-04"
   topic: recommender-systems
@@ -371,6 +381,7 @@
   year: 2026
   venue: Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM '26)
   venue_short: CIKM
+  ccf_rank: CCF-B
   authors: Jiandong Ding, Heng Chang, Huijie Qin, Tianying Liu
   preprint_date: "2026-06-09"
   program: auditable-retrieval
@@ -417,6 +428,7 @@
   year: 2026
   venue: Proceedings of the 20th ACM Conference on Recommender Systems (RecSys '26)
   venue_short: RecSys
+  ccf_rank: CCF-B
   authors: Jiandong Ding, Tianying Liu, Fuyuan Liu, Huijie Qin, Tiandeng Wu
   published_date: "2026-09-27"
   topic: recommender-systems
@@ -499,6 +511,7 @@
   year: 2026
   venue: Proceedings of the ACM Web Conference (WWW '26)
   venue_short: WWW
+  ccf_rank: CCF-A
   authors: Zerui Chen, Heng Chang, Tianying Liu, Chuantian Zhou, Yi Cao, Jiandong Ding, Ming Liu, Bing Qin
   topic: recommender-systems
   program: adaptive-recommendation
@@ -532,6 +545,7 @@
   year: 2026
   venue: Proceedings of the AAAI Conference on Artificial Intelligence (AAAI '26)
   venue_short: AAAI
+  ccf_rank: CCF-A
   authors: Chenghou Jin, Yixin Ren, Hongxu Ma, Yewei Xia, Yi Guan, Hao Zhang, Jiandong Ding, Jihong Guan, Shuigeng Zhou
   topic: recommender-systems
   program: adaptive-recommendation
@@ -563,6 +577,7 @@
   year: 2026
   venue: Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining (WSDM '26)
   venue_short: WSDM
+  ccf_rank: CCF-B
   authors: Ke Cheng, Heng Chang, Pengyang Wang, Liang Gu, Jiandong Ding, Yi Cao, Junchen Ye, Bowen Du
   topic: recommender-systems
   program: adaptive-recommendation
@@ -616,6 +631,7 @@
   citation_year: 2025
   venue: International Conference on Service-Oriented Computing (ICSOC '24), Lecture Notes in Computer Science 15405, 357-372
   venue_short: ICSOC
+  ccf_rank: CCF-B
   venue_year: "2024"
   authors: Bora Caglayan, Mingxue Wang, John D. Kelleher, Shen Fei, Gui Tong, Jiandong Ding, Puchao Zhang
   topic: llm-agents
@@ -652,6 +668,7 @@
   year: 2024
   venue: Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '24)
   venue_short: KDD
+  ccf_rank: CCF-A
   authors: Hao Yu, Minghao Fu, Jiandong Ding, Yusheng Zhou, Jianxin Wu
   topic: recommender-systems
   program: adaptive-recommendation
@@ -738,6 +755,7 @@
   year: 2023
   venue: Proceedings of the AAAI Conference on Artificial Intelligence (AAAI '23)
   venue_short: AAAI
+  ccf_rank: CCF-A
   authors: Tiandeng Wu, Qijiong Liu, Yi Cao, Yao Huang, Xiao-Ming Wu, Jiandong Ding
   topic: data-mining
   level: a
@@ -754,6 +772,7 @@
   year: 2022
   venue: Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics (NAACL '22)
   venue_short: NAACL
+  ccf_rank: CCF-B
   authors: Minyi Zhao, Lu Zhang, Yi Xu, Jiandong Ding, Jihong Guan, Shuigeng Zhou
   topic: data-mining
   level: b
@@ -785,6 +804,7 @@
   year: 2021
   venue: Advances in Neural Information Processing Systems (NeurIPS '21)
   venue_short: NeurIPS
+  ccf_rank: CCF-A
   venue_type: conference
   authors: Yi Xu, Jiandong Ding, Lu Zhang, Shuigeng Zhou
   topic: data-mining
@@ -801,6 +821,7 @@
   year: 2021
   venue: Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP '21)
   venue_short: EMNLP
+  ccf_rank: CCF-B
   authors: Lu Zhang, Jiandong Ding, Yi Xu, Yingyao Liu, Shuigeng Zhou
   topic: data-mining
   level: b
@@ -848,6 +869,8 @@
   year: 2012
   venue: BMC Genomics
   venue_short: BMC Genomics
+  cas_tier: CAS Q2
+  cas_detail: "CAS 2025 Q2 (Biology)"
   venue_type: journal
   authors: Linxia Wan, Jiandong Ding, Ting Jin, Jihong Guan, Shuigeng Zhou
   topic: data-mining
@@ -866,6 +889,8 @@
   year: 2012
   venue: Genomics, Proteomics and Bioinformatics (GPB)
   venue_short: GPB
+  cas_tier: CAS Q2
+  cas_detail: "CAS 2025 Q2 (Biology)"
   venue_type: journal
   authors: Jiandong Ding, Shuigeng Zhou, Jihong Guan
   topic: data-mining
@@ -884,6 +909,8 @@
   year: 2012
   venue: BMC Genomics
   venue_short: BMC Genomics
+  cas_tier: CAS Q2
+  cas_detail: "CAS 2025 Q2 (Biology)"
   venue_type: journal
   authors: Jiandong Ding, Danqing Li, Uwe Ohler, Jihong Guan, Shuigeng Zhou
   topic: data-mining
@@ -902,6 +929,8 @@
   year: 2011
   venue: BMC Bioinformatics
   venue_short: BMC Bioinformatics
+  cas_tier: CAS Q4
+  cas_detail: "CAS 2025 Q4 (Biology)"
   venue_type: journal
   authors: Jiandong Ding, Shuigeng Zhou, Jihong Guan
   topic: data-mining
@@ -920,6 +949,7 @@
   year: 2011
   venue: IEEE International Conference on Bioinformatics and Biomedicine (BIBM '11)
   venue_short: BIBM
+  ccf_rank: CCF-B
   authors: Jiandong Ding, Shusi Yu, Uwe Ohler, Jihong Guan, Shuigeng Zhou
   topic: data-mining
   topic_page: false
@@ -937,6 +967,8 @@
   year: 2010
   venue: BMC Bioinformatics
   venue_short: BMC Bioinformatics
+  cas_tier: CAS Q4
+  cas_detail: "CAS 2025 Q4 (Biology)"
   venue_type: journal
   authors: Jiandong Ding, Shuigeng Zhou, Jihong Guan
   topic: data-mining

@@ -124,6 +124,7 @@
                     <span class="record-venue">
                       <span class="venue-name">{% include publication-venue.html paper=paper %}</span>
                       {% include publication-status.html paper=paper %}
+                      {% include publication-rankings.html paper=paper %}
                     </span>
                     {% if paper.digest_note %}<span>{{ paper.digest_note }}</span>{% endif %}
                   </div>
@@ -165,6 +166,7 @@
                     <span class="record-venue">
                       <span class="venue-name">{% include publication-venue.html paper=paper %}</span>
                       {% include publication-status.html paper=paper %}
+                      {% include publication-rankings.html paper=paper %}
                     </span>
                     {% if paper.digest_note %}<span>{{ paper.digest_note }}</span>{% endif %}
                   </div>

@@ -1,0 +1,2 @@
+{%- if include.paper.ccf_rank -%}<span class="rank-badge rank-ccf" title="CCF Recommended Catalog (7th ed., 2026)">{{ include.paper.ccf_rank }}</span>{%- endif -%}
+{%- if include.paper.cas_tier -%}<span class="rank-badge rank-cas" title="{{ include.paper.cas_detail | default: include.paper.cas_tier | escape }}">{{ include.paper.cas_tier }}</span>{%- endif -%}
