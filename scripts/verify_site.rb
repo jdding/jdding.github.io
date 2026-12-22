@@ -19,7 +19,7 @@ papers = data.call('publications').reject { |p| p['hidden'] }
 by_id = papers.to_h { |p| [p['id'], p] }
 programs = data.call('research_programs')
 program_ids = programs.map { |p| p['id'] }
-selected = %w[igpo-ai-search deltagate hpgr invariant-feature-learning rpe4rec pd-serve]
+selected = %w[focalswap igpo-ai-search deltagate hpgr invariant-feature-learning pd-serve]
 expected_date = lambda do |p|
   case p['status']
   when 'published' then (p['published_date'] || p['issue_date'] || p['year']).to_s
@@ -151,7 +151,7 @@ papers.each do |p|
   if p['authors'].split(',').map(&:strip).include?('Jiandong Ding')
     check.call(row.at_css('[itemprop="creditText"] strong')&.text == 'Jiandong Ding', "#{id}: owner not highlighted in author list")
   end
-  if selected.include?(id)
+  if p['digest_image'] && p['image']
     illustration = doc.at_css('.digest-visual a img')
     check.call(illustration && illustration['src'] == (p['image_webp'] || p['image']) && illustration['width'].to_i == p['image_width'] && illustration['height'].to_i == p['image_height'], "#{id}: digest illustration missing or incorrectly sized")
   end
