@@ -33,7 +33,7 @@ sitemap: false
               <div><h3>Where are the publications?</h3><div class="record-meta">The <a href="/publications/">Full publications</a> page groups {{ site.data.publications | where_exp: "item", "item.hidden != true" | size }} papers by year, with recent work first, paper links, and Digest notes.</div></div>
             </article>
             <article class="record-item">
-              <div><h3>Where are the patents?</h3><div class="record-meta">The <a href="/patents/">Patents</a> page lists 56 patent records, including 21 granted patents and 35 published applications.</div></div>
+              <div><h3>Where are the patents?</h3><div class="record-meta">The <a href="/patents/">Patents</a> page lists {{ site.data.patents | where: "status", "Granted" | size }} granted patents across CN, US, and DE jurisdictions.</div></div>
             </article>
             <article class="record-item">
               <div><h3>What collaborations are welcome?</h3><div class="record-meta">Focused academic partnerships, industrial research problems, invited talks, and exchanges around recommendation, agent systems, and data intelligence.</div></div>
