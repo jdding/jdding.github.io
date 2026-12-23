@@ -65,7 +65,7 @@
   summary: I study whether AI retrieval systems use the right evidence, expose dependable interfaces, and control misleading or unsafe retrieval behavior before deployment.
   question: How can we inspect, attribute, and verify retrieval interfaces—across search-augmented recommendation, Semantic IDs, and agent skill libraries—before they become production dependencies?
   thesis: Modern AI systems increasingly rely on learned intermediate interfaces—such as search-episode inputs, Semantic-ID vocabularies, agent skill catalogs, and grounded search policies—whose failures are easy to miss in aggregate offline metrics. This line builds controlled attribution tests, mapping-first diagnostic toolkits, paired risk-exposure benchmarks, and difference-aware selectors that expose failure modes before downstream training or deployment.
-  representative_publication_ids: [sidinspector, skillcontrast]
+  representative_publication_ids: [focalswap, sidinspector, skillcontrast]
   subtracks:
     - id: search-rec-attribution
       title: Search–recommendation interaction and attribution

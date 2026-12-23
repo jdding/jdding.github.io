@@ -199,6 +199,7 @@
       <div class="program-links-grid">
         <div class="program-panel">
           <h3>Code and benchmark artifacts</h3>
+          <p class="program-panel-intro">{{ code_papers.size }} public repositories in this line ({% if program_resources.size == 1 %}1 with a bundled CPU quickstart{% else %}{{ program_resources.size }} with bundled CPU quickstarts{% endif %} on <a class="text-link" href="/resources/">Resources</a>; others link directly to code or benchmark repositories).</p>
           <ul class="program-artifact-list">
             {% for artifact in program_resources %}
             {% assign paper = public_papers | where: "id", artifact.publication_id | first %}

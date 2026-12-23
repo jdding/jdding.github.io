@@ -14,6 +14,7 @@
   status: accepted
   acceptance_reported_date: "2026-12-20"
   preprint_date: "2026-12-21"
+  assigned_doi: 10.1145/3862322.3877446
   paper_url: https://arxiv.org/abs/2612.33828
   paper_label: arXiv
   code_url: https://github.com/jdding/onsetprediction
@@ -50,6 +51,7 @@
   status: accepted
   acceptance_reported_date: "2026-12-20"
   preprint_date: "2026-12-21"
+  assigned_doi: 10.1145/3862322.3877426
   paper_url: https://arxiv.org/abs/2612.34130
   paper_label: arXiv
   code_url: https://github.com/jdding/old-histories-new-catalogs
@@ -103,6 +105,13 @@
   digest_label: Paper record
   digest_note: Accepted to the WSDM 2027 Main Track.
 - id: focalswap
+  contribution:
+    label: FocalSwap
+    author_role: Sole author
+    problem: Aggregate gains from search-augmented recommendation do not establish whether the latest search episode, earlier searches, or an input change explains the result.
+    mechanism: Hold the target, candidates, recommendation history, and trained scorer fixed while comparing neutral masking with matched observed-search replacements.
+    evidence: Across three UniSAR checkpoints, all-search estimates depended on the control used; primary neutral-mask and category-matched tests did not establish a positive latest-search contribution for SESRec or UniSAR.
+    boundary: Results concern the evaluated SESRec and UniSAR checkpoints and controls, not every search-augmented recommender.
   title: Do Search-Augmented Recommenders Use the Latest Search Episode?
   year: 2027
   venue: Proceedings of the ACM International Conference on Web Search and Data Mining (WSDM '27)
@@ -519,7 +528,7 @@
     label: HPGR
     problem: Flat histories obscure session structure and spend attention on irrelevant interactions.
     mechanism: Combine session-aware masked-item pretraining with preference-guided sparse attention during fine-tuning.
-    evidence: The paper evaluates the method on APPGallery data and in an online A/B test.
+    evidence: On the full APPGallery offline test set, HPGR reached 0.89288 AUC (0.01139 higher than MTGR), alongside an online A/B evaluation.
     boundary: The industrial evaluation does not establish the same effect in every catalog or user population.
   digest_sources:
     - label: arXiv v1 · abstract and method

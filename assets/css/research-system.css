@@ -1529,6 +1529,9 @@ a.meta-topic:hover {
   display: grid;
   gap: 14px;
 }
+.program-evidence-grid:has(> :nth-child(3):last-child) > :last-child {
+  grid-column: 1 / -1;
+}
 .program-claim-list div {
   grid-template-columns: 96px minmax(0, 1fr);
   gap: 14px;
