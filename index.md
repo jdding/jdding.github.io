@@ -52,6 +52,7 @@ classes: wide
 
   <section id="research" class="research-section">
     <div class="research-shell">
+      <span id="trajectory" class="anchor-alias" aria-hidden="true"></span>
       <div class="section-head section-head-row">
         <h2>Research</h2>
         <a class="text-link" href="/resources/">Open-source examples →</a>
@@ -72,7 +73,6 @@ classes: wide
         </article>
         {% endfor %}
       </div>
-      <p id="trajectory" class="research-history">My earlier work spans bioinformatics, text learning, and graph learning.</p>
       <div class="research-resource-link recarch-banner">
         <div class="recarch-banner-copy">
           <strong>RecArch · Production Recommender Architecture Atlas</strong>
