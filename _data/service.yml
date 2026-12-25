@@ -28,3 +28,13 @@
   role: Reviewer
   detail: Evaluations and Datasets Track
   year: "2026"
+- group: Reviewer
+  venue: CIKM 2026
+  role: Reviewer
+  detail: Long, Short, and Resource Tracks
+  year: "2026"
+- group: Reviewer
+  venue: SIGIR 2026
+  role: Reviewer
+  detail: Short Paper Track
+  year: "2026"
