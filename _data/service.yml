@@ -1,0 +1,30 @@
+- group: Program Committee
+  venue: WSDM 2027
+  role: Senior Program Committee (SPC) & Program Committee
+  detail: ACM International Conference on Web Search and Data Mining
+  year: "2027"
+- group: Program Committee
+  venue: IJCAI 2027
+  role: Program Committee
+  detail: International Joint Conference on Artificial Intelligence
+  year: "2027"
+- group: Program Committee
+  venue: AAAI 2027
+  role: Program Committee
+  detail: AAAI Conference on Artificial Intelligence
+  year: "2027"
+- group: Reviewer
+  venue: ACM TheWebConf 2027 (WWW 2027)
+  role: Reviewer
+  detail: Long Papers, Short Papers, and Resource Papers
+  year: "2027"
+- group: Reviewer
+  venue: ACL ARR
+  role: Reviewer
+  detail: October 2026 and January 2027 cycles
+  year: "2026–2027"
+- group: Reviewer
+  venue: NeurIPS 2026
+  role: Reviewer
+  detail: Evaluations and Datasets Track
+  year: "2026"

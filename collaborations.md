@@ -4,19 +4,21 @@ author_profile: false
 title: "Collaborations"
 permalink: /collaborations/
 classes: wide
-description: "Research collaboration, student research internship, invited talk, and applied AI exchange opportunities with Jiandong Ding at Huawei."
+description: "Research collaboration, student research internship, invited talk, academic service, and applied AI exchange opportunities with Jiandong Ding at Huawei."
 ---
 
 {% assign collaborations = site.data.research.collaborations %}
 {% assign internship = site.data.internships %}
+{% assign service_items = site.data.service %}
 
 <div class="research-site">
   <section class="research-hero">
     <div class="research-shell">
       <h1>Collaborations</h1>
-      <p class="lede">Research internships, joint research, and invited talks.</p>
+      <p class="lede">Research internships, joint research, invited talks, and academic service.</p>
       <div class="hero-actions">
         <a class="text-link" href="mailto:dingjiandong2@huawei.com?subject=Research%20collaboration">Discuss a collaboration</a>
+        <a class="text-link" href="#academic-service" data-scroll-ignore>Academic service</a>
       </div>
     </div>
   </section>
@@ -91,6 +93,57 @@ description: "Research collaboration, student research internship, invited talk,
             {% endfor %}
           </div>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="academic-service" class="research-section">
+    <div class="research-shell">
+      <div class="section-head">
+        <h2>Academic service</h2>
+        <p>Current program committee and reviewing service.</p>
+      </div>
+      {% assign pc_service = service_items | where: "group", "Program Committee" %}
+      {% assign reviewer_service = service_items | where: "group", "Reviewer" %}
+      <div class="record-list">
+        <section class="year-block" aria-labelledby="service-pc">
+          <h3 id="service-pc" class="year-label">Program Committee</h3>
+          <div class="record-stack">
+            {% for item in pc_service %}
+            <article class="record-item">
+              <div>
+                <h4>{{ item.venue }}</h4>
+                <div class="record-meta meta-lines">
+                  <span>{{ item.role }}</span>
+                  <span>{{ item.detail }}</span>
+                </div>
+              </div>
+              <div class="record-actions">
+                <span class="pill">{{ item.year }}</span>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+        <section class="year-block" aria-labelledby="service-reviewer">
+          <h3 id="service-reviewer" class="year-label">Reviewer</h3>
+          <div class="record-stack">
+            {% for item in reviewer_service %}
+            <article class="record-item">
+              <div>
+                <h4>{{ item.venue }}</h4>
+                <div class="record-meta meta-lines">
+                  <span>{{ item.role }}</span>
+                  <span>{{ item.detail }}</span>
+                </div>
+              </div>
+              <div class="record-actions">
+                <span class="pill">{{ item.year }}</span>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </section>
       </div>
     </div>
   </section>

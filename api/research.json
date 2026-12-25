@@ -46,5 +46,6 @@ permalink: /api/research.json
   "projects": {{ projects | jsonify }},
   "publications": {{ publications | jsonify }},
   "patents": {{ patents | jsonify }},
-  "collaborations": {{ collaborations | jsonify }}
+  "collaborations": {{ collaborations | jsonify }},
+  "academicService": {{ site.data.service | jsonify }}
 }
