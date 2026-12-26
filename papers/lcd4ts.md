@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-26"
 layout: research
 author_profile: false
 title: "Local Causal Discovery from Multivariate Time Series in the Presence of Latent Variables"

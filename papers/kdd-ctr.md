@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-22"
 layout: research
 author_profile: false
 title: "Unified Low-rank Compression Framework for Click-through Rate Prediction"

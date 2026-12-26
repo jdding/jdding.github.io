@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-26"
 layout: research
 author_profile: false
 title: "GridBD-Rec: Boosting Generative Sequential Recommendation by Grid-Structured Semantic IDs and Block Discrete Diffusion"

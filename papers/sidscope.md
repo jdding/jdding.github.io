@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-26"
 layout: research
 author_profile: false
 title: "SIDScope: A Diagnostic Resource for Semantic-ID Interfaces in Generative Recommendation"

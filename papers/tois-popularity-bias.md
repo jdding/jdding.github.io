@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-26"
 layout: research
 author_profile: false
 title: "Mitigating Popularity Bias in Recommendation with Global Listwise Learning and Progressive Bi-Weighting"

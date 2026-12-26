@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-10-09"
 layout: research
 author_profile: false
 title: "The Sales Data Sells: Effects of Real-Time Sales Analytics on Live Streaming Selling"

@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-26"
 layout: research
 author_profile: false
 title: "RPE4Rec: Enhancing Dynamic Node Retrieval with Efficient Relative Position Encoding for Recommendation Systems"

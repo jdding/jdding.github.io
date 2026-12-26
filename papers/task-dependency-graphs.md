@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-22"
 layout: research
 author_profile: false
 title: "Personalized Task Dependency Graphs for Mitigating Signal Erosion in Multi-Task Recommendation"

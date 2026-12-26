@@ -57,7 +57,9 @@ Do not infer personal leadership or contribution allocation from author order. N
 
 `publication-links.html` keeps action labels consistent and avoids an identical Paper/DOI URL appearing twice. Actual PDF URLs use PDF; arXiv abstract pages use arXiv; publisher pages use Publisher or DOI.
 
-Preserve the six selected IDs and their order: igpo-ai-search, deltagate, hpgr, invariant-feature-learning, rpe4rec, pd-serve. Changes require the owner's decision.
+The homepage sorts the six papers with `selected: true` by `selected_order` (1–6). Keep the publication records in chronological order. The approved homepage sequence is FocalSwap, DeltaGate, SIDInspector, SkillContrast, IGPO and Mult-BiW. If the owner changes this selection, update the order in `scripts/verify_site.rb` and check both research lines.
+
+For a substantive change to a paper, update `last_modified_at` in its `papers/*.md` file and any list or research page whose content also changes. Use the date of the edit in quotes, e.g. `"2026-12-26"`. Jekyll uses this value for sitemap `lastmod`. Leave the date alone for a rebuild or a cosmetic change.
 
 Keep the existing chosen graphics. Large images use their WebP variants; Digest figures link to the full-size original. Images supplement text rather than carry the only explanation.
 

@@ -19,7 +19,7 @@ papers = data.call('publications').reject { |p| p['hidden'] }
 by_id = papers.to_h { |p| [p['id'], p] }
 programs = data.call('research_programs')
 program_ids = programs.map { |p| p['id'] }
-selected = %w[focalswap tois-popularity-bias igpo-ai-search deltagate hpgr pd-serve]
+selected = %w[focalswap deltagate sidinspector skillcontrast igpo-ai-search tois-popularity-bias]
 expected_date = lambda do |p|
   case p['status']
   when 'published' then (p['published_date'] || p['issue_date'] || p['year']).to_s
@@ -28,7 +28,10 @@ expected_date = lambda do |p|
 end
 html = lambda { |url| Nokogiri::HTML(File.read(File.join(SITE, url.sub(%r{^/}, ''), 'index.html'))) }
 check.call(papers.map { |p| p['id'] }.uniq.size == papers.size, 'duplicate publication IDs')
-check.call(papers.select { |p| p['selected'] }.map { |p| p['id'] } == selected, 'selected membership or order changed')
+featured = papers.select { |p| p['selected'] }.sort_by { |p| p['selected_order'].to_i }
+check.call(featured.map { |p| p['id'] } == selected, 'selected membership or order changed')
+check.call(featured.map { |p| p['selected_order'] } == (1..6).to_a, 'selected_order must run from 1 to 6')
+check.call(program_ids.all? { |id| featured.count { |p| p['program'] == id } == 3 }, 'expected three selected papers per research line')
 papers.group_by { |p| p['year'] }.each do |year, group|
   acc_dates = group.map { |p| p['acceptance_date'] || p['acceptance_reported_date'] }.compact
   check.call(acc_dates == acc_dates.sort.reverse, "#{year}: accepted papers are not in reverse acceptance-date order #{acc_dates.inspect}")
@@ -98,6 +101,30 @@ end
 
 home = html.call('/')
 list = html.call('/publications/')
+home_meta = YAML.load_file(File.join(ROOT, 'index.md'))
+check.call(home.at_css('title').text == home_meta['title'], 'homepage search title differs from source')
+check.call(home.at_css('meta[name="description"]')['content'] == home_meta['description'], 'homepage description differs from source')
+%w[title description].each do |key|
+  check.call(home.at_css("meta[property='og:#{key}']")['content'] == home_meta[key], "Open Graph #{key} differs from homepage")
+  check.call(home.at_css("meta[name='twitter:#{key}']")['content'] == home_meta[key], "Twitter #{key} differs from homepage")
+end
+check.call(home.at_css('link[rel="icon"][href="/favicon.ico"]') && File.file?(File.join(SITE, 'favicon.ico')), 'missing root favicon')
+
+paths = %w[/ /publications/ /resources/ /collaborations/ /patents/]
+paths += programs.map { |p| p['url'] } + data.call('topics').map { |t| "/topics/#{t['slug']}/" }
+paths += papers.map { |p| p['digest_url'] }
+sitemap = Nokogiri::XML(File.read(File.join(SITE, 'sitemap.xml'))) { |cfg| cfg.strict.nonet }
+entries = sitemap.remove_namespaces!.xpath('/urlset/url')
+check.call(entries.map { |e| e.at_xpath('loc').text }.sort == paths.map { |p| "https://jdding.github.io#{p}" }.sort, 'sitemap URLs differ from public pages')
+entries.each do |entry|
+  stamps = entry.xpath('lastmod')
+  date = begin
+    DateTime.iso8601(stamps.text).to_date
+  rescue ArgumentError
+    nil
+  end
+  check.call(stamps.size == 1 && date && date <= Date.today, "#{entry.at_xpath('loc').text}: missing, invalid or future lastmod")
+end
 graph = JSON.parse(File.read(File.join(SITE, 'api/knowledge-graph.json')))['@graph']
 api_papers = JSON.parse(File.read(File.join(SITE, 'api/publications.json')))
 check.call(api_papers == papers, 'publication API differs from source')
@@ -109,6 +136,7 @@ check.call(shortcut && shortcut['data-scroll-ignore'] != nil, 'mobile selected-p
 check.call(home.css('.paper-card').size == 6, 'rendered selected cards changed')
 check.call(home.css('.news-list, .research-trajectory, .contribution-list').empty?, 'removed homepage lists returned')
 check.call(home.css('.paper-card h3 a').map { |a| a['href'] } == selected.map { |id| by_id.fetch(id)['digest_url'] }, 'rendered selected order changed')
+check.call(home.css('.paper-card .paper-description p:first-child').map(&:text) == featured.map { |p| p['selected_summary'] }, 'selected summaries differ from source')
 check.call(home.css('.paper-card .paper-evidence').map(&:text) == selected.map { |id| by_id.fetch(id)['selected_evidence'] }.compact, 'selected evidence differs from source')
 check.call(home.css('.paper-card img').empty?, 'selected papers should not load digest illustrations')
 check.call(home.css('.hero-copy .profile-links a').size == 4, 'homepage profile links missing')

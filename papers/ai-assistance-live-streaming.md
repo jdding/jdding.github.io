@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-10-09"
 layout: research
 author_profile: false
 title: "Effectiveness of AI Assistance in Live-Streaming: A Randomized Field Experiment"

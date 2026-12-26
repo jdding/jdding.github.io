@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-22"
 layout: research
 author_profile: false
 title: "Invariant feature learning for counterfactual watch-time prediction in video recommendation"

@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-26"
 layout: research
 author_profile: false
 title: "Inventory-Grounded Policy-Level Optimization for Training-Free AI Search"

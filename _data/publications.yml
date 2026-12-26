@@ -177,6 +177,7 @@
   program: auditable-retrieval
   level: a
   selected: true
+  selected_order: 1
   selected_summary: 'Holds the recommendation target, candidates, history, and trained scorer fixed while masking or replacing search inputs to test whether the latest search episode contributes to a recommendation.'
   selected_evidence: 'Across three UniSAR checkpoints, all-search estimates depended on the control used; primary neutral-mask and category-matched tests did not establish a positive latest-search contribution for SESRec or UniSAR.'
   status: accepted
@@ -235,7 +236,10 @@
   topic: llm-agents
   program: auditable-retrieval
   level: c
-  selected: false
+  selected: true
+  selected_order: 4
+  selected_summary: 'SkillContrast shows a frozen reranker where similar skills differ. The goal is to retrieve the right skill in the top three while keeping its conflicting sibling out.'
+  selected_evidence: 'Across 1,235 SameCapRisk-Bench requests, SkillContrast met this goal 54–72 more times than TF-IDF at the same input length.'
   status: preprint
   paper_url: https://arxiv.org/abs/2610.11650
   paper_label: arXiv
@@ -269,6 +273,7 @@
   program: adaptive-recommendation
   level: a
   selected: true
+  selected_order: 6
   status: published
   published_date: "2026-11-13"
   volume: "44"
@@ -357,6 +362,7 @@
   program: auditable-retrieval
   level: b
   selected: true
+  selected_order: 5
   status: published
   published_date: "2026-10"
   pages: "79–99"
@@ -494,7 +500,10 @@
   program: adaptive-recommendation
   topic: recommender-systems
   level: b
-  selected: false
+  selected: true
+  selected_order: 3
+  selected_summary: 'Before training a recommender, SIDInspector checks whether items with similar interaction histories share a code prefix.'
+  selected_evidence: 'On 23,742 items in the Musical catalog, two collision-free mappings scored 0.154 and 0.447 on behavioral neighbor recovery.'
   status: published
   published_date: "2026-11-06"
   pages: "8890–8894"
@@ -544,6 +553,7 @@
   program: adaptive-recommendation
   level: a
   selected: true
+  selected_order: 2
   status: published
   image: "/assets/images/DeltaGate-Resurrecting-Ghost-Users.jpg"
   image_webp: "/assets/images/DeltaGate-Resurrecting-Ghost-Users.webp"
@@ -629,7 +639,7 @@
   topic: recommender-systems
   program: adaptive-recommendation
   level: a
-  selected: true
+  selected: false
   status: published
   image: "/assets/images/Beyond-the-Flat-Sequence.webp"
   image_width: 800
@@ -812,7 +822,7 @@
   authors: Yibo Jin, Tao Wang, Huimin Lin, Mingyang Song, Peiyang Li, Yipeng Ma, Yicheng Shan, Zhengfan Yuan, Cailong Li, Yajing Sun, Tiandeng Wu, Xing Chu, Ruizhi Huan, Li Ma, Xiao You, Wenting Zhou, Yunpeng Ye, Wen Liu, Xiangkun Xu, Yongsheng Zhang, Tiantian Dong, Jiawei Zhu, Zhe Wang, Xijian Ju, Jianxun Song, Haoliang Cheng, Xiaojing Li, Jiandong Ding, Hefei Guo, Zhengyong Zhang
   topic: llm-agents
   level: c
-  selected: true
+  selected: false
   status: preprint
   image: "/assets/images/Scaling-LLM-Serving-P-D-Serve.png"
   image_webp: "/assets/images/Scaling-LLM-Serving-P-D-Serve.webp"

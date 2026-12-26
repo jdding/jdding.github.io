@@ -1,8 +1,9 @@
 ---
+last_modified_at: "2026-12-26"
 layout: default
 author_profile: false
-title: "Jiandong Ding (丁建栋) | Principal Algorithm Expert at Huawei"
-description: "Jiandong Ding (丁建栋), Principal Algorithm Expert at Huawei, studies reliable recommender systems, AI search, and skill retrieval for agents."
+title: "Jiandong Ding (丁建栋) | Recommender Systems & AI Search | Huawei"
+description: "Jiandong Ding is a Principal Algorithm Expert at Huawei researching recommender systems, generative retrieval, Semantic IDs and AI agents. Explore publications, research findings and open-source tools."
 classes: wide
 ---
 
@@ -11,7 +12,7 @@ classes: wide
 {% assign topics = site.data.topics | sort: "order" %}
 {% assign programs = site.data.research_programs | sort: "order" %}
 {% assign all_public_papers = site.data.publications | where_exp: "item", "item.hidden != true" %}
-{% assign selected_papers = all_public_papers | where: "selected", true %}
+{% assign selected_papers = all_public_papers | where: "selected", true | sort: "selected_order" %}
 
 <main id="main" class="research-site homepage">
   <section class="research-hero">

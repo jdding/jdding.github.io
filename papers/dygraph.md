@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-22"
 layout: research
 author_profile: false
 title: "Toward Practical Large-Scale Dynamic Heterogeneous Graph Embedding: Cold-Start Resilient Recommendation"

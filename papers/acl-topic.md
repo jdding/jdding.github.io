@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-10-09"
 layout: research
 author_profile: false
 title: "Neural Topic Modeling Based on Cycle Adversarial Training and Contrastive Learning"

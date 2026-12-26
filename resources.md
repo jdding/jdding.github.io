@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-26"
 layout: research
 title: "Open-source quickstarts"
 permalink: /resources/

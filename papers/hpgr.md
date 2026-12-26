@@ -1,4 +1,5 @@
 ---
+last_modified_at: "2026-12-22"
 layout: research
 author_profile: false
 title: "Beyond the Flat Sequence: Hierarchical and Preference-Aware Generative Recommendations"
