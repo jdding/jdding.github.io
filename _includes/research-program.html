@@ -71,11 +71,17 @@
           {% assign label_prefix = paper.contribution.label | append: ":" %}
           <h3><a class="paper-title-link" href="{{ paper.digest_url }}">{% if paper.title contains label_prefix %}{{ paper.title }}{% else %}{{ paper.contribution.label }}: {{ paper.title }}{% endif %}</a></h3>
           <dl class="digest-record program-claim-list">
-            <div><dt>Problem</dt><dd>{{ paper.contribution.problem }}</dd></div>
-            <div><dt>Mechanism</dt><dd>{{ paper.contribution.mechanism }}</dd></div>
-            <div><dt>Evidence</dt><dd>{{ paper.contribution.evidence }}</dd></div>
-            <div><dt>Boundary</dt><dd>{{ paper.contribution.boundary }}</dd></div>
+            <div><dt>Method</dt><dd>{{ paper.contribution.mechanism }}</dd></div>
+            <div><dt>Finding</dt><dd>{{ paper.contribution.finding }}</dd></div>
           </dl>
+          <details class="study-details">
+            <summary>Study details and limitations</summary>
+            <dl class="digest-record program-claim-list">
+              <div><dt>Problem</dt><dd>{{ paper.contribution.problem }}</dd></div>
+              <div><dt>Evidence</dt><dd>{{ paper.contribution.evidence }}</dd></div>
+              <div><dt>Scope</dt><dd>{{ paper.contribution.boundary }}</dd></div>
+            </dl>
+          </details>
           <div class="record-actions">
             <a class="pill digest" href="{{ paper.digest_url }}">Digest</a>
             {% include publication-links.html paper=paper prefer_paper=true %}
@@ -95,7 +101,7 @@
         <div>
           <h2>Papers by topic</h2>
         </div>
-        <a class="text-link" href="/publications/">All {{ public_papers.size }} publications</a>
+        <a class="text-link" href="/publications/?line={{ program.id }}">View {{ program_papers.size }} papers by year →</a>
       </div>
 
       {% assign assigned_ids = "" %}

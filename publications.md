@@ -9,15 +9,19 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
 
 {% assign publications = site.data.publications | where_exp: "item", "item.hidden != true" %}
 {% assign topics = site.data.topics | sort: "order" %}
+{% assign programs = site.data.research_programs | sort: "order" %}
 {% assign years = publications | map: "year" | uniq | sort | reverse %}
 
-<div class="research-site">
+<div class="research-site publications-page">
   <section class="research-hero">
     <div class="research-shell">
       <h1>Full publications</h1>
-      <p class="lede">Research papers, accepted articles, and public preprints. Status is shown separately from the venue.</p>
       <form class="publication-filters" role="search" aria-label="Filter publications" hidden>
-        <label>Search papers <input type="search" name="query" placeholder="Title, author, or venue" aria-controls="all-publications"></label>
+        <label>Search papers <input type="search" name="query" placeholder="Title, method, author or venue" aria-controls="all-publications"></label>
+        <label>Research line <select name="line" aria-controls="all-publications">
+          <option value="">All research lines</option>
+          {% for program in programs %}<option value="{{ program.id }}">{{ program.title }}</option>{% endfor %}
+        </select></label>
         <label>Topic <select name="topic" aria-controls="all-publications">
           <option value="">All topics</option>
           {% for topic in topics %}<option value="{{ topic.slug }}">{{ topic.title }}</option>{% endfor %}
@@ -44,7 +48,12 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
             {% assign topic_label = paper.topic_label | default: topic.title %}
             {% capture published_date %}{% include publication-date.html paper=paper %}{% endcapture %}
             {% assign published_date = published_date | strip %}
-            <article id="publication-{{ paper.id }}" class="record-item" data-topic="{{ paper.topic }}"{% if paper.code_url %} data-with-code{% endif %} itemscope itemtype="https://schema.org/ScholarlyArticle">
+            <article id="publication-{{ paper.id }}" class="record-item" data-topic="{{ paper.topic }}"
+              {% if paper.program %}data-program="{{ paper.program }}"{% endif %}
+              {% if paper.contribution.label %}data-method="{{ paper.contribution.label | escape }}"{% endif %}
+              {% if paper.aliases %}data-aliases="{{ paper.aliases | join: ' ' | escape }}"{% endif %}
+              {% if paper.keywords %}data-keywords="{{ paper.keywords | join: ' ' | escape }}"{% endif %}
+              {% if paper.code_url %}data-with-code{% endif %} itemscope itemtype="https://schema.org/ScholarlyArticle">
               <div>
                 <h3 itemprop="headline">
                   {% if paper.digest_url %}<a class="record-title-link" href="{{ paper.digest_url }}" itemprop="url">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
@@ -78,7 +87,7 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
   </section>
 </div>
 
-<script src="/assets/js/publication-filters.js" defer></script>
+<script src="/assets/js/publication-filters.js?v=lines-1" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

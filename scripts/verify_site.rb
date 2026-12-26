@@ -70,7 +70,7 @@ programs.each do |program|
   program['representative_publication_ids'].each do |id|
     p = by_id[id]
     check.call(p && p['program'] == program['id'], "#{id}: representative program mismatch")
-    check.call(p && %w[problem mechanism evidence boundary].all? { |key| !p.dig('contribution', key).to_s.empty? }, "#{id}: incomplete contribution")
+    check.call(p && %w[problem mechanism finding evidence boundary].all? { |key| !p.dig('contribution', key).to_s.empty? }, "#{id}: incomplete contribution")
   end
   track_ids = (program['subtracks'] || []).flat_map { |t| t['publication_ids'] || [] }
   check.call(track_ids.uniq == track_ids, "#{program['id']}: duplicate subtrack publication IDs")
@@ -113,7 +113,8 @@ check.call(home.css('.paper-card .paper-evidence').map(&:text) == selected.map {
 check.call(home.css('.paper-card img').empty?, 'selected papers should not load digest illustrations')
 check.call(home.css('.hero-copy .profile-links a').size == 4, 'homepage profile links missing')
 check.call(list.at_css('.research-nav a[href="/publications/"][aria-current="page"]'), 'publications navigation current state missing')
-check.call(list.at_css('.publication-filters[hidden]') && list.at_css('script[src="/assets/js/publication-filters.js"][defer]'), 'publication filters must progressively enhance the full list')
+check.call(list.at_css('.publication-filters[hidden]') && list.at_css('script[src^="/assets/js/publication-filters.js"][defer]'), 'publication filters must progressively enhance the full list')
+check.call(list.css('.publication-filters select[name="line"] option').map { |o| o['value'] } == [''] + program_ids, 'research line filter options out of sync')
 check.call(home.css('.record-item').empty?, 'duplicated recent publication list returned')
 section_ids = home.css('.homepage > section').map { |s| s['id'] }.compact
 check.call(section_ids == %w[research selected connect], 'homepage reading order changed')
@@ -124,6 +125,7 @@ programs.each do |program|
   block = home.at_css("#program-#{program['id']}")
   check.call(block && block.at_css("a[href='#{program['url']}']"), "#{program['id']}: homepage missing link to research line page")
   check.call(block && block.at_css("h3 a[href='#{program['url']}']"), 'homepage research line link missing')
+  check.call(block && block.at_css("a[href='/publications/?line=#{program['id']}']"), 'homepage filtered publications link missing')
   check.call(block && block.css('[data-publication-id]').empty?, 'homepage repeats representative paper cards')
   page_doc = html.call(program['url'])
   check.call(page_doc.at_css('.research-nav a[href="/#research"][aria-current="page"]'), "#{program['id']}: research nav current state missing")
@@ -134,7 +136,8 @@ programs.each do |program|
   program['representative_publication_ids'].each do |id|
     paper = by_id.fetch(id)
     card = page_doc.at_css(".program-evidence-card[data-publication-id='#{id}']")
-    check.call(card && card.text.include?(paper['contribution']['boundary']), "#{id}: representative boundary missing from research line page")
+    check.call(card && card.at_css('details')&.text&.include?(paper['contribution']['boundary']), "#{id}: representative boundary missing from study details")
+    check.call(card && card.at_css('dl')&.text&.include?(paper['contribution']['finding']), "#{id}: key finding missing")
   end
   data.call('open_source').select { |r| r['program'] == program['id'] }.each do |resource|
     check.call(page_doc.at_css("a[href='/resources/##{resource['id']}']"), "#{program['id']}: missing quickstart link for #{resource['id']}")
@@ -153,6 +156,10 @@ papers.each do |p|
   doc = html.call(p['digest_url'])
   row = list.at_css("#publication-#{id}")
   check.call(row['data-topic'] == p['topic'] && row.key?('data-with-code') == !!p['code_url'], "#{id}: filter data differs from source")
+  check.call(row['data-program'] == p['program'] && row['data-method'] == p.dig('contribution', 'label'), "#{id}: research line or method mismatch")
+  %w[aliases keywords].each do |field|
+    check.call(row["data-#{field}"].to_s == Array(p[field]).join(' '), "#{id}: missing search #{field}")
+  end
   check.call(row.at_css('[itemprop="isPartOf"]')['data-venue-name'] == p['venue'], "#{id}: searchable venue differs from source")
   if p['authors'].split(',').map(&:strip).include?('Jiandong Ding')
     check.call(row.at_css('[itemprop="creditText"] strong')&.text == 'Jiandong Ding', "#{id}: owner not highlighted in author list")
@@ -222,7 +229,10 @@ check.call(home.text.include?(recruitment.fetch('homepage_summary')), 'homepage 
 check.call(collab.css('#research-intern .internship-directions li strong').map { |el| el.text.delete_suffix('.') } == recruitment.fetch('directions').map { |dir| dir.fetch('title') }, 'internship directions missing or out of order')
 check.call(%w[gridbd-rec lcd4ts].all? { |id| by_id.fetch(id)['status'] == 'accepted' && list.at_css("section[id='2027'] #publication-#{id}") }, '2027 accepted records missing')
 check.call(list.at_css("section[id='2024'] #publication-bis-nl2sql") && by_id.fetch('bis-nl2sql')['citation_year'] == 2025, 'BIS grouping or citation year incorrect')
-check.call(home.css('a[href^="mailto:"]').size == 1, 'duplicate homepage email link')
+%w[.profile-links #connect].each do |section|
+  check.call(home.css("#{section} a[href^='mailto:']").map { |a| a['href'] } == ["mailto:#{recruitment['email']}"], "#{section}: missing or duplicate homepage email")
+end
+check.call(home.at_css('#connect a[href="/collaborations/"]'), 'missing research collaboration link')
 check.call(home.css('a[href="/collaborations/#research-intern"]').size == 1, 'duplicate homepage recruitment link')
 check.call(home.at_css('.research-resource-link a[href="https://jdding.github.io/recarch/"]'), 'standalone RecArch link missing')
 check.call(collab.css('[aria-labelledby="ongoing-collaborations"] h4').map(&:text) == ['Fudan University', 'Shanghai Jiao Tong University'], 'current collaborations differ from approved list')

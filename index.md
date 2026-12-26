@@ -33,10 +33,6 @@ classes: wide
         <p class="lede">I study how to keep recommendations reliable as users and catalogs change, and how AI agents find the information and skills they need for a task.</p>
         <div class="identity-facts" aria-label="Professional profile">
           <div>
-            <span>Current focus</span>
-            <p class="research-focus">{% for program in programs %}<span>{{ program.title }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</p>
-          </div>
-          <div>
             <span>Track record</span>
             <p>IBM · Bosch · Alibaba DAMO · Huawei</p>
           </div>
@@ -66,7 +62,7 @@ classes: wide
             <h3><a class="paper-title-link" href="{{ program.url }}">{{ program.title }}</a></h3>
             <p>{{ program.hero_short }}</p>
             <div class="program-card-foot">
-              <span class="program-metrics">{{ line_papers.size }} papers · {{ line_code.size }} code repos</span>
+              <span class="program-metrics"><a href="/publications/?line={{ program.id }}">{{ line_papers.size }} papers</a> · <a href="{{ program.url }}#artifacts">{{ line_code.size }} code repos</a></span>
               <a class="text-link" href="{{ program.url }}">Explore line →</a>
             </div>
           </div>
@@ -127,9 +123,13 @@ classes: wide
     <div class="research-shell">
       <div class="contact-closing">
         <div class="contact-intro">
-          <h2>Collaboration and internships</h2>
+          <h2>Contact and internships</h2>
           <p>{{ site.data.internships.homepage_summary }}</p>
-          <a class="text-link" href="/collaborations/#research-intern">2027 research internships: requirements and application →</a>
+          <nav class="contact-links" aria-label="Contact and opportunities">
+            <a class="text-link" href="mailto:{{ site.data.internships.email }}">{{ site.data.internships.email }}</a>
+            <a class="text-link" href="/collaborations/">Research collaboration</a>
+            <a class="text-link" href="/collaborations/#research-intern">Research internships →</a>
+          </nav>
         </div>
       </div>
     </div>

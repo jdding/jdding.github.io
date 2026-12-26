@@ -4,7 +4,7 @@
   url: /research/adaptive-recommendation/
   title: Reliable Recommender Systems
   hero_title: Reliable Recommender Systems
-  hero_short: Which items can a recommender still find when user histories are incomplete or feedback is biased?
+  hero_short: I develop methods to adapt recommendations for returning users, test which items Semantic IDs make retrievable, and reduce ranking bias.
   summary: I study how user history, item representations, and biased feedback affect which items a recommender can retrieve and rank.
   question: When a recommendation misses its target, what can a better ranking model actually fix?
   thesis: A returning shopper’s history may be stale. An item may be hard to retrieve under its assigned code. A long watch time may reflect video length as much as preference. I study these failure modes separately to identify when to update a user representation, change how items are indexed, or adjust the learning objective.
@@ -68,7 +68,7 @@
   url: /research/auditable-retrieval/
   title: AI Search and Agent Retrieval
   hero_title: AI Search and Agent Retrieval
-  hero_short: How can a search system tell which items are available and which skills fit an agent’s task?
+  hero_short: I develop search policies grounded in current inventory, test how searches affect recommendations, and help agents distinguish similar skills.
   summary: I study how search systems use behavioral and inventory data, and how agents retrieve skills whose requirements match a user’s request.
   question: What evidence was available when the system made a decision, and did that evidence affect the result?
   thesis: A search episode can appear in a model’s input without changing its ranking. A future search can leak into historical labels. An agent can find a family of relevant skills yet choose one whose requirements the user cannot meet. I test how these decisions change when the system sees different evidence.

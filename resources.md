@@ -2,14 +2,14 @@
 layout: research
 title: "Open-source quickstarts"
 permalink: /resources/
-description: "Run a small CPU example for DeltaGate, SIDInspector, SIDScope, or FocalSwap, with inputs, expected outputs, and next steps."
+description: "Run small CPU examples for DeltaGate, SIDInspector, SIDScope, FocalSwap, ONHC and OnsetCheck. Each guide includes inputs, expected outputs and next steps."
 ---
 <!-- Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4; existing research-site tokens retained. -->
 <div class="research-site">
   <section class="research-hero">
     <div class="research-shell">
       <h1>Start with a small example</h1>
-      <p class="lede">Try a CPU example for returning users, Semantic IDs, or search history. The table also links to a benchmark for agent skill retrieval and an atlas of production systems.</p>
+      <p class="lede">Try a CPU example for returning users, changing catalogs, Semantic IDs, search history or delayed labels. You can also explore the agent skill benchmark and the atlas of production systems.</p>
       <h2 id="choose-a-resource">Choose a resource</h2>
       <table class="resource-picker" aria-labelledby="choose-a-resource">
         <thead><tr><th scope="col">Resource</th><th scope="col">Use it to</th><th scope="col">When</th></tr></thead>
@@ -22,6 +22,8 @@ description: "Run a small CPU example for DeltaGate, SIDInspector, SIDScope, or 
             {% when 'sidinspector' %}<td>Check exported Semantic-ID mappings for collisions, code usage, and alignment.</td><td>Before training a recommender</td>
             {% when 'sidscope' %}<td>Check what a mapping exposes to retrieval or generation, including after a refresh.</td><td>When testing or refreshing an interface</td>
             {% when 'focalswap' %}<td>Compare the latest search episode against controls with the same scorer and candidates.</td><td>During ranking evaluation</td>
+            {% when 'onhc' %}<td>Check if a missed purchase can reach the top ten by changing ranking weights.</td><td>Before tuning ranking weights</td>
+            {% when 'onsetcheck' %}<td>Find historical labels still pending at prediction time.</td><td>Before using past outcomes as features</td>
             {% else %}<td>{{ artifact.summary }}</td><td>See quickstart</td>
             {% endcase %}
           </tr>
@@ -31,7 +33,7 @@ description: "Run a small CPU example for DeltaGate, SIDInspector, SIDScope, or 
         </tbody>
       </table>
       <p class="record-meta">For ongoing updates, see the <a class="text-link" href="https://jdding.github.io/recarch/changelog/">RecArch changelog</a> or each repository's commit history on GitHub.</p>
-      <p>Commands below use macOS/Linux shells and a separate virtual environment for each repository. SIDInspector and SIDScope share a Python import name, so keep their environments separate. On Windows, activate with <code>.venv\Scripts\activate</code> instead.</p>
+      <p>Commands use macOS/Linux shells. ONHC and OnsetCheck need only Python. Keep SIDInspector and SIDScope in separate virtual environments because they share an import name. On Windows, activate a virtual environment with <code>.venv\Scripts\activate</code>.</p>
     </div>
   </section>
   {% for artifact in site.data.open_source %}
@@ -50,12 +52,12 @@ description: "Run a small CPU example for DeltaGate, SIDInspector, SIDScope, or 
       <pre class="quickstart-code"><code>{{ start.commands | escape }}</code></pre>
       <p>{{ start.interpretation }}</p>
       <div class="hero-actions">
-        <a class="button primary" href="{{ start.guide_url }}">Use your own data</a>
+        <a class="button primary" href="{{ start.guide_url }}">{{ start.guide_label | default: "Use your own data" }}</a>
         <a class="button secondary" href="{{ artifact.repository_url }}">Repository</a>
         <a class="button secondary" href="{{ paper.digest_url }}">Paper digest</a>
         <a class="text-link" href="{{ program.url }}">{{ program.title }}</a>
       </div>
-      <p class="record-meta">Instructions checked against the <a class="text-link" href="{{ start.source_url }}">example source</a> on {{ start.reviewed_on }}. Commands pin that revision; expected outputs describe the bundled example, not a fresh reproduction of paper results.</p>
+      <p class="record-meta">Checked against the <a class="text-link" href="{{ start.source_url }}">example source</a> on {{ start.reviewed_on }}. The commands use that revision and the expected output covers only the bundled example.</p>
     </div>
   </section>
   {% endfor %}

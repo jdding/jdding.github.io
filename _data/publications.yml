@@ -1,5 +1,7 @@
 ---
 - id: onsetcheck
+  aliases: [OnsetCheck]
+  keywords: [label leakage, delayed feedback, pending labels]
   title: "When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions"
   year: 2027
   venue: Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining
@@ -37,6 +39,8 @@
     - title: Takeaway
       text: Search-onset evaluations need to check when historical outcomes become observable, even when every historical impression predates the prediction.
 - id: onhc
+  aliases: [ONHC]
+  keywords: [returning users, dormant users, candidate generation, catalog change]
   title: "Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation"
   year: 2027
   venue: Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining
@@ -74,6 +78,8 @@
     - title: Takeaway
       text: The test identifies cases where recovering the purchase requires a change to the signals, candidate set, or scoring rule. For the remaining cases, it leaves open whether a single set of weights will improve ranking on held-out shoppers.
 - id: lcd4ts
+  aliases: [LCD4TS]
+  keywords: [causal inference, time series]
   title: "Local Causal Discovery from Multivariate Time Series in the Presence of Latent Variables"
   year: 2027
   venue: AAAI 2027 Main Track
@@ -89,6 +95,7 @@
   digest_label: Paper record
   digest_note: Accepted to the AAAI 2027 Main Track.
 - id: gridbd-rec
+  keywords: [generative recommendation, semantic ID, diffusion]
   title: "GridBD-Rec: Boosting Generative Sequential Recommendation by Grid-Structured Semantic IDs and Block Discrete Diffusion"
   year: 2027
   venue: WSDM 2027 Main Track
@@ -106,8 +113,10 @@
   digest_label: Paper record
   digest_note: GridBD-Rec combines grid-structured Semantic IDs with block discrete diffusion for generative sequential recommendation.
 - id: focalswap
+  keywords: [search history, search episode, SESRec, UniSAR]
   contribution:
     label: FocalSwap
+    finding: Neither neutral masking nor category-matched comparisons showed a clear benefit from the latest search in the tested SESRec and UniSAR models.
     author_role: Sole author
     problem: Aggregate gains from search-augmented recommendation do not establish whether the latest search episode, earlier searches, or an input change explains the result.
     mechanism: Hold the target, candidates, recommendation history, and trained scorer fixed while comparing neutral masking with matched observed-search replacements.
@@ -154,8 +163,10 @@
     - title: Takeaway
       text: Comparing masking with matched observed-search replacements helps distinguish sensitivity to the intervention from evidence that a specific search episode contributes to a recommendation.
 - id: skillcontrast
+  keywords: [agent skill retrieval, SameCapRisk, reranking]
   contribution:
     label: SkillContrast
+    finding: At equal input length on SameCapRisk, SkillContrast more often placed the right skill in the top three without its conflicting sibling than TF-IDF did.
     problem: Similar skills can hide different conditions of use behind shared instructions.
     mechanism: Compare candidate skills with one another and feed the passages that distinguish them to a frozen reranker.
     evidence: On 1,235 benchmark requests, 54–72 more clean hits than TF-IDF selection at identical input lengths.
@@ -192,6 +203,8 @@
     - title: Takeaway
       text: At the same input length, the choice of passages affects whether the reranker can distinguish close candidates. The experiments measure retrieval, not execution safety or production latency.
 - id: tois-popularity-bias
+  aliases: [Mult-BiW, Mult-IPS]
+  keywords: [debiasing, popularity bias]
   title: Mitigating Popularity Bias in Recommendation with Global Listwise Learning and Progressive Bi-Weighting
   year: 2026
   venue: ACM Transactions on Information Systems (TOIS)
@@ -239,6 +252,7 @@
     - title: Takeaway
       text: Mult-BiW adjusts the training objective gradually so the model can learn item representations before applying stronger corrections for popularity bias.
 - id: sidscope
+  keywords: [semantic ID, mapping refresh, model reuse]
   digest_sources:
     - label: arXiv v2 · interface tests and mapping refresh
       url: https://arxiv.org/html/2608.18779v2
@@ -274,8 +288,10 @@
     - title: Takeaway
       text: Fixing mapping coverage and validating model reuse are separate checks. The DACT result comes from one offline reuse case and does not isolate the effect of code changes from the benefit of additional training.
 - id: igpo-ai-search
+  keywords: [inventory, search policy, CTR]
   contribution:
     label: IGPO
+    finding: In a 14-day online test, the full search system increased click-through rate and reduced audited errors.
     problem: A search policy can keep asking for items or attributes that the current catalog cannot supply.
     mechanism: Use inventory evidence to update the search policy without retraining the underlying model.
     evidence: In a 14-day online A/B test, the full system lifted relative CTR by 3.17% and reduced audited bad cases by 38.9%.
@@ -322,6 +338,8 @@
     - title: Takeaway
       text: Grounding the search policy in current inventory lets the system adapt its queries as the catalog changes.
 - id: dygraph
+  aliases: [DyGraph, HetSGFormer]
+  keywords: [cold start, graph learning]
   program: adaptive-recommendation
   title: 'Toward Practical Large-Scale Dynamic Heterogeneous Graph Embedding: Cold-Start Resilient Recommendation'
   year: 2026
@@ -363,6 +381,8 @@
     - title: Takeaway
       text: The two-stage design separates expensive global representation learning from targeted incremental refresh, supporting practical cold-start resilience under changing graph data.
 - id: task-dependency-graphs
+  aliases: [TDG]
+  keywords: [multi-task learning, signal erosion]
   program: adaptive-recommendation
   title: Personalized Task Dependency Graphs for Mitigating Signal Erosion in Multi-Task Recommendation
   year: 2026
@@ -398,8 +418,10 @@
     - title: Takeaway
       text: The work belongs to the recommendation line on reliable multi-objective modeling under changing user, item, and task signals.
 - id: sidinspector
+  keywords: [semantic ID, code collisions, generative recommendation]
   contribution:
     label: SIDInspector
+    finding: Even when every item has a unique code, the mapping can change which items appear related.
     author_role: First and corresponding author
     problem: A usable code vocabulary does not guarantee that each item remains distinguishable or retrievable.
     mechanism: Inspect exported item-to-code mappings before training, separating utilization, aliasing, alignment, and structural cost.
@@ -445,8 +467,10 @@
     - title: Takeaway
       text: Capacity, addressability, and prefix alignment are distinct, measurable properties of a Semantic-ID interface. Checking them before method-level evaluation or reuse avoids attributing downstream failures to the wrong layer.
 - id: deltagate
+  keywords: [returning users, dormant users, user reactivation, BERT4Rec]
   contribution:
     label: DeltaGate
+    finding: In offline Amazon Video Games tests, DeltaGate improved Hit@10 for BERT4Rec users returning after more than a year.
     author_role: First and corresponding author
     problem: A returning user provides no new behavior with which to update a stale history.
     mechanism: Use the inactivity gap to gate each dimension between personal history and a global prior while keeping the backbone frozen.
@@ -496,6 +520,8 @@
     - title: Deployment boundary
       text: Full retraining can achieve higher accuracy. DeltaGate leaves the backbone unchanged and adds about 66,000 trainable parameters at embedding dimension 128. The reported ranking scores are descriptive offline estimates under the paper's checkpoint selection protocol.
 - id: skillresolve-bench
+  aliases: [SameCapRisk, SameCapRisk-Bench, SkillResolve-Bench]
+  keywords: [agent skill retrieval, sibling risk]
   digest_sources:
     - label: arXiv v4 · benchmark and evaluation protocols
       url: https://arxiv.org/html/2606.10388v4
@@ -531,8 +557,10 @@
     - title: Takeaway
       text: Recall alone does not tell a user whether the list is free of conflicting alternatives. The benchmark reports both outcomes and counts clean hits separately. It measures what is retrieved, not harm from executing a skill.
 - id: hpgr
+  keywords: [generative recommendation, session modeling, preference learning]
   contribution:
     label: HPGR
+    finding: HPGR outperformed MTGR on AUC in the offline AppGallery evaluation.
     problem: Flat histories obscure session structure and spend attention on irrelevant interactions.
     mechanism: Combine session-aware masked-item pretraining with preference-guided sparse attention during fine-tuning.
     evidence: On the full APPGallery offline test set, HPGR reached 0.89288 AUC (0.01139 higher than MTGR), alongside an online A/B evaluation.
@@ -577,6 +605,8 @@
     - title: Takeaway
       text: Session structure and selective attention provide complementary controls over what a generative recommender learns from its history. Generalization beyond the reported industrial setting requires evaluation.
 - id: invariant-feature-learning
+  aliases: [DIFL]
+  keywords: [duration bias, watch time]
   title: Invariant feature learning for counterfactual watch-time prediction in video recommendation
   year: 2026
   venue: Proceedings of the AAAI Conference on Artificial Intelligence (AAAI '26)
@@ -609,6 +639,7 @@
     - title: Takeaway
       text: Invariant learning gives the counterfactual watch-time line a way to separate preference signal from duration conditions without committing to one discretization of time.
 - id: rpe4rec
+  keywords: [graph learning, relative position encoding]
   title: 'RPE4Rec: Enhancing Dynamic Node Retrieval with Efficient Relative Position Encoding for Recommendation Systems'
   year: 2026
   venue: Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining (WSDM '26)
@@ -643,6 +674,7 @@
     - title: Takeaway
       text: Relative positions help distinguish recent interactions from older ones when retrieving related items.
 - id: bis-nl2sql
+  keywords: [text to SQL, benchmark]
   published_date: "2024-12-07"
   preprint_date: "2024-10-30"
   digest_sources:
@@ -684,6 +716,8 @@
   doi_url: https://doi.org/10.1007/978-981-96-0808-9_27
   digest_note: A benchmark and evaluation study for NL2SQL services in business intelligence scenarios, connecting language interfaces with service-oriented data systems.
 - id: unified-low-rank-compression
+  aliases: [CTR]
+  keywords: [model compression, click through rate]
   digest_sources:
     - label: arXiv v2 · abstract and compression framework
       url: https://arxiv.org/abs/2405.18146v2
@@ -720,6 +754,7 @@
   doi_url: https://doi.org/10.1145/3637528.3671520
   digest_note: A CTR prediction paper on low-rank compression for reducing model cost while preserving practical ranking behavior.
 - id: pd-serve
+  keywords: [LLM serving, prefill, decoding]
   research_context: LLM serving systems
   title: 'P/D-Serve: Serving Disaggregated Large Language Model at Scale'
   year: 2024
@@ -754,6 +789,7 @@
     - title: Takeaway
       text: Disaggregated serving depends on how the cluster schedules computation and transfers state between devices.
 - id: acl-topic
+  keywords: [topic models, NLP]
   title: Neural Topic Modeling Based on Cycle Adversarial Training and Contrastive Learning
   year: 2023
   venue: "Findings of the Association for Computational Linguistics (ACL Findings '23)"
@@ -770,6 +806,8 @@
   doi_url: https://doi.org/10.18653/v1/2023.findings-acl.616
   digest_note: A neural topic modeling paper that combines cycle adversarial training and contrastive learning to improve topic representations.
 - id: continual-gcn
+  aliases: [ContGCN]
+  keywords: [continual learning, text classification]
   published_date: "2023-06-26"
   digest_sources:
     - label: AAAI publication · abstract and reported evaluation
@@ -803,6 +841,7 @@
   doi_url: https://doi.org/10.1609/aaai.v37i11.26611
   digest_note: A graph-learning paper for continual text classification, studying how graph convolutional models adapt as text data evolves.
 - id: naacl-epida
+  keywords: [NLP, data augmentation]
   title: 'EPiDA: An Easy Plug-in Data Augmentation Framework for High Performance Text Classification'
   year: 2022
   venue: Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics (NAACL '22)
@@ -820,6 +859,7 @@
   doi_url: https://doi.org/10.18653/v1/2022.naacl-main.349
   digest_note: A text-classification paper introducing an easy plug-in data augmentation framework for low-resource and high-performance settings.
 - id: neurips-dpssl
+  keywords: [semi-supervised learning]
   digest_sources:
     - label: arXiv v1 · abstract and method
       url: https://arxiv.org/abs/2110.13740v1
@@ -852,6 +892,7 @@
   digest_label: Digest
   digest_note: A robust semi-supervised learning paper that combines data programming signals with learning from few labeled examples.
 - id: emnlp-keygraph
+  keywords: [weak supervision, graph learning]
   title: Weakly-Supervised Text Classification Based on Keyword Graph
   year: 2021
   venue: Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP '21)
@@ -869,6 +910,7 @@
   doi_url: https://doi.org/10.18653/v1/2021.emnlp-main.222
   digest_note: A weakly supervised text classification paper that uses keyword graphs to propagate limited supervision into useful classification signals.
 - id: ai-assistance-live-streaming
+  keywords: [live streaming, field experiment]
   title: 'Effectiveness of AI Assistance in Live-Streaming: A Randomized Field Experiment'
   year: 2021
   venue: ICIS 2021 Proceedings (ICIS '21)
@@ -885,6 +927,7 @@
   digest_label: Paper record
   digest_note: A field-experiment study of AI assistance in live streaming, focusing on how algorithmic support changes creator behavior and platform outcomes.
 - id: sales-data-live-streaming
+  keywords: [live streaming, sales analytics]
   title: 'The Sales Data Sells: Effects of Real-Time Sales Analytics on Live Streaming Selling'
   year: 2021
   venue: ICIS 2021 Proceedings (ICIS '21)

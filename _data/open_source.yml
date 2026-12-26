@@ -112,3 +112,58 @@
       source .venv/bin/activate
       python -m pip install .
       python examples/custom_model.py
+
+- id: onhc
+  order: 5
+  program: adaptive-recommendation
+  title: ONHC
+  kind: Code artifact
+  record: WSDM 2027 Short Paper
+  summary: Test whether reweighting similarity and popularity can bring a returning shopper's next purchase into the top ten.
+  stack: Python · CPU · standard library
+  repository_url: https://github.com/jdding/old-histories-new-catalogs
+  publication_id: onhc
+  onboarding:
+    reviewed_on: "2026-12-26"
+    revision: e0556b067ae7ab5c294df135eb5a80bbc47860ec
+    requirements: Python 3 and its standard library.
+    input: The aggregate results shipped with the repository. No raw shopping records or training run are needed.
+    output: On the September data, 203 of 1,040 reachable purchases missed by equal weighting (19.52%) made the top ten under at least one of four alternatives. A single setting chosen on May and July data gained 73 hits and lost 82.
+    interpretation: The first count allows a different choice of weights for each purchase in hindsight. Applying the same weights across shoppers gave nine fewer hits than equal weighting. Both comparisons use frozen representations and completed-window popularity counts.
+    source_url: https://github.com/jdding/old-histories-new-catalogs/blob/e0556b067ae7ab5c294df135eb5a80bbc47860ec/scripts/paper_results.py
+    guide_url: https://github.com/jdding/old-histories-new-catalogs/blob/e0556b067ae7ab5c294df135eb5a80bbc47860ec/REPRODUCING.md
+    guide_label: Reproduction guide
+    commands: |
+      git clone https://github.com/jdding/old-histories-new-catalogs.git
+      cd old-histories-new-catalogs
+      git checkout e0556b067ae7ab5c294df135eb5a80bbc47860ec
+      python3 scripts/paper_results.py
+
+- id: onsetcheck
+  order: 6
+  program: auditable-retrieval
+  title: OnsetCheck
+  kind: Code artifact
+  record: WSDM 2027 Short Paper
+  summary: Check which historical labels a model could actually have seen at the moment of prediction.
+  stack: Python · CPU · standard library
+  repository_url: https://github.com/jdding/onsetprediction
+  publication_id: onsetcheck
+  onboarding:
+    reviewed_on: "2026-12-26"
+    revision: f21b269cdf7631292146801d3bdf915d0d079f89
+    requirements: Python 3.10 or newer and its standard library.
+    input: A bundled synthetic CSV with five prediction times and timestamps for when labels become observable.
+    output: In runs/example.json, unresolved_slot_rate is 0.5 and row_unresolved_rate is 0.4.
+    interpretation: Two of four historical labels were still pending. Two of five predictions had at least one pending label. Use the first rate to measure the share of unavailable labels and the second to count affected predictions.
+    source_url: https://github.com/jdding/onsetprediction/blob/f21b269cdf7631292146801d3bdf915d0d079f89/scripts/audit_prior_label_observability.py
+    guide_url: https://github.com/jdding/onsetprediction/blob/f21b269cdf7631292146801d3bdf915d0d079f89/docs/reproduction.md#audit-your-own-data
+    commands: |
+      git clone https://github.com/jdding/onsetprediction.git
+      cd onsetprediction
+      git checkout f21b269cdf7631292146801d3bdf915d0d079f89
+      sample=tests/fixtures/prior_label_observability.csv
+      python3 scripts/audit_prior_label_observability.py \
+        --history "$sample" --anchors "$sample" \
+        --observable-col observable_time_ms --output runs/example.json
+      cat runs/example.json
