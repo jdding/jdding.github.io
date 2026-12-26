@@ -5,7 +5,7 @@ title: "GridBD-Rec: Boosting Generative Sequential Recommendation by Grid-Struct
 permalink: /gridbd-rec/
 classes: wide
 publication_id: gridbd-rec
-description: "Accepted to the WSDM 2027 Main Track."
+description: "GridBD-Rec represents each item as a grid of codes and predicts the next item one row at a time."
 ---
 
 {% include paper-digest.html %}

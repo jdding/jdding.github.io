@@ -1557,6 +1557,7 @@ a.meta-topic:hover {
   padding: 22px;
 }
 .program-thesis-panel {
+  margin-top: 20px;
   display: grid;
   gap: 18px;
 }
@@ -1623,21 +1624,12 @@ a.meta-topic:hover {
   max-width: 78ch;
   color: var(--muted);
 }
-.program-reading-order {
-  font-size: var(--type-small);
-  color: var(--ink);
-}
 .program-panel {
   display: grid;
   gap: 14px;
 }
 .program-panel h3 {
   font-size: 1.15rem;
-}
-.program-panel-intro {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--type-meta);
 }
 .program-artifact-list {
   display: grid;

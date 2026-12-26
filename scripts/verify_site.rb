@@ -133,6 +133,10 @@ programs.each do |program|
   expected_ids = papers.select { |p| p['program'] == program['id'] }.map { |p| p['id'] }.sort
   rendered_ids = page_doc.css('[data-program-paper-id]').map { |el| el['data-program-paper-id'] }.sort
   check.call(rendered_ids == expected_ids, "#{program['id']}: research line page paper set mismatch")
+  page_doc.css('[data-program-paper-id]').each do |entry|
+    id = entry['data-program-paper-id']
+    check.call(!!entry.at_css('.sole-author') == (by_id.fetch(id)['authors'] == 'Jiandong Ding'), "#{id}: research line author role mismatch")
+  end
   program['representative_publication_ids'].each do |id|
     paper = by_id.fetch(id)
     card = page_doc.at_css(".program-evidence-card[data-publication-id='#{id}']")
@@ -162,6 +166,11 @@ papers.each do |p|
   end
   check.call(row.at_css('[itemprop="isPartOf"]')['data-venue-name'] == p['venue'], "#{id}: searchable venue differs from source")
   check.call(row['data-doi'] == (p['doi_url'] || p['assigned_doi']), "#{id}: searchable DOI mismatch")
+  solo = p['authors'] == 'Jiandong Ding'
+  check.call(row.at_css('[itemprop="creditText"]').text.strip == p['authors'], "#{id}: author metadata altered")
+  [row, doc].each do |surface|
+    check.call(surface.css('.sole-author').map(&:text) == (solo ? ['Sole author'] : []), "#{id}: incorrect sole author label")
+  end
   if p['year'] == 2027 && p['venue_short'] == 'WSDM'
     track = %w[onhc onsetcheck].include?(id) ? 'Short Paper' : 'Main Track'
     check.call(row.at_css('.venue-name').text.strip == "WSDM 2027 #{track}", "#{id}: WSDM track mismatch")

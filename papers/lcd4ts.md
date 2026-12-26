@@ -5,7 +5,7 @@ title: "Local Causal Discovery from Multivariate Time Series in the Presence of 
 permalink: /lcd4ts/
 classes: wide
 publication_id: lcd4ts
-description: "Accepted to the AAAI 2027 Main Track."
+description: "LCD4TS looks for the direct neighbors of one target in a time series, even when some common causes are unobserved."
 ---
 
 {% include paper-digest.html %}

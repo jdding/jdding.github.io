@@ -30,7 +30,7 @@ classes: wide
             {% if profile %}<a rel="me" href="{{ profile.url }}">{{ profile.name }}</a>{% endif %}
           {% endfor %}
         </nav>
-        <p class="lede">I study how to keep recommendations reliable as users and catalogs change, and how AI agents find the information and skills they need for a task.</p>
+        <p class="lede">Which signals can recommender systems and AI agents rely on? I test how user history, item codes and search results affect ranking and use those findings to improve retrieval.</p>
         <div class="identity-facts" aria-label="Professional profile">
           <div>
             <span>Track record</span>

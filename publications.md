@@ -60,7 +60,7 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
                   {% if paper.digest_url %}<a class="record-title-link" href="{{ paper.digest_url }}" itemprop="url">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
                 </h3>
                 <div class="record-meta meta-lines">
-                  <span itemprop="creditText" class="record-authors">{% include author-list.html authors=paper.authors %}</span>
+                  <span>{% include author-list.html authors=paper.authors credit=true %}</span>
                   <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="{{ site.url }}/#person">
                     <meta itemprop="name" content="Jiandong Ding (丁建栋)">
                   </span>

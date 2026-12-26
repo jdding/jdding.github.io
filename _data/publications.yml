@@ -23,7 +23,12 @@
   code_label: Code
   digest_url: "/onsetcheck/"
   digest_label: Digest
-  digest_note: Audits whether the apparent accuracy of search-onset prediction depends on historical outcomes that are still pending at prediction time.
+  digest_note: OnsetCheck tests how much a model gains from seeing search outcomes that were still unknown at prediction time.
+  related_work:
+    - publication_id: focalswap
+      relationship: FocalSwap studies the other direction. Once a search is observable, does it change what the feed recommends?
+    - publication_id: onhc
+      relationship: ONHC asks what a ranker can recover from the signals it has when a shopper returns.
   digest_sources:
     - label: arXiv v1 · abstract and reported results
       url: https://arxiv.org/abs/2612.33828v1
@@ -62,7 +67,12 @@
   code_label: Code
   digest_url: "/onhc/"
   digest_label: Digest
-  digest_note: Diagnoses whether reweighting existing recommendation signals can bring a returning shopper’s next purchase into the top results.
+  digest_note: ONHC tests whether a returning shopper’s next purchase can reach the top ten by reweighting similarity and popularity.
+  related_work:
+    - publication_id: focalswap
+      relationship: Where ONHC tests what a scoring rule could recover, FocalSwap tests whether a trained ranker actually uses a particular search.
+    - publication_id: onsetcheck
+      relationship: OnsetCheck identifies historical outcomes that were still unknown when the model made its prediction.
   digest_sources:
     - label: arXiv v1 · abstract and reported results
       url: https://arxiv.org/abs/2612.34130v1
@@ -92,9 +102,19 @@
   selected: false
   status: accepted
   digest_url: "/lcd4ts/"
-  digest_label: Paper record
-  digest_note: Accepted to the AAAI 2027 Main Track.
+  digest_label: Digest
+  digest_note: LCD4TS looks for the direct neighbors of one target in a time series, even when some common causes are unobserved.
+  digest_blocks:
+    - title: Why focus on one variable?
+      text: An engineer investigating an alarm may only need to know which signals are directly connected to it. Learning every relationship in the system can be expensive, especially when each signal has many possible time lags.
+    - title: How LCD4TS works
+      text: LCD4TS first screens variables and time lags to identify the target’s Markov blanket, then narrows it to adjacent nodes. It uses temporal order and graph rules to orient edges, expanding the search only when extra connections could help resolve a direction.
+    - title: Results on DREAM4
+      text: In each of five networks with ten nodes, the study hid one node at random and chose an observed target. It repeated the experiment 30 times. For ranking directed edges around that target, LCD4TS achieved mean AUPR of 0.267 and AUROC of 0.560. VARLiNGAM, the strongest baseline, scored 0.224 and 0.531.
+    - title: What the guarantee covers
+      text: Under the paper’s assumptions and with exact conditional independence tests, LCD4TS recovers the target’s neighbors and the endpoint marks identifiable from the data. With finite samples, errors in these tests can affect both adjacency and direction.
 - id: gridbd-rec
+  aliases: [GridBD-Rec]
   keywords: [generative recommendation, semantic ID, SID, diffusion]
   title: "GridBD-Rec: Boosting Generative Sequential Recommendation by Grid-Structured Semantic IDs and Block Discrete Diffusion"
   year: 2027
@@ -109,9 +129,32 @@
   selected: false
   status: accepted
   assigned_doi: 10.1145/3862322.3863508
+  code_url: https://github.com/hentuatua/GridBD-Rec
+  code_use: Encode an item catalog as grids and train a sequential recommender on those codes.
   digest_url: "/gridbd-rec/"
-  digest_label: Paper record
-  digest_note: GridBD-Rec combines grid-structured Semantic IDs with block discrete diffusion for generative sequential recommendation.
+  digest_label: Digest
+  digest_note: GridBD-Rec represents each item as a grid of codes and predicts the next item one row at a time.
+  digest_sources:
+    - label: Grid-SID tokenizer · residual and product quantization
+      url: https://github.com/hentuatua/GridBD-Rec/blob/919bcb355aca0518d5b7d2891f022e9451dfc63d/rpq_vae/rpq_tokenizer.py#L270-L346
+    - label: Block diffusion · generation within each row
+      url: https://github.com/hentuatua/GridBD-Rec/blob/919bcb355aca0518d5b7d2891f022e9451dfc63d/sbd/model.py#L1434-L1509
+    - label: Catalog constraints in beam search
+      url: https://github.com/hentuatua/GridBD-Rec/blob/919bcb355aca0518d5b7d2891f022e9451dfc63d/sbd/global_beam_decode.py#L69
+  related_work:
+    - publication_id: sidinspector
+      relationship: SIDInspector checks the item-to-code mapping for collisions and uneven code use before training.
+    - publication_id: sidscope
+      relationship: SIDScope tests which candidates a mapping makes available to a recommender.
+  digest_blocks:
+    - title: Why a grid?
+      text: A generative recommender predicts an item by generating its identifier. Generating a flat sequence one code at a time imposes an order even on codes that describe different parts of the same representation.
+    - title: Encoding the catalog
+      text: The RPQ-VAE tokenizer splits an item representation into parts and assigns each part a code. Together they form a row. Each new row encodes what the previous rows left out.
+    - title: Predicting the next item
+      text: Given a user’s interaction history, the model generates rows in order. Within a row, block discrete diffusion refines the codes together. Constrained beam search keeps partial predictions compatible with items in the catalog.
+    - title: Exploring the implementation
+      text: The reference implementation lets you inspect the exported item-to-grid mapping before training the sequence model. This separates questions about which items have distinct codes from questions about how well the model predicts them.
 - id: focalswap
   keywords: [search history, search episode, SESRec, UniSAR]
   contribution:
@@ -150,7 +193,12 @@
   image_width: 1600
   image_height: 900
   digest_image: true
-  digest_note: A sole-authored WSDM 2027 Main Track paper introducing FocalSwap to test whether the latest search episode contributes to a recommendation.
+  digest_note: FocalSwap tests how a recommendation changes when the latest search is masked or replaced while the scorer and candidates stay fixed.
+  related_work:
+    - publication_id: onsetcheck
+      relationship: OnsetCheck reverses the prediction task. Can a model anticipate a search from feed activity using only outcomes already known?
+    - publication_id: onhc
+      relationship: ONHC examines a limit of reweighting. Can the available signals ever put a returning shopper’s next purchase in the top ten?
   digest_sources:
     - label: arXiv v3 · abstract and reported results
       url: https://arxiv.org/abs/2611.06044v3

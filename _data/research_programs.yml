@@ -6,49 +6,49 @@
   hero_title: Reliable Recommender Systems
   hero_short: I develop methods to adapt recommendations for returning users, test which items Semantic IDs make retrievable, and reduce ranking bias.
   summary: I study how user history, item representations, and biased feedback affect which items a recommender can retrieve and rank.
-  question: When a recommendation misses its target, what can a better ranking model actually fix?
-  thesis: A returning shopper’s history may be stale. An item may be hard to retrieve under its assigned code. A long watch time may reflect video length as much as preference. I study these failure modes separately to identify when to update a user representation, change how items are indexed, or adjust the learning objective.
+  question: When a recommender misses the right item, can a better ranking model fix it?
+  thesis: I test whether the item can reach the top results with the current signals, then look for gaps in user history, item codes or feedback.
   representative_publication_ids: [deltagate, hpgr, sidinspector]
   subtracks:
     - id: reactivation-and-sequences
       title: Returning users and changing preferences
       summary: What can a recommender learn from purchases made before a long absence?
-      reading_order: DeltaGate adjusts how much to trust a returning user’s history. Old Histories, New Catalogs tests when reweighting existing signals can recover the next purchase.
+      reading_order: DeltaGate adapts a model for returning users. ONHC tests when reweighting the available signals cannot recover their next purchase.
       publication_ids: [deltagate, onhc]
     - id: semantic-id-diagnostics
       title: Generative recommendation and Semantic IDs
       summary: How do session structure and item codes affect the candidates a model can generate?
-      reading_order: HPGR models sessions and preferences. GridBD-Rec uses grid-structured item codes and discrete diffusion. SIDInspector examines the item mapping before training, and SIDScope tests retrieval and model reuse after the mapping changes.
+      reading_order: HPGR and GridBD-Rec generate recommendations. SIDInspector and SIDScope test how the item codes constrain retrieval.
       publication_ids: [hpgr, gridbd-rec, sidinspector, sidscope]
     - id: dynamic-retrieval-and-graphs
       title: Dynamic retrieval and graph updates
       summary: How can retrieval keep up with new interactions and cold-start items?
-      reading_order: RPE4Rec encodes recent co-occurrences and their relative positions. DyGraph updates graph embeddings as new interactions arrive.
+      reading_order: RPE4Rec tracks recent co-occurrences. DyGraph updates embeddings as interactions arrive.
       publication_ids: [rpe4rec, dygraph]
     - id: debiasing-multitask-and-efficiency
       title: Feedback bias and efficient ranking
       summary: How much of a ranking signal survives biased exposure, competing objectives, or model compression?
-      reading_order: DIFL and Mult-BiW study duration and popularity bias. Personalized task graphs address signal loss across tasks, and low-rank compression tests how much ranking quality a smaller model can retain.
+      reading_order: These studies examine which signals survive biased feedback, competing objectives and model compression.
       publication_ids: [invariant-feature-learning, tois-popularity-bias, task-dependency-graphs, unified-low-rank-compression]
   recarch_links:
     - title: Long User Sequence Modeling
       url: https://jdding.github.io/recarch/en/topics/long-user-sequence-modeling/
-      note: Side-by-side comparison of production systems on sequence length, serving latency, and reported online metrics in RecArch.
+      note: Compare sequence lengths, serving latency and online results.
     - title: Semantic IDs and Item Tokenization
       url: https://jdding.github.io/recarch/en/topics/semantic-id-tokenization/
-      note: Comparison of Semantic-ID tokenizers across hierarchy, collision handling, codebook health, and ranking reuse in RecArch.
+      note: Compare code hierarchies, collisions and reuse after a catalog update.
     - title: Generative Retrieval
       url: https://jdding.github.io/recarch/en/topics/generative-retrieval/
-      note: Comparison of generative retrieval and ranking architectures in RecArch, including deployment setups, baselines, and serving trade-offs.
+      note: Explore how production systems generate and rank candidates.
     - title: HPGR system card
       url: https://jdding.github.io/recarch/en/systems/huawei-hpgr-2026/
-      note: Structured deployment summary of HPGR alongside peer industrial recommenders.
+      note: See how HPGR fits into a production recommender.
     - title: Device-cloud recommendation
       url: https://jdding.github.io/recarch/en/topics/device-cloud-recommendation/
-      note: Compares on-device reranking, cache-based fallback, and device-generated queries for cloud retrieval. It also explains how to test whether on-device retrieval adds useful candidates beyond the cloud pool.
+      note: When does retrieval on the device find items the cloud missed?
     - title: Recursive Self-Improvement for Recommenders
       url: https://jdding.github.io/recarch/en/topics/recommendation-rsi/
-      note: Industrial cases on how agents propose model changes, allocate trial budgets, and decide which candidates warrant full training or an online test.
+      note: How do agents choose which model changes to train and test?
   open_questions:
     - When does a returning user’s history still predict what they will buy from a new catalog?
     - Which changes to Semantic IDs require retraining a generative recommender?
@@ -70,32 +70,32 @@
   hero_title: AI Search and Agent Retrieval
   hero_short: I develop search policies grounded in current inventory, test how searches affect recommendations, and help agents distinguish similar skills.
   summary: I study how search systems use behavioral and inventory data, and how agents retrieve skills whose requirements match a user’s request.
-  question: What evidence was available when the system made a decision, and did that evidence affect the result?
-  thesis: A search episode can appear in a model’s input without changing its ranking. A future search can leak into historical labels. An agent can find a family of relevant skills yet choose one whose requirements the user cannot meet. I test how these decisions change when the system sees different evidence.
+  question: Which information was available at decision time, and did it change the result?
+  thesis: I test how search results change with inventory, how searches affect feed rankings and how agents distinguish skills with different requirements.
   representative_publication_ids: [igpo-ai-search, focalswap, skillcontrast]
   subtracks:
     - id: inventory-grounded-search
       title: Inventory-grounded AI search
       summary: How can a search policy adapt to what is available in a changing catalog?
-      reading_order: IGPO uses inventory evidence to revise the search policy while keeping the underlying model fixed.
+      reading_order: IGPO changes the search policy as inventory changes while keeping the model fixed.
       publication_ids: [igpo-ai-search]
     - id: search-rec-attribution
       title: Search and recommendation
       summary: What can a feed model learn from past searches, and when are their outcomes observable?
-      reading_order: FocalSwap tests whether the latest search changes a recommendation. OnsetCheck examines the reverse direction by auditing predictions of a search after a feed impression.
+      reading_order: FocalSwap tests whether the latest search changes feed rankings. OnsetCheck audits which past outcomes are observable when predicting the next search.
       publication_ids: [focalswap, onsetcheck]
     - id: agent-skill-and-ai-search
       title: Agent skill retrieval and reranking
       summary: How can an agent distinguish skills that perform similar tasks under different conditions?
-      reading_order: Right Family, Wrong Skill measures exposure to risky alternatives. SkillContrast shows how to give the reranker the passages that distinguish candidates.
+      reading_order: Right Family, Wrong Skill measures how often incompatible skills surface. SkillContrast helps a reranker tell them apart.
       publication_ids: [skillresolve-bench, skillcontrast]
   recarch_links:
     - title: How Agents Use Recommendation
       url: https://jdding.github.io/recarch/en/topics/agentic-recommendation/
-      note: Industrial cases on how agents pass user constraints and preferences to retrieval and ranking, and what each online evaluation tested.
+      note: See how agents pass user preferences and constraints to a ranker.
     - title: RecArch for AI Agents
       url: https://jdding.github.io/recarch/en/ai/
-      note: Bilingual architecture library with llms.txt, structured JSON cards, and an Agent Skill built under strict reported-vs-unreported evidence rules.
+      note: Access bilingual system cards, structured data and an agent skill.
   open_questions:
     - When should a change in inventory trigger a different search strategy?
     - How can we measure the contribution of one search episode across several rounds of recommendation and feedback?

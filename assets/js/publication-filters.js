@@ -20,6 +20,7 @@ const years = [...document.querySelectorAll('.year-block')].map(section => ({
       row.querySelector('[itemprop="creditText"]').textContent,
       venue.textContent, venue.dataset.venueName, section.id,
       row.dataset.method, row.dataset.aliases, row.dataset.keywords, row.dataset.doi,
+      row.querySelector('.sole-author')?.textContent,
       row.querySelector('.publication-status')?.textContent,
       row.querySelector('.rank-ccf')?.textContent,
       row.querySelector('.record-authors strong') && filters.dataset.owner,

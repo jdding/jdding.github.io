@@ -17,16 +17,7 @@ description: "Run small CPU examples for DeltaGate, SIDInspector, SIDScope, Foca
           {% for artifact in site.data.open_source %}
           <tr>
             <th scope="row"><a class="text-link" href="#{{ artifact.id }}" data-scroll-ignore>{{ artifact.title }}</a></th>
-            {% case artifact.id %}
-            {% when 'deltagate' %}<td>Adapt a frozen recommender for users returning without new activity.</td><td>After training the backbone</td>
-            {% when 'sidinspector' %}<td>Check exported Semantic-ID mappings for collisions, code usage, and alignment.</td><td>Before training a recommender</td>
-            {% when 'sidscope' %}<td>Check what a mapping exposes to retrieval or generation, including after a refresh.</td><td>When testing or refreshing an interface</td>
-            {% when 'focalswap' %}<td>Compare the latest search episode against controls with the same scorer and candidates.</td><td>During ranking evaluation</td>
-            {% when 'onhc' %}<td>Check if a missed purchase can reach the top ten by changing ranking weights.</td><td>Before tuning ranking weights</td>
-            {% when 'onsetcheck' %}<td>Find historical labels still pending at prediction time.</td><td>Before using past outcomes as features</td>
-            {% when 'samecaprisk' %}<td>Measure how often conflicting skills appear alongside useful ones.</td><td>When evaluating agent skill retrieval</td>
-            {% else %}<td>{{ artifact.summary }}</td><td>See quickstart</td>
-            {% endcase %}
+            <td>{{ artifact.task | default: artifact.summary }}</td><td>{{ artifact.use_when | default: 'See quickstart' }}</td>
           </tr>
           {% endfor %}
           <tr><th scope="row"><a class="text-link" href="https://jdding.github.io/recarch/">RecArch</a></th><td>Explore a reference architecture for recommender systems.</td><td>During system design</td></tr>

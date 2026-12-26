@@ -1,4 +1,6 @@
 - id: deltagate
+  task: Adapt a frozen recommender for users returning without new activity.
+  use_when: After training the backbone
   order: 1
   program: adaptive-recommendation
   title: DeltaGate
@@ -28,6 +30,8 @@
       python tests/smoke_imports.py
 
 - id: sidinspector
+  task: Check exported Semantic-ID mappings for collisions, code usage, and alignment.
+  use_when: Before training a recommender
   order: 2
   program: adaptive-recommendation
   title: SIDInspector
@@ -57,6 +61,8 @@
       python examples/run_reviewer_quickstart.py
 
 - id: sidscope
+  task: Check what a mapping exposes to retrieval or generation, including after a refresh.
+  use_when: When testing or refreshing an interface
   order: 3
   program: adaptive-recommendation
   title: SIDScope
@@ -86,6 +92,8 @@
       python examples/run_toy_diagnostic.py
 
 - id: focalswap
+  task: Compare the latest search episode against controls with the same scorer and candidates.
+  use_when: During ranking evaluation
   order: 4
   program: auditable-retrieval
   title: FocalSwap
@@ -114,6 +122,8 @@
       python examples/custom_model.py
 
 - id: onhc
+  task: Check if a missed purchase can reach the top ten by changing ranking weights.
+  use_when: Before tuning ranking weights
   order: 5
   program: adaptive-recommendation
   title: ONHC
@@ -140,6 +150,8 @@
       python3 scripts/paper_results.py
 
 - id: onsetcheck
+  task: Find historical labels still pending at prediction time.
+  use_when: Before using past outcomes as features
   order: 6
   program: auditable-retrieval
   title: OnsetCheck
@@ -169,6 +181,8 @@
       cat runs/example.json
 
 - id: samecaprisk
+  task: Measure how often conflicting skills appear alongside useful ones.
+  use_when: When evaluating agent skill retrieval
   order: 7
   program: auditable-retrieval
   title: SameCapRisk
