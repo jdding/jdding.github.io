@@ -2,7 +2,7 @@
 
 This is the personal research site of Jiandong Ding, Principal Algorithm Expert at Huawei Technologies Co. Ltd., Shanghai, China.
 
-The site is organized around two research lines: Adaptive Recommendation under Change, and Auditable AI Retrieval and Interfaces. The homepage connects each line to representative mechanisms, evidence, and public resources, and briefly describes earlier learning methods and industrial systems below the research examples.
+Reliable Recommender Systems covers returning users, generative recommendation, Semantic IDs, dynamic retrieval, and ranking under biased feedback. AI Search and Agent Retrieval covers inventory-grounded search, interactions between search and recommendation, and skill selection for agents.
 
 The publication record is also browsable by three broad topics:
 
@@ -13,8 +13,8 @@ The publication record is also browsable by three broad topics:
 Primary human-readable pages:
 
 - Home: https://jdding.github.io/
-- Research line 01 — Adaptive Recommendation under Change: https://jdding.github.io/research/adaptive-recommendation/
-- Research line 02 — Auditable AI Retrieval and Interfaces: https://jdding.github.io/research/auditable-retrieval/
+- Research line 01 — Reliable Recommender Systems: https://jdding.github.io/research/adaptive-recommendation/
+- Research line 02 — AI Search and Agent Retrieval: https://jdding.github.io/research/auditable-retrieval/
 - Full publications: https://jdding.github.io/publications/
 - Open-source quickstarts: https://jdding.github.io/resources/
 - Collaborations and research internships: https://jdding.github.io/collaborations/

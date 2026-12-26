@@ -2,33 +2,41 @@
   order: 1
   number: "01"
   url: /research/adaptive-recommendation/
-  title: Adaptive Recommendation under Change
-  hero_title: Adaptive recommendation
-  hero_short: Recommendation for changing users, catalogs, and operating conditions.
-  summary: I study how recommendation systems should adapt when user evidence becomes stale, catalogs evolve, and production constraints limit what can safely change.
-  question: How can recommendation models adapt to stale user histories, evolving catalogs, exposure bias, and strict serving budgets without destabilizing production backbones?
-  thesis: Production recommenders rarely operate in stationary settings. Users return after months of silence, interaction histories span heterogeneous sessions, popularity and duration confound feedback, and serving budgets restrict retraining. This research line develops targeted adaptation plugins, hierarchical sequence models, incremental graph updates, and debiased objectives that stay inspectable under real deployment constraints.
-  representative_publication_ids: [deltagate, hpgr]
+  title: Reliable Recommender Systems
+  hero_title: Reliable Recommender Systems
+  hero_short: Which items can a recommender still find when user histories are incomplete or feedback is biased?
+  summary: I study how user history, item representations, and biased feedback affect which items a recommender can retrieve and rank.
+  question: When a recommendation misses its target, what can a better ranking model actually fix?
+  thesis: A returning shopper’s history may be stale. An item may be hard to retrieve under its assigned code. A long watch time may reflect video length as much as preference. I study these failure modes separately to identify when to update a user representation, change how items are indexed, or adjust the learning objective.
+  representative_publication_ids: [deltagate, hpgr, sidinspector]
   subtracks:
     - id: reactivation-and-sequences
-      title: User reactivation and structured sequence modeling
-      summary: Adapting to returning users with stale histories and modeling hierarchical preference structure beyond flat interaction logs.
-      reading_order: Start with DeltaGate for zero-observation reactivation on a frozen backbone and Old Histories, New Catalogs for the limits of reweighting stale signals. Then read HPGR for session-aware generative ranking.
-      publication_ids: [deltagate, onhc, hpgr]
+      title: Returning users and changing preferences
+      summary: What can a recommender learn from purchases made before a long absence?
+      reading_order: DeltaGate adjusts how much to trust a returning user’s history. Old Histories, New Catalogs tests when reweighting existing signals can recover the next purchase.
+      publication_ids: [deltagate, onhc]
+    - id: semantic-id-diagnostics
+      title: Generative recommendation and Semantic IDs
+      summary: How do session structure and item codes affect the candidates a model can generate?
+      reading_order: HPGR models sessions and preferences. GridBD-Rec uses grid-structured item codes and discrete diffusion. SIDInspector examines the item mapping before training, and SIDScope tests retrieval and model reuse after the mapping changes.
+      publication_ids: [hpgr, gridbd-rec, sidinspector, sidscope]
     - id: dynamic-retrieval-and-graphs
-      title: Dynamic retrieval and incremental graph refresh
-      summary: Keeping short-term co-occurrence signals and billion-scale heterogeneous graphs fresh under cold-start and evolving interactions.
-      reading_order: Read RPE4Rec for lightweight short-term position encoding, and DyGraph (HetSGFormer + incremental updates) for scalable graph refresh.
+      title: Dynamic retrieval and graph updates
+      summary: How can retrieval keep up with new interactions and cold-start items?
+      reading_order: RPE4Rec encodes recent co-occurrences and their relative positions. DyGraph updates graph embeddings as new interactions arrive.
       publication_ids: [rpe4rec, dygraph]
     - id: debiasing-multitask-and-efficiency
-      title: Debiasing, multi-task modeling, and serving efficiency
-      summary: Separating preference signal from duration and popularity confounding, reducing multi-task signal erosion, and compressing CTR models for serving budgets.
-      reading_order: Read DIFL and Mult-BiW for duration and popularity debiasing, Personalized Task Dependency Graphs for sparse conversion tasks, and Unified Low-Rank Compression for model efficiency.
+      title: Feedback bias and efficient ranking
+      summary: How much of a ranking signal survives biased exposure, competing objectives, or model compression?
+      reading_order: DIFL and Mult-BiW study duration and popularity bias. Personalized task graphs address signal loss across tasks, and low-rank compression tests how much ranking quality a smaller model can retain.
       publication_ids: [invariant-feature-learning, tois-popularity-bias, task-dependency-graphs, unified-low-rank-compression]
   recarch_links:
     - title: Long User Sequence Modeling
       url: https://jdding.github.io/recarch/en/topics/long-user-sequence-modeling/
       note: Side-by-side comparison of production systems on sequence length, serving latency, and reported online metrics in RecArch.
+    - title: Semantic IDs and Item Tokenization
+      url: https://jdding.github.io/recarch/en/topics/semantic-id-tokenization/
+      note: Comparison of Semantic-ID tokenizers across hierarchy, collision handling, codebook health, and ranking reuse in RecArch.
     - title: Generative Retrieval
       url: https://jdding.github.io/recarch/en/topics/generative-retrieval/
       note: Comparison of generative retrieval and ranking architectures in RecArch, including deployment setups, baselines, and serving trade-offs.
@@ -42,53 +50,46 @@
       url: https://jdding.github.io/recarch/en/topics/recommendation-rsi/
       note: Industrial cases on how agents propose model changes, allocate trial budgets, and decide which candidates warrant full training or an online test.
   open_questions:
-    - How should reactivation modules combine elapsed-gap signals with partial contextual cues while preserving zero backbone drift?
-    - When catalogs and user interests drift together, how can hierarchical generative recommenders decide which history segments to retain or refresh?
-    - Which lightweight debiasing and compression constraints remain stable across multi-objective production rerankers?
+    - When does a returning user’s history still predict what they will buy from a new catalog?
+    - Which changes to Semantic IDs require retraining a generative recommender?
+    - How can we reduce feedback bias while keeping ranking accurate within a fixed serving budget?
   themes:
-    - Zero-observation user reactivation after long inactivity
-    - Generative and sequential recommendation under changing intent
-    - Dynamic retrieval, graph learning, and efficient ranking models
+    - User reactivation and changing preferences
+    - Generative recommendation and Semantic IDs
+    - Dynamic retrieval and graph updates
+    - Feedback bias, multi-task learning, and efficient ranking
   topics:
     - slug: recommender-systems
       label: Recommender Systems
-    - slug: data-mining
-      label: Data Mining
 
 - id: auditable-retrieval
   order: 2
   number: "02"
   url: /research/auditable-retrieval/
-  title: Auditable AI Retrieval and Interfaces
-  hero_title: Auditable AI retrieval
-  hero_short: Evidence, interfaces, and risk in AI search and capability retrieval.
-  summary: I study whether AI retrieval systems use the right evidence, expose dependable interfaces, and control misleading or unsafe retrieval behavior before deployment.
-  question: How can we inspect, attribute, and verify retrieval interfaces—across search-augmented recommendation, Semantic IDs, and agent skill libraries—before they become production dependencies?
-  thesis: Modern AI systems increasingly rely on learned intermediate interfaces—such as search-episode inputs, Semantic-ID vocabularies, agent skill catalogs, and grounded search policies—whose failures are easy to miss in aggregate offline metrics. This line builds controlled attribution tests, mapping-first diagnostic toolkits, paired risk-exposure benchmarks, and difference-aware selectors that expose failure modes before downstream training or deployment.
-  representative_publication_ids: [focalswap, sidinspector, skillcontrast]
+  title: AI Search and Agent Retrieval
+  hero_title: AI Search and Agent Retrieval
+  hero_short: How can a search system tell which items are available and which skills fit an agent’s task?
+  summary: I study how search systems use behavioral and inventory data, and how agents retrieve skills whose requirements match a user’s request.
+  question: What evidence was available when the system made a decision, and did that evidence affect the result?
+  thesis: A search episode can appear in a model’s input without changing its ranking. A future search can leak into historical labels. An agent can find a family of relevant skills yet choose one whose requirements the user cannot meet. I test how these decisions change when the system sees different evidence.
+  representative_publication_ids: [igpo-ai-search, focalswap, skillcontrast]
   subtracks:
+    - id: inventory-grounded-search
+      title: Inventory-grounded AI search
+      summary: How can a search policy adapt to what is available in a changing catalog?
+      reading_order: IGPO uses inventory evidence to revise the search policy while keeping the underlying model fixed.
+      publication_ids: [igpo-ai-search]
     - id: search-rec-attribution
-      title: Search–recommendation interaction and attribution
-      summary: Testing what search behavior contributes to recommendation rankings and when past search outcomes become valid inputs to a feed prediction.
-      reading_order: Start with FocalSwap for controlled tests of the latest search episode, then read OnsetCheck for an audit of historical label availability at prediction time.
+      title: Search and recommendation
+      summary: What can a feed model learn from past searches, and when are their outcomes observable?
+      reading_order: FocalSwap tests whether the latest search changes a recommendation. OnsetCheck examines the reverse direction by auditing predictions of a search after a feed impression.
       publication_ids: [focalswap, onsetcheck]
-    - id: semantic-id-diagnostics
-      title: Semantic-ID interface diagnostics
-      summary: Auditing exported item-to-code mappings for capacity, aliasing, prefix alignment, candidate exposure, and generator reuse after mapping refresh.
-      reading_order: Start with SIDInspector for static mapping diagnostics before training, then read SIDScope for candidate exposure, path resolution, and refresh reuse checks.
-      publication_ids: [sidinspector, sidscope]
     - id: agent-skill-and-ai-search
-      title: Agent skill retrieval, AI search, and service benchmarks
-      summary: Measuring same-capability sibling risk in agent skill retrieval, preserving distinguishing passages for frozen rerankers, grounding AI search policies in live inventory, and evaluating NL2SQL services.
-      reading_order: Read SameCapRisk-Bench to see the same-family risk-exposure failure mode, then SkillContrast for difference-guided reranking input selection; see IGPO for inventory-grounded AI search and BIS for NL2SQL service evaluation.
-      publication_ids: [skillresolve-bench, skillcontrast, igpo-ai-search, bis-nl2sql]
+      title: Agent skill retrieval and reranking
+      summary: How can an agent distinguish skills that perform similar tasks under different conditions?
+      reading_order: Right Family, Wrong Skill measures exposure to risky alternatives. SkillContrast shows how to give the reranker the passages that distinguish candidates.
+      publication_ids: [skillresolve-bench, skillcontrast]
   recarch_links:
-    - title: Semantic IDs and Item Tokenization
-      url: https://jdding.github.io/recarch/en/topics/semantic-id-tokenization/
-      note: Comparison of Semantic-ID tokenizers across hierarchy, collision handling, codebook health, and ranking reuse in RecArch.
-    - title: Generative Retrieval (Semantic-ID systems)
-      url: https://jdding.github.io/recarch/en/topics/generative-retrieval/
-      note: Production Semantic-ID and generative retrieval architectures whose tokenizer interfaces motivate pre-training diagnostics.
     - title: How Agents Use Recommendation
       url: https://jdding.github.io/recarch/en/topics/agentic-recommendation/
       note: Industrial cases on how agents pass user constraints and preferences to retrieval and ranking, and what each online evaluation tested.
@@ -96,13 +97,13 @@
       url: https://jdding.github.io/recarch/en/ai/
       note: Bilingual architecture library with llms.txt, structured JSON cards, and an Agent Skill built under strict reported-vs-unreported evidence rules.
   open_questions:
-    - What minimal pre-training checks predict whether a Semantic-ID refresh will break an inherited generative recommendation checkpoint?
-    - How can retrieval interfaces distinguish near-duplicate agent skills whose execution contracts, preconditions, or side effects conflict?
-    - How should attribution protocols evaluate multi-turn search and recommendation feedback loops without conflating model sensitivity with true evidence use?
+    - When should a change in inventory trigger a different search strategy?
+    - How can we measure the contribution of one search episode across several rounds of recommendation and feedback?
+    - How can an agent detect that a retrieved skill has incompatible preconditions or side effects?
   themes:
-    - Search and recommendation interaction and attribution
-    - Semantic-ID interface diagnostics for generative recommendation
-    - AI search, agent skill retrieval, and capability governance
+    - Inventory-grounded AI search
+    - Search and recommendation interaction
+    - Agent skill retrieval and reranking
   topics:
     - slug: llm-agents
       label: LLM Agents

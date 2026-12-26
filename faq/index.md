@@ -24,10 +24,10 @@ sitemap: false
           <div class="year-label">Profile</div>
           <div class="record-stack">
             <article class="record-item">
-              <div><h3>Who is Jiandong Ding?</h3><div class="record-meta">Jiandong Ding is a Principal Algorithm Expert at Huawei Technologies Co. Ltd., Shanghai, China. His work focuses on recommender systems, LLM agents, and data mining.</div></div>
+              <div><h3>Who is Jiandong Ding?</h3><div class="record-meta">Jiandong Ding is a Principal Algorithm Expert at Huawei Technologies Co. Ltd., Shanghai, China. He studies how recommenders rank items and how agents choose skills for a task.</div></div>
             </article>
             <article class="record-item">
-              <div><h3>What are the main research areas?</h3><div class="record-meta">The current research areas are LLM Agents, Recommender Systems, and Data Mining.</div></div>
+              <div><h3>What are the current research lines?</h3><div class="record-meta">{% include research-line-links.html %}</div></div>
             </article>
             <article class="record-item">
               <div><h3>Where are the publications?</h3><div class="record-meta">The <a href="/publications/">Full publications</a> page groups {{ site.data.publications | where_exp: "item", "item.hidden != true" | size }} papers by year, with recent work first, paper links, and Digest notes.</div></div>

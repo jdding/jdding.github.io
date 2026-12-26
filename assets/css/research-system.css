@@ -412,9 +412,18 @@ body {
   line-height: 1.48;
 }
 
-.fact-meta {
-  color: var(--muted);
-  font-weight: 400;
+.research-focus span {
+  display: inline-block;
+}
+
+.research-focus span + span::before {
+  content: "·";
+  margin-inline: 0.5em;
+}
+
+@media (max-width: 600px) {
+  .research-focus span { display: block; }
+  .research-focus span + span::before { content: none; }
 }
 
 .hero-actions {

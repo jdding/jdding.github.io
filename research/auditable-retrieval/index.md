@@ -1,11 +1,11 @@
 ---
 layout: research
 author_profile: false
-title: "Auditable AI Retrieval and Interfaces"
+title: "AI Search and Agent Retrieval"
 permalink: /research/auditable-retrieval/
 classes: wide
 program_id: auditable-retrieval
-description: "Research line by Jiandong Ding on search-recommendation attribution, Semantic-ID interface diagnostics, agent skill retrieval risk, and inventory-grounded AI search."
+description: "Jiandong Ding’s work on inventory-grounded AI search, the interaction between search and recommendation, and skill retrieval for agents."
 ---
 
 {% include research-program.html %}

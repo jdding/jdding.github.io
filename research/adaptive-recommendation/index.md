@@ -1,11 +1,11 @@
 ---
 layout: research
 author_profile: false
-title: "Adaptive Recommendation under Change"
+title: "Reliable Recommender Systems"
 permalink: /research/adaptive-recommendation/
 classes: wide
 program_id: adaptive-recommendation
-description: "Research line by Jiandong Ding on zero-observation user reactivation, hierarchical generative recommendation, dynamic graph retrieval, debiasing, and efficient ranking."
+description: "Jiandong Ding’s work on returning users, generative recommendation, Semantic IDs, dynamic retrieval, feedback bias, and efficient ranking."
 ---
 
 {% include research-program.html %}

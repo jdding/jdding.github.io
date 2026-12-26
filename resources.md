@@ -9,7 +9,7 @@ description: "Run a small CPU example for DeltaGate, SIDInspector, SIDScope, or 
   <section class="research-hero">
     <div class="research-shell">
       <h1>Start with a small example</h1>
-      <p class="lede">Adapt a frozen recommender, inspect Semantic-ID mappings, or test how search episodes affect rankings. Each quickstart explains what you need, what the example produces, and how to use it with your own data.</p>
+      <p class="lede">Try a CPU example for returning users, Semantic IDs, or search history. The table also links to a benchmark for agent skill retrieval and an atlas of production systems.</p>
       <h2 id="choose-a-resource">Choose a resource</h2>
       <table class="resource-picker" aria-labelledby="choose-a-resource">
         <thead><tr><th scope="col">Resource</th><th scope="col">Use it to</th><th scope="col">When</th></tr></thead>
@@ -37,6 +37,7 @@ description: "Run a small CPU example for DeltaGate, SIDInspector, SIDScope, or 
   {% for artifact in site.data.open_source %}
   {% assign start = artifact.onboarding %}
   {% assign paper = site.data.publications | where: "id", artifact.publication_id | first %}
+  {% assign program = site.data.research_programs | where: "id", artifact.program | first %}
   <section id="{{ artifact.id }}" class="research-section resource-quickstart">
     <div class="research-shell">
       <div class="section-head"><h2>{{ artifact.title }}</h2><p>{{ artifact.summary }}</p></div>
@@ -52,6 +53,7 @@ description: "Run a small CPU example for DeltaGate, SIDInspector, SIDScope, or 
         <a class="button primary" href="{{ start.guide_url }}">Use your own data</a>
         <a class="button secondary" href="{{ artifact.repository_url }}">Repository</a>
         <a class="button secondary" href="{{ paper.digest_url }}">Paper digest</a>
+        <a class="text-link" href="{{ program.url }}">{{ program.title }}</a>
       </div>
       <p class="record-meta">Instructions checked against the <a class="text-link" href="{{ start.source_url }}">example source</a> on {{ start.reviewed_on }}. Commands pin that revision; expected outputs describe the bundled example, not a fresh reproduction of paper results.</p>
     </div>

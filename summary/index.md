@@ -24,8 +24,8 @@ sitemap: false
       </div>
       <div class="topic-page-grid">
         <article class="topic-card">
-          <h3>Research mainline</h3>
-          <p>The <a href="/#research">homepage</a> presents adaptive recommendation and auditable AI retrieval through representative contributions.</p>
+          <h3>Research lines</h3>
+          <p>{% include research-line-links.html %}</p>
         </article>
         <article class="topic-card">
           <h3>Full publications</h3>

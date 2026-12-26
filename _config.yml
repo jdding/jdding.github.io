@@ -5,7 +5,7 @@ remote_theme: mmistakes/minimal-mistakes
 
 # Site metadata
 title: "Jiandong Ding"
-description: "Personal research site for Jiandong Ding (丁建栋), Principal Algorithm Expert at Huawei, studying reliable recommendation and AI retrieval systems."
+description: "Personal research site for Jiandong Ding (丁建栋), Principal Algorithm Expert at Huawei, studying reliable recommender systems, AI search, and agent skill retrieval."
 url: "https://jdding.github.io" # 站点根地址（不带末尾斜杠）
 github_username: jdding
 repository: "jdding/jdding.github.io" # 用于jekyll-seo-tag插件
@@ -14,7 +14,7 @@ locale: "en-US" # 站点语言/区域（用于主题与 SEO 元数据）
 author:
   name: "Jiandong Ding (丁建栋)"
   avatar: "/assets/images/Profile.png"
-  bio: "Principal Algorithm Expert at Huawei Technologies Co. Ltd., studying reliable recommendation and AI retrieval systems."
+  bio: "Principal Algorithm Expert at Huawei Technologies Co. Ltd., studying reliable recommender systems, AI search, and agent skill retrieval."
   location: "Shanghai, China"
   links:
     - label: "Home"

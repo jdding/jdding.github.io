@@ -29,7 +29,7 @@
 
 - id: sidinspector
   order: 2
-  program: auditable-retrieval
+  program: adaptive-recommendation
   title: SIDInspector
   kind: Diagnostic resource
   record: CIKM 2026
@@ -58,7 +58,7 @@
 
 - id: sidscope
   order: 3
-  program: auditable-retrieval
+  program: adaptive-recommendation
   title: SIDScope
   kind: Resource package
   record: arXiv 2026

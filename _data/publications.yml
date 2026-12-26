@@ -98,12 +98,13 @@
   venue_type: conference
   authors: Bingzhe Yu, Hongxu Ma, Chenghou Jin, Jiandong Ding, Jihong Guan, Shuigeng Zhou
   topic: recommender-systems
+  program: adaptive-recommendation
   selected: false
   status: accepted
   assigned_doi: 10.1145/3862322.3863508
   digest_url: "/gridbd-rec/"
   digest_label: Paper record
-  digest_note: Accepted to the WSDM 2027 Main Track.
+  digest_note: GridBD-Rec combines grid-structured Semantic IDs with block discrete diffusion for generative sequential recommendation.
 - id: focalswap
   contribution:
     label: FocalSwap
@@ -236,7 +237,7 @@
     - title: Public evidence
       text: Experiments on real-world datasets report that Mult-BiW consistently outperforms state-of-the-art debiasing baselines. The journal abstract does not give numeric metrics.
     - title: Takeaway
-      text: Global listwise objectives plus smoothed, progressive reweighting treat popularity bias as an objective-design problem rather than a post-hoc correction, in line with the adaptive-recommendation line on reliable ranking under changing exposure.
+      text: Mult-BiW adjusts the training objective gradually so the model can learn item representations before applying stronger corrections for popularity bias.
 - id: sidscope
   digest_sources:
     - label: arXiv v2 · interface tests and mapping refresh
@@ -250,7 +251,7 @@
   venue_short: arXiv
   authors: Jiandong Ding, Huijie Qin, Tiandeng Wu, Yi Cao
   preprint_date: "2026-08-19"
-  program: auditable-retrieval
+  program: adaptive-recommendation
   topic: recommender-systems
   level: c
   selected: false
@@ -273,6 +274,12 @@
     - title: Takeaway
       text: Fixing mapping coverage and validating model reuse are separate checks. The DACT result comes from one offline reuse case and does not isolate the effect of code changes from the benefit of additional training.
 - id: igpo-ai-search
+  contribution:
+    label: IGPO
+    problem: A search policy can keep asking for items or attributes that the current catalog cannot supply.
+    mechanism: Use inventory evidence to update the search policy without retraining the underlying model.
+    evidence: In a 14-day online A/B test, the full system lifted relative CTR by 3.17% and reduced audited bad cases by 38.9%.
+    boundary: The test measured the complete system. The contribution of each individual policy change remains open.
   title: Inventory-Grounded Policy-Level Optimization for Training-Free AI Search
   year: 2026
   venue: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (EMNLP '26)"
@@ -313,7 +320,7 @@
     - title: Public evidence
       text: The public paper reports deployment in a commercial smart-assistant search system since May 2026. In a 14-day online A/B test, the complete IGPO treatment produced a 3.17% relative CTR lift and reduced audited bad cases by 38.9%.
     - title: Takeaway
-      text: The paper extends the LLM agents line from skill retrieval and service evaluation into AI search systems where policy, evidence, and inventory state must stay aligned.
+      text: Grounding the search policy in current inventory lets the system adapt its queries as the catalog changes.
 - id: dygraph
   program: adaptive-recommendation
   title: 'Toward Practical Large-Scale Dynamic Heterogeneous Graph Embedding: Cold-Start Resilient Recommendation'
@@ -413,7 +420,7 @@
   ccf_rank: CCF-B
   authors: Jiandong Ding, Heng Chang, Huijie Qin, Tianying Liu
   preprint_date: "2026-06-09"
-  program: auditable-retrieval
+  program: adaptive-recommendation
   topic: recommender-systems
   level: b
   selected: false
@@ -634,7 +641,7 @@
     - title: Public evidence
       text: Experiments across multiple datasets report consistent retrieval improvements in mainstream models with minimal additional cost. The abstract does not give numeric metrics.
     - title: Takeaway
-      text: Efficient position-aware retrieval is one mechanism for keeping retrieval aligned with changing user and item behavior, the recurring condition in the adaptive-recommendation line.
+      text: Relative positions help distinguish recent interactions from older ones when retrieving related items.
 - id: bis-nl2sql
   published_date: "2024-12-07"
   preprint_date: "2024-10-30"
@@ -664,7 +671,6 @@
   venue_year: "2024"
   authors: Bora Caglayan, Mingxue Wang, John D. Kelleher, Shen Fei, Gui Tong, Jiandong Ding, Puchao Zhang
   topic: llm-agents
-  program: auditable-retrieval
   level: b
   selected: false
   status: published
@@ -746,7 +752,7 @@
     - title: Public evidence
       text: The public abstract states that P/D-Serve has been deployed over tens of thousands of NPUs in commercial use for more than eight months, and reports further improvements of 60% in end-to-end throughput, 42% on the time-to-first-token SLO metric, and 46% in D2D transfer time. The abstract does not name the comparison baseline for these three figures. A 6.7x throughput increase is reported for the optimized end-to-end system compared with aggregated LLM serving; whether that comparison is a production or testbed measurement is not stated. Treat all figures as operator-reported under the conditions above.
     - title: Takeaway
-      text: The work treats disaggregation as a cluster-level scheduling and transfer problem, complementing the site's line on reliable serving under changing load and hardware conditions.
+      text: Disaggregated serving depends on how the cluster schedules computation and transfers state between devices.
 - id: acl-topic
   title: Neural Topic Modeling Based on Cycle Adversarial Training and Contrastive Learning
   year: 2023

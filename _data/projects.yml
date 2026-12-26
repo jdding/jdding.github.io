@@ -16,7 +16,7 @@
 
 - id: semantic-id-auditing
   order: 3
-  program: auditable-retrieval
+  program: adaptive-recommendation
   title: Semantic-ID auditing
   label: Semantic IDs
   topic: recommender-systems

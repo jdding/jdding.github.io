@@ -7,13 +7,13 @@
     "organization": "Huawei Technologies Co. Ltd.",
     "email": "dingjiandong2@huawei.com",
     "location": "Shanghai, China",
-    "bio": "Principal Algorithm Expert at Huawei Technologies Co. Ltd., studying reliable recommendation and AI retrieval systems under changing users, catalogs, tasks, and interfaces",
+    "bio": "Principal Algorithm Expert at Huawei Technologies Co. Ltd., studying reliable recommender systems, AI search, and agent skill retrieval.",
     "researchAreas": [
       "LLM Agents",
-      "Recommender Systems",
+      "Reliable Recommender Systems",
       "Data Mining",
       "Zero-Observation User Reactivation",
-      "AI Retrieval",
+      "AI Search",
       "Semantic-ID Diagnostics",
       "Agent Skill Retrieval"
     ]

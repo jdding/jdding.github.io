@@ -55,7 +55,7 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
                     <meta itemprop="name" content="Jiandong Ding (丁建栋)">
                   </span>
                   <span class="record-venue"><span class="venue-name" itemprop="isPartOf" data-venue-name="{{ paper.venue | escape }}">{% include publication-venue.html paper=paper %}</span> {% include publication-status.html paper=paper published=true %}{% include publication-rankings.html paper=paper %}{% if topic_label and topic %} <a class="meta-topic" href="/topics/{{ topic.slug }}/">{{ topic_label }}</a>{% elsif topic_label %} <span class="meta-topic">{{ topic_label }}</span>{% endif %}</span>
-                  {% if paper.program %}{% assign paper_program = site.data.research_programs | where: "id", paper.program | first %}<a class="record-program-link" href="/#program-{{ paper.program }}">{{ paper_program.hero_title }}</a>{% endif %}
+                  {% if paper.program %}{% assign paper_program = site.data.research_programs | where: "id", paper.program | first %}<a class="record-program-link" href="{{ paper_program.url }}">{{ paper_program.title }}</a>{% endif %}
                   {% if published_date != empty %}<meta itemprop="datePublished" content="{{ published_date }}">{% endif %}
                   <meta itemprop="creativeWorkStatus" content="{{ paper.status }}">
                 </div>

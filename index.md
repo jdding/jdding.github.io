@@ -2,7 +2,7 @@
 layout: default
 author_profile: false
 title: "Jiandong Ding (丁建栋) | Principal Algorithm Expert at Huawei"
-description: "Jiandong Ding (丁建栋) is a Principal Algorithm Expert at Huawei working on recommender systems, LLM agents, data mining, and reliable AI retrieval."
+description: "Jiandong Ding (丁建栋), Principal Algorithm Expert at Huawei, studies reliable recommender systems, AI search, and skill retrieval for agents."
 classes: wide
 ---
 
@@ -30,15 +30,15 @@ classes: wide
             {% if profile %}<a rel="me" href="{{ profile.url }}">{{ profile.name }}</a>{% endif %}
           {% endfor %}
         </nav>
-        <p class="lede">Since 2012, I have worked on applied AI and data systems across IBM, Bosch, Alibaba DAMO Academy, and Huawei. My current research asks how recommendation and AI retrieval systems can remain reliable as users, catalogs, tasks, and interfaces change.</p>
+        <p class="lede">I study how to keep recommendations reliable as users and catalogs change, and how AI agents find the information and skills they need for a task.</p>
         <div class="identity-facts" aria-label="Professional profile">
           <div>
             <span>Current focus</span>
-            <p>Adaptive recommendation · Auditable AI retrieval</p>
+            <p class="research-focus">{% for program in programs %}<span>{{ program.title }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</p>
           </div>
           <div>
             <span>Track record</span>
-            <p>IBM · Bosch · Alibaba DAMO · Huawei <span class="fact-meta">(since 2012)</span></p>
+            <p>IBM · Bosch · Alibaba DAMO · Huawei</p>
           </div>
         </div>
         <div class="hero-actions" aria-label="Primary actions">
@@ -64,7 +64,7 @@ classes: wide
         <article id="program-{{ program.id }}" class="research-program-block program-card" data-program="{{ program.id }}">
           <div class="program-overview">
             <h3><a class="paper-title-link" href="{{ program.url }}">{{ program.title }}</a></h3>
-            <p>{{ program.summary }}</p>
+            <p>{{ program.hero_short }}</p>
             <div class="program-card-foot">
               <span class="program-metrics">{{ line_papers.size }} papers · {{ line_code.size }} code repos</span>
               <a class="text-link" href="{{ program.url }}">Explore line →</a>

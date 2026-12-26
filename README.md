@@ -4,14 +4,14 @@
 
 本仓库维护 Jiandong Ding（丁建栋）的个人学术主页。网站采用 Jekyll 构建，并通过 GitHub Pages 发布，介绍其在 Huawei 的研究工作与学术成果。
 
-当前研究主要围绕两条主线展开：**变化条件下的自适应推荐**，以及**可审计的 AI 检索与交互接口**。网站同时整理论文、研究主题、公开资源、专利、学术合作与实习信息。
+当前研究聚焦**可靠推荐系统**和 **AI 搜索与智能体检索**。前者研究用户行为变化、物品编码和反馈偏差如何影响推荐，后者研究搜索系统如何利用实时库存与用户行为，以及智能体如何选择适合任务的技能。
 
 ## 网站内容
 
 | 页面 | 内容 |
 | --- | --- |
 | [首页](https://jdding.github.io/) | 研究主线、代表性贡献、精选论文及合作入口 |
-| 研究主线 | [自适应推荐](https://jdding.github.io/research/adaptive-recommendation/) · [可审计 AI 检索与接口](https://jdding.github.io/research/auditable-retrieval/) |
+| 研究主线 | [可靠推荐系统](https://jdding.github.io/research/adaptive-recommendation/) · [AI 搜索与智能体检索](https://jdding.github.io/research/auditable-retrieval/) |
 | [论文列表](https://jdding.github.io/publications/) | 按年份整理的已发表、已录用及预印本记录 |
 | 研究主题 | [LLM Agents](https://jdding.github.io/topics/llm-agents/) · [推荐系统](https://jdding.github.io/topics/recommender-systems/) · [数据挖掘](https://jdding.github.io/topics/data-mining/) |
 | [论文详情](https://jdding.github.io/sidinspector/) | 单篇论文的书目信息、来源链接及研究摘要 |

@@ -4,10 +4,10 @@
   nav_title: LLM Agents
   short: AI search, skill retrieval, NL2SQL evaluation, LLM serving systems, and capability governance.
   headline: Agent capabilities as reusable system assets
-  summary: I study how LLM-based systems search, expose, retrieve, evaluate, and govern capabilities when they become reusable infrastructure.
+  summary: I study how agents search changing inventories and select skills that meet the requirements of a task.
   question: How can agent capabilities and search policies be selected, inspected, and evaluated before they become production dependencies?
   scope_headline: Evaluation before dependency
-  scope_text: AI search, skill retrieval, NL2SQL benchmarks, LLM serving systems, and capability governance are treated as system surfaces that should be inspected before they are trusted.
+  scope_text: This archive brings together AI search and skill retrieval with related work on evaluating language-to-SQL services and serving large language models.
   stats:
     - value: "2026"
       label: recent work on AI search, skill retrieval, and capability governance
@@ -25,12 +25,12 @@
   order: 2
   title: Recommender Systems
   nav_title: Recommender Systems
-  short: User reactivation, generative recommendation, Semantic-ID interface diagnostics, dynamic retrieval, behavior modeling, and trustworthy prediction.
+  short: User reactivation, Semantic IDs, generative recommendation, dynamic retrieval, ranking, and search behavior.
   headline: Recommendation under changing behavior and scale
-  summary: I work on recommendation problems where user behavior, retrieval spaces, and deployment constraints change over time.
+  summary: I study how recommenders handle changes in user behavior, item catalogs, and the feedback used to train ranking models.
   question: How can recommendation systems model returning users, retrieve efficiently, and remain reliable under industrial-scale constraints?
   scope_headline: Signals, retrieval, and prediction
-  scope_text: User reactivation, generative recommendation, Semantic-ID interface diagnostics, dynamic retrieval, graph embedding, counterfactual watch-time prediction, and efficient CTR modeling form the main technical line.
+  scope_text: The papers cover returning users, generative retrieval, Semantic IDs, graph updates, and ranking under biased feedback. Work at the intersection of search and recommendation also appears here.
   stats:
     - value: "2026"
       label: recent work on user reactivation, generative recommendation, and dynamic retrieval
