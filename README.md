@@ -58,6 +58,18 @@ bundle exec jekyll build
 bundle exec ruby scripts/verify_site.rb _site
 ```
 
+### 浏览器回归测试
+
+保持本地预览运行，在另一个终端执行以下命令。测试需要 Node.js 和 Chrome。Playwright 仅用于本地验证，安装在临时目录中。
+
+```bash
+tools_dir="$(mktemp -d)"
+npm install --prefix "$tools_dir" playwright-core@1
+NODE_PATH="$tools_dir/node_modules" node scripts/verify_browser.cjs http://127.0.0.1:4000
+```
+
+测试覆盖 320、375、768 和 1360 像素宽度下的锚点跳转和页面宽度，并检查论文搜索、筛选网址恢复、示例展开、命令复制与禁用 JavaScript 后的阅读体验。复制测试使用模拟剪贴板。验证脚本只连接本地站点。
+
 ## 内容维护
 
 - 论文事实以 `_data/publications.yml` 为准；修改论文时核对作者顺序、发表状态、日期、DOI 与阅读链接，并同步维护对应的 `papers/<slug>.md` 路由文件。

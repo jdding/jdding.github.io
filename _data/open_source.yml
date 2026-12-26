@@ -90,7 +90,7 @@
   program: auditable-retrieval
   title: FocalSwap
   kind: Code artifact
-  record: WSDM 2027
+  record: WSDM 2027 Main Track
   summary: Test how the latest search episode and the full search history affect a recommendation while holding the scorer and candidates fixed.
   stack: Python · NumPy · CPU-ready
   repository_url: https://github.com/jdding/focalswap
@@ -167,3 +167,50 @@
         --history "$sample" --anchors "$sample" \
         --observable-col observable_time_ms --output runs/example.json
       cat runs/example.json
+
+- id: samecaprisk
+  order: 7
+  program: auditable-retrieval
+  title: SameCapRisk
+  kind: Benchmark and evaluator
+  record: arXiv 2026
+  summary: Check how often a retriever finds the helpful skill but also returns one that violates the request.
+  stack: Python · CPU · standard library
+  repository_url: https://github.com/jdding/SameCapRisk
+  publication_id: skillresolve-bench
+  onboarding:
+    reviewed_on: "2026-12-26"
+    revision: 3f8941dbb4bcfabbe253f7592052679acb39dfbc
+    requirements: Python 3.10 or newer. This CPU example uses the standard library and needs no external datasets.
+    input: Frozen BGE-M3 top-20 rankings and labels from the public benchmark ZIP. The example uses the 1,235 main queries and checks the scores against the bundled reference.
+    output: Recall@3 81.13% · HSR@3 32.87% · CleanHit@3 49.47% across 1,235 queries.
+    interpretation: Recall counts lists that contain the helpful skill. HSR counts lists that expose its conflicting sibling. CleanHit counts lists containing the helpful skill without that sibling. These scores measure retrieval on frozen lists. Running a new retriever requires the source texts described in the guide.
+    source_url: https://github.com/jdding/SameCapRisk/blob/3f8941dbb4bcfabbe253f7592052679acb39dfbc/RELEASE_MANIFEST.json
+    guide_url: https://github.com/jdding/SameCapRisk/blob/3f8941dbb4bcfabbe253f7592052679acb39dfbc/README.md#quick-start
+    guide_label: Full benchmark guide
+    commands: |
+      git clone https://github.com/jdding/SameCapRisk.git
+      cd SameCapRisk
+      git checkout 3f8941dbb4bcfabbe253f7592052679acb39dfbc
+      release=SameCapRisk_WWW2027_ReviewData_20261005
+      python3 -m zipfile -e "benchmark/$release.zip" data
+      cd "data/$release"
+      python3 - <<'PY'
+      import json
+      from pathlib import Path
+      from scripts.evaluate_working890_review_candidate import read_tsv, aggregate
+
+      folder = Path("ranks/bge_m3")
+      cases = read_tsv(Path("benchmark/evaluation/query_cases.tsv"))
+      main = [c for c in cases if c["main_evaluation"] == "yes"]
+      ranks = {}
+      for row in sorted(read_tsv(folder / "top20.tsv"), key=lambda r: int(r["rank"])):
+          ranks.setdefault(row["query_case_id"], []).append(row["candidate_id"])
+
+      scores = aggregate(main, ranks)["query_micro"]
+      expected = json.loads((folder / "expected_metrics.json").read_text())
+      assert scores == expected["scopes"]["fixed_main"]["query_micro"]
+      print(len(main), "queries")
+      for name in ["Recall", "HSR", "CleanHit"]:
+          print(f"{name}@3  {scores[name.lower() + '_at_3']:.2%}")
+      PY

@@ -16,8 +16,8 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
   <section class="research-hero">
     <div class="research-shell">
       <h1>Full publications</h1>
-      <form class="publication-filters" role="search" aria-label="Filter publications" hidden>
-        <label>Search papers <input type="search" name="query" placeholder="Title, method, author or venue" aria-controls="all-publications"></label>
+      <form class="publication-filters" role="search" aria-label="Filter publications" data-owner="{{ site.author.name | escape }}" hidden>
+        <label>Search papers <input type="search" name="query" placeholder="Title, author, venue, status, DOI…" aria-controls="all-publications"></label>
         <label>Research line <select name="line" aria-controls="all-publications">
           <option value="">All research lines</option>
           {% for program in programs %}<option value="{{ program.id }}">{{ program.title }}</option>{% endfor %}
@@ -49,6 +49,7 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
             {% capture published_date %}{% include publication-date.html paper=paper %}{% endcapture %}
             {% assign published_date = published_date | strip %}
             <article id="publication-{{ paper.id }}" class="record-item" data-topic="{{ paper.topic }}"
+              {% if paper.doi_url or paper.assigned_doi %}data-doi="{{ paper.doi_url | default: paper.assigned_doi | escape }}"{% endif %}
               {% if paper.program %}data-program="{{ paper.program }}"{% endif %}
               {% if paper.contribution.label %}data-method="{{ paper.contribution.label | escape }}"{% endif %}
               {% if paper.aliases %}data-aliases="{{ paper.aliases | join: ' ' | escape }}"{% endif %}
@@ -87,7 +88,7 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
   </section>
 </div>
 
-<script src="/assets/js/publication-filters.js?v=lines-1" defer></script>
+<script src="/assets/js/publication-filters.js?v=share-1" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

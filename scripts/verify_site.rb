@@ -161,6 +161,11 @@ papers.each do |p|
     check.call(row["data-#{field}"].to_s == Array(p[field]).join(' '), "#{id}: missing search #{field}")
   end
   check.call(row.at_css('[itemprop="isPartOf"]')['data-venue-name'] == p['venue'], "#{id}: searchable venue differs from source")
+  check.call(row['data-doi'] == (p['doi_url'] || p['assigned_doi']), "#{id}: searchable DOI mismatch")
+  if p['year'] == 2027 && p['venue_short'] == 'WSDM'
+    track = %w[onhc onsetcheck].include?(id) ? 'Short Paper' : 'Main Track'
+    check.call(row.at_css('.venue-name').text.strip == "WSDM 2027 #{track}", "#{id}: WSDM track mismatch")
+  end
   if p['authors'].split(',').map(&:strip).include?('Jiandong Ding')
     check.call(row.at_css('[itemprop="creditText"] strong')&.text == 'Jiandong Ding', "#{id}: owner not highlighted in author list")
   end
@@ -242,7 +247,9 @@ resources = html.call('/resources/')
 open_source = data.call('open_source')
 picker = resources.css('.resource-picker tbody tr')
 picker_links = picker.map { |row| row.at_css('th[scope="row"] a')&.[]('href') }
-check.call(picker_links == open_source.map { |resource| "##{resource['id']}" } + ['https://github.com/jdding/SameCapRisk', 'https://jdding.github.io/recarch/'], 'resource picker links out of sync')
+check.call(picker_links == open_source.map { |resource| "##{resource['id']}" } + ['https://jdding.github.io/recarch/'], 'resource picker links out of sync')
+check.call(resources.at_css('script[src^="/assets/js/resource-quickstarts.js"][defer]'), 'quickstart interactions missing')
+check.call(open_source.any? { |r| r['publication_id'] == 'skillresolve-bench' && r['id'] == 'samecaprisk' }, 'SameCapRisk quickstart missing')
 check.call(picker.all? { |row| row.css('td').size == 2 && row.css('td').none? { |cell| cell.text.strip.empty? } }, 'resource picker needs a use and stage per row')
 open_source.each do |resource|
   start = resource.fetch('onboarding')
@@ -251,6 +258,9 @@ open_source.each do |resource|
   check.call(block.at_css('pre code').text == start['commands'], 'quickstart commands altered by rendering')
   check.call(block.text.include?(start['interpretation']), "#{resource['id']}: quickstart output explanation missing")
   paper = by_id.fetch(resource['publication_id'])
+  check.call(resource['repository_url'] == paper['code_url'], "#{resource['id']}: repository mismatch")
+  check.call(block.at_css('details:not([open]) summary') && block.at_css("button[hidden][aria-controls='commands-#{resource['id']}']"), 'quickstart default state incorrect')
+  check.call(!paper['display_venue'] || resource['record'] == paper['display_venue'], "#{resource['id']}: resource venue mismatch")
   check.call(html.call(paper['digest_url']).at_css("a[href='/resources/##{resource['id']}']"), 'digest quickstart entry absent')
 end
 check.call(JSON.parse(File.read(File.join(SITE, 'api/research.json')))['openSource'] == data.call('open_source'), 'resource API drift')

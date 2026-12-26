@@ -23,7 +23,7 @@ description: "Granted patents by Jiandong Ding spanning mobility intelligence, d
         <h1>Patents</h1>
         <p class="lede">Granted patents across mobility and spatial intelligence, data platforms, interactive media, bioinformatics, and applied predictive systems.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#patent-record">View records</a>
+          <a class="button primary" href="#patent-record" data-scroll-ignore>View records</a>
         </div>
       </div>
       <aside class="summary-board" aria-label="Patent summary">

@@ -95,7 +95,7 @@
   digest_label: Paper record
   digest_note: Accepted to the AAAI 2027 Main Track.
 - id: gridbd-rec
-  keywords: [generative recommendation, semantic ID, diffusion]
+  keywords: [generative recommendation, semantic ID, SID, diffusion]
   title: "GridBD-Rec: Boosting Generative Sequential Recommendation by Grid-Structured Semantic IDs and Block Discrete Diffusion"
   year: 2027
   venue: WSDM 2027 Main Track
@@ -126,6 +126,7 @@
   year: 2027
   venue: Proceedings of the ACM International Conference on Web Search and Data Mining (WSDM '27)
   venue_short: WSDM
+  display_venue: WSDM 2027 Main Track
   ccf_rank: CCF-B
   venue_type: conference
   authors: Jiandong Ding
@@ -204,7 +205,7 @@
       text: At the same input length, the choice of passages affects whether the reranker can distinguish close candidates. The experiments measure retrieval, not execution safety or production latency.
 - id: tois-popularity-bias
   aliases: [Mult-BiW, Mult-IPS]
-  keywords: [debiasing, popularity bias]
+  keywords: [debiasing, popularity bias, ranking bias]
   title: Mitigating Popularity Bias in Recommendation with Global Listwise Learning and Progressive Bi-Weighting
   year: 2026
   venue: ACM Transactions on Information Systems (TOIS)
