@@ -144,7 +144,7 @@ async function verify(browser) {
     assert.equal(await find('.quickstart-details[open]').count(), 0);
     assert.equal(await find('.quickstart-details').count(), openSource.length);
     await find('.resource-picker a[href="#samecaprisk"]').click();
-    assert.ok(await find('#samecaprisk pre').isVisible());
+    await find('#samecaprisk details[open] pre').waitFor({ state: 'visible' });
     console.log('PASS navigation and layout at ' + width + 'px');
   }
 
@@ -163,7 +163,7 @@ async function verify(browser) {
     await block.locator('summary').click();
     assert.equal(await find('.quickstart-details[open]').count(), 0);
     await find('.resource-picker a[href="#' + item.id + '"]').click();
-    assert.ok(await block.locator('pre').isVisible());
+    await block.locator('details[open] pre').waitFor({ state: 'visible' });
   }
   assert.deepEqual(errors, []);
   console.log('PASS ' + openSource.length + ' Digest links, copy payloads and manual fallback');

@@ -87,9 +87,18 @@ exclude:
   - docs/
   - scripts/
   - archive/
+  - output/
   - _pages/
   - vendor/
   - Gemfile
   - Gemfile.lock
   - .bundle/
   - .codegraph/
+  - .DS_Store
+  - .aris/
+  - .video_agent/
+  - .playwright-cli/
+  - .mimosa/
+  - .sass-cache/
+  - .jekyll-cache/
+  - .jekyll-metadata

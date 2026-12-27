@@ -27,6 +27,16 @@ expected_date = lambda do |p|
   end
 end
 html = lambda { |url| Nokogiri::HTML(File.read(File.join(SITE, url.sub(%r{^/}, ''), 'index.html'))) }
+%w[output archive .aris .mimosa .video_agent .playwright-cli .DS_Store].each do |path|
+  check.call(!File.exist?(File.join(SITE, path)), "local #{path} must stay out of the published site")
+end
+google_verification = 'google6eff937026b402e5.html'
+google_file = File.join(SITE, google_verification)
+check.call(File.file?(google_file) && File.read(google_file).strip == "google-site-verification: #{google_verification}", 'invalid Google verification page')
+%w[BingSiteAuth.xml assets/js/research-analytics.js].each do |path|
+  target = File.join(SITE, path)
+  check.call(File.file?(target) && File.binread(target) == File.binread(File.join(ROOT, path)), "missing or changed #{path}")
+end
 check.call(papers.map { |p| p['id'] }.uniq.size == papers.size, 'duplicate publication IDs')
 featured = papers.select { |p| p['selected'] }.sort_by { |p| p['selected_order'].to_i }
 check.call(featured.map { |p| p['id'] } == selected, 'selected membership or order changed')

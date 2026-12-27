@@ -76,10 +76,10 @@ Keep the existing chosen graphics. Large images use their WebP variants; Digest 
 1. Update the canonical paper data and its source/version evidence.
 2. Add current-line and connected-work associations where meaningful. Check sources before writing claims.
 3. Add a news event only for a verified date and event type.
-4. Build with `bundle exec jekyll build`.
-5. Run `bundle exec ruby scripts/verify_site.rb _site`. It checks source and rendered status/date consistency, representative associations, the selected set, content ordering, JSON, canonical, and internal links/fragments.
+4. Build from the repository root with `JEKYLL_ENV=production bundle exec jekyll build --baseurl ""`. Keep screenshots and local reports in `output/`. Git and Jekyll exclude that directory.
+5. Run `bundle exec ruby scripts/verify_site.rb _site`. It checks paper status and dates, research links, selected papers, content order, JSON, canonical URLs and internal links. It also checks that local artifacts stay out of the build and that the root verification files and shared analytics script match their sources.
 6. Inspect desktop plus 320/375/414/768px. Check menu, compact research entries, selected-paper shortcut, contact links, long titles, and a representative Digest. If browser access is unavailable, report that limitation separately from static checks.
-7. Inspect the diff, commit, push, verify the Pages workflow, and read back changed online pages. Local success does not replace deployed verification.
+7. Review the diff and publish the approved changes. Match the Pages deployment to the pushed commit and check the live pages. When removing assets, check links from the rendered HTML, feeds, social previews and API data. Verify the root search verification files and `/assets/js/research-analytics.js` after changes to build exclusions. RecArch uses that script and deploys separately from its own repository.
 8. Search Console indexing is a separate check; a successful build does not prove indexing.
 
 ## Retained compatibility and pending material

@@ -27,6 +27,7 @@
 | --- | --- |
 | `papers/` | 单篇论文的 Jekyll 路由文件；通过显式 `permalink` 保持现有公开 URL |
 | `_data/publications.yml` | 论文元数据、发表状态、日期、阅读链接及 Digest 正文的主要数据源 |
+| `_data/author_abstracts.json` | 论文作者摘要 |
 | `_data/research_programs.yml`、`_data/topics.yml` | 研究主线、子方向和学科索引 |
 | `_data/open_source.yml`、`_data/internships.yml` | 公开资源说明及实习信息 |
 | `_data/research.json`、`_data/news.yml`、`_data/projects.yml`、`_data/patents.yml` | 个人资料、合作与动态、项目和专利数据 |
@@ -36,7 +37,7 @@
 | `assets/` | 样式表与网站图片 |
 | `docs/`、`scripts/` | 维护文档、站点检查脚本与辅助资源工具 |
 | `_config.yml`、`Gemfile` | Jekyll 配置与 Ruby 依赖声明 |
-| `archive/` | 历史文件；不参与网站构建 |
+| `output/` | 仅存放本地预览、截图和检查结果，Git 和 Jekyll 均忽略此目录 |
 
 首页及论文列表、论文详情页和 API 端点尽可能从 `_data/` 的结构化数据渲染，避免重复维护同一项论文事实。`papers/` 中的文件负责将论文 ID 连接到稳定页面地址；修改标题时应保留原有 `permalink`。
 
@@ -48,13 +49,13 @@ Jekyll 首页及搜索引擎验证、站点地图等需要发布到根路径的�
 
 ```bash
 bundle install
-bundle exec jekyll serve
+bundle exec jekyll serve --baseurl ""
 ```
 
 本地预览地址为 `http://127.0.0.1:4000/`。生成生产构建并运行站点检查：
 
 ```bash
-bundle exec jekyll build
+JEKYLL_ENV=production bundle exec jekyll build --baseurl ""
 bundle exec ruby scripts/verify_site.rb _site
 ```
 

@@ -8,3 +8,7 @@ Gemfile.lock
 .codegraph/
 .playwright-cli/
 .mimosa/
+.DS_Store
+.aris/
+.video_agent/
+/output/
