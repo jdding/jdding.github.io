@@ -64,11 +64,27 @@ async function verify(browser) {
     cases[word] = papers.filter(p => word === '丁建栋' ? p.authors.includes('Jiandong Ding')
       : p.status === word || p.ccf_rank === word).map(p => p.id);
   }
+  const ranked = predicate => papers.filter(predicate).map(p => p.id).sort();
+  Object.assign(cases, {
+    CCF: ranked(p => p.ccf_rank),
+    'ccf a': cases['CCF-A'],
+    'CCF B': cases['CCF-B'],
+    'CCF-C': ranked(p => p.ccf_rank === 'CCF-C'),
+    CAS: ranked(p => p.cas_tier),
+    'cas-q1': ranked(p => p.cas_tier?.startsWith('CAS Q1')),
+    'CAS Q1 Top': ranked(p => p.cas_tier === 'CAS Q1 Top'),
+    'CAS Q2': ranked(p => p.cas_tier === 'CAS Q2'),
+    'casq4': ranked(p => p.cas_tier === 'CAS Q4'),
+    'CCF-A CAS Q2': ranked(p => p.ccf_rank === 'CCF-A' && p.cas_tier === 'CAS Q2'),
+    'CCF A 2027': ranked(p => p.ccf_rank === 'CCF-A' && Number(p.year) === 2027)
+  });
   await go('/publications/');
   for (const [term, ids] of Object.entries(cases)) {
     await query.fill(term);
     assert.deepEqual(await visible(), ids.sort(), term);
   }
+  await go('/publications/?q=CAS+Q2');
+  assert.deepEqual(await visible(), cases['CAS Q2']);
   await query.fill('OnsetCheck');
   await line.selectOption('auditable-retrieval');
   await topic.selectOption('recommender-systems');

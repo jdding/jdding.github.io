@@ -19,7 +19,7 @@ description: "Browse papers by Jiandong Ding (丁建栋) on reliable recommender
       <h1>Full publications</h1>
       <p class="record-meta">Select a title to read the research digest or bibliographic record.</p>
       <form class="publication-filters" role="search" aria-label="Filter publications" data-owner="{{ site.author.name | escape }}" hidden>
-        <label>Search papers <input type="search" name="query" placeholder="Title, author, venue, status, DOI…" aria-controls="all-publications"></label>
+        <label>Search papers <input type="search" name="query" placeholder="Title, author, venue, DOI, CCF, CAS…" aria-controls="all-publications"></label>
         <label>Research line <select name="line" aria-controls="all-publications">
           <option value="">All research lines</option>
           {% for program in programs %}<option value="{{ program.id }}">{{ program.title }}</option>{% endfor %}
@@ -52,6 +52,8 @@ description: "Browse papers by Jiandong Ding (丁建栋) on reliable recommender
             {% assign published_date = published_date | strip %}
             <article id="publication-{{ paper.id }}" class="record-item" data-topic="{{ paper.topic }}"
               {% if paper.doi_url or paper.assigned_doi %}data-doi="{{ paper.doi_url | default: paper.assigned_doi | escape }}"{% endif %}
+              {% if paper.ccf_rank %}data-ccf-rank="{{ paper.ccf_rank | escape }}"{% endif %}
+              {% if paper.cas_tier %}data-cas-tier="{{ paper.cas_tier | escape }}"{% endif %}
               {% if paper.program %}data-program="{{ paper.program }}"{% endif %}
               {% if paper.contribution.label %}data-method="{{ paper.contribution.label | escape }}"{% endif %}
               {% if paper.aliases %}data-aliases="{{ paper.aliases | join: ' ' | escape }}"{% endif %}
@@ -65,7 +67,7 @@ description: "Browse papers by Jiandong Ding (丁建栋) on reliable recommender
                   <span>{% include author-list.html authors=paper.authors credit=true %}</span>
                   {% assign method = paper.contribution.label | default: paper.aliases.first %}
                   {% if paper.method_label == false %}{% assign method = nil %}{% endif %}
-                  <span class="record-venue">{% if method %}{% unless paper.title contains method %}<span class="method-name" itemprop="alternateName">{{ method | escape }}</span>{% endunless %}{% endif %}<span class="venue-name" itemprop="isPartOf" data-venue-name="{{ paper.venue | escape }}">{% include publication-venue.html paper=paper %}</span> {% include publication-status.html paper=paper published=true %}{% include publication-rankings.html paper=paper %}{% if topic_label and topic %} <a class="meta-topic" href="/topics/{{ topic.slug }}/">{{ topic_label }}</a>{% elsif topic_label %} <span class="meta-topic">{{ topic_label }}</span>{% endif %}</span>
+                  <span class="record-venue">{% if method %}{% unless paper.title contains method %}<span class="method-name" itemprop="alternateName">{{ method | escape }}</span>{% endunless %}{% endif %}<span class="venue-name" itemprop="isPartOf" data-venue-name="{{ paper.venue | escape }}">{% include publication-venue.html paper=paper %}</span> {% include publication-status.html paper=paper published=true %}{% if topic_label and topic %} <a class="meta-topic" href="/topics/{{ topic.slug }}/">{{ topic_label }}</a>{% elsif topic_label %} <span class="meta-topic">{{ topic_label }}</span>{% endif %}</span>
                   {% if paper.program %}{% assign paper_program = site.data.research_programs | where: "id", paper.program | first %}<a class="record-program-link" href="{{ paper_program.url }}">{{ paper_program.title }}</a>{% endif %}
                   {% if published_date != empty %}<meta itemprop="datePublished" content="{{ published_date }}">{% endif %}
                   <meta itemprop="creativeWorkStatus" content="{{ paper.status }}">
@@ -89,7 +91,7 @@ description: "Browse papers by Jiandong Ding (丁建栋) on reliable recommender
   </section>
 </div>
 
-<script src="/assets/js/publication-filters.js?v=share-1" defer></script>
+<script src="/assets/js/publication-filters.js?v=ranks-1" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

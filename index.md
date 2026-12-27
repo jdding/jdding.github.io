@@ -1,6 +1,9 @@
 ---
 last_modified_at: "2026-12-27"
 layout: default
+redirect_from:
+  - /faq/
+  - /summary/
 author_profile: false
 title: "Jiandong Ding (丁建栋) | Recommender Systems & AI Search | Huawei"
 description: "Jiandong Ding is a Principal Algorithm Expert at Huawei researching recommender systems, generative retrieval, Semantic IDs and AI agents. Explore publications, research findings and open-source tools."

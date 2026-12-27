@@ -109,6 +109,14 @@ check.call(home.at_css('meta[name="description"]')['content'] == home_meta['desc
   check.call(home.at_css("meta[name='twitter:#{key}']")['content'] == home_meta[key], "Twitter #{key} differs from homepage")
 end
 check.call(home.at_css('link[rel="icon"][href="/favicon.ico"]') && File.file?(File.join(SITE, 'favicon.ico')), 'missing root favicon')
+%w[/faq/ /summary/].each do |path|
+  redirect = html.call(path)
+  destination = 'https://jdding.github.io/'
+  check.call(redirect.at_css('link[rel="canonical"]')&.[]('href') == destination &&
+             redirect.at_css('meta[http-equiv="refresh"]')&.[]('content') == "0; url=#{destination}" &&
+             redirect.at_css('a')&.[]('href') == destination, "#{path}: missing homepage redirect or fallback")
+  check.call(redirect.at_css('meta[name="robots"]')&.[]('content')&.include?('noindex'), "#{path}: redirect must not be indexed")
+end
 
 paths = %w[/ /publications/ /resources/ /collaborations/ /patents/]
 paths += programs.map { |p| p['url'] } + data.call('topics').map { |t| "/topics/#{t['slug']}/" }
@@ -233,7 +241,10 @@ papers.each do |p|
   doc = html.call(p['digest_url'])
   row = list.at_css("#publication-#{id}")
   check.call(row.css("a[href='#{p['digest_url']}']").size == 1 && row.at_css('h3 a')['href'] == p['digest_url'], "#{id}: title must be the single record link")
-  check.call(row.css('.rank-badge').map(&:text) == [p['ccf_rank'], p['cas_tier']].compact, "#{id}: ranking changed")
+  check.call(row['data-ccf-rank'] == p['ccf_rank'] && row['data-cas-tier'] == p['cas_tier'], "#{id}: ranking search data mismatch")
+  check.call(row.css('.rank-badge').empty? && !row.text.match?(/\b(?:CCF-[ABC]|CAS Q[1-4])\b/), "#{id}: visible list rating")
+  details = doc.css('.digest-record dt').to_h { |dt| [dt.text, dt.next_element.text] }
+  check.call(details['CCF rank']&.split&.first == p['ccf_rank'] && details['CAS partition'] == p['cas_detail'], "#{id}: digest rankings changed")
   expected_topics = p['program'] ? [] : ["/topics/#{p['topic']}/"]
   check.call(doc.css('.digest-side a[href^="/topics/"]').map { |a| a['href'] } == expected_topics, "#{id}: duplicate or missing topic")
   check.call(row['data-topic'] == p['topic'] && row.key?('data-with-code') == !!p['code_url'], "#{id}: filter data differs from source")

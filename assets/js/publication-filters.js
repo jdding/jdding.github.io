@@ -22,7 +22,6 @@ const years = [...document.querySelectorAll('.year-block')].map(section => ({
       row.dataset.method, row.dataset.aliases, row.dataset.keywords, row.dataset.doi,
       row.querySelector('.sole-author')?.textContent,
       row.querySelector('.publication-status')?.textContent,
-      row.querySelector('.rank-ccf')?.textContent,
       row.querySelector('.record-authors strong') && filters.dataset.owner,
       row.querySelector('.record-program-link')?.textContent,
       row.querySelector('.meta-topic')?.textContent
@@ -30,16 +29,24 @@ const years = [...document.querySelectorAll('.year-block')].map(section => ({
     // Keep word boundaries and a compact form for names such as Semantic-ID and P/D-Serve.
     const words = fields.filter(Boolean).map(normalizeSearch);
     const compact = words.map(field => field.replace(/\s+/g, ''));
-    return { row, text: [...words, ...compact].join(' ') };
+    // Use the primary CAS tier only. A journal can have a different subject-specific tier.
+    const ranks = [row.dataset.ccfRank, row.dataset.casTier].filter(Boolean)
+      .map(rank => normalizeSearch(rank).replace(/\s+/g, ''));
+    return { row, ranks, text: [...words, ...compact].join(' ') };
   })
 }));
 
 function filterPublications() {
-  const terms = normalizeSearch(query.value).split(/\s+/);
+  const terms = normalizeSearch(query.value)
+    .replace(/\bccf\s+([abc])\b/g, 'ccf$1')
+    .replace(/\bcas\s*q\s*([1-4])\b/g, 'casq$1')
+    .replace(/\bcasq([1-4])\s+top\b/g, 'casq$1top')
+    .split(/\s+/);
   let matches = 0;
   years.forEach(({ section, link, papers }) => {
-    papers.forEach(({ row, text }) => {
-      row.hidden = !terms.every(term => text.includes(term)) ||
+    papers.forEach(({ row, ranks, text }) => {
+      row.hidden = !terms.every(term => /^(?:ccf[a-c]?|cas(?:q[1-4](?:top)?)?)$/.test(term)
+        ? ranks.some(rank => rank.startsWith(term)) : text.includes(term)) ||
         Boolean(line.value && row.dataset.program !== line.value) ||
         Boolean(topic.value && row.dataset.topic !== topic.value) ||
         (code.checked && !row.hasAttribute('data-with-code'));
