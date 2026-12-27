@@ -1627,3 +1627,26 @@ a.meta-topic:hover {
   .guide-copy h2 { font-size: 1.25rem; }
   .guide .research-hero { padding-block: 24px; }
 }
+
+.guide-copy table {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  margin: 1.2em 0;
+  border-collapse: collapse;
+  font-size: .91em;
+  line-height: 1.45;
+}
+.guide-copy :is(th, td) {
+  padding: .65em;
+  border: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.guide-copy th { background: #f1f5fa; text-align: left; }
+.author-abstract p { overflow-wrap: anywhere; }
+.digest-research-link a + a { display: block; margin-top: .7em; }
+@media (max-width: 540px) {
+  .guide-copy table { font-size: .86em; }
+  .guide-copy :is(th, td) { padding: .52em .35em; hyphens: auto; }
+}

@@ -6,7 +6,8 @@
 {% assign published_date = published_date | strip %}
 {% assign public_papers = site.data.publications | where_exp: "item", "item.hidden != true" %}
 
-<div class="research-site digest-page">
+{% assign abstract = site.data.author_abstracts[paper.id] %}
+<div id="paper" class="research-site digest-page">
   <section class="research-hero">
     <div class="research-shell">
       <nav class="digest-breadcrumb" aria-label="Breadcrumb">
@@ -29,6 +30,13 @@
   <section class="research-section">
     <div class="research-shell digest-layout">
       <article class="digest-main">
+        {% if abstract %}
+        <section class="digest-block author-abstract" id="abstract">
+          <h2>Abstract</h2>
+          <p>{{ abstract.text | escape }}</p>
+          <a class="text-link evidence-reference" href="{{ abstract.source }}">Author manuscript · arXiv {{ abstract.source | split: '/' | last }} ↗</a>
+        </section>
+        {% endif %}
         {% if paper.digest_blocks %}
         {% for block in paper.digest_blocks %}
         <section class="digest-block">
@@ -82,14 +90,13 @@
         <div class="digest-research-link"><h2>Research context</h2><p>{{ paper.research_context }}</p></div>
         {% endif %}
         {% if topic and program == nil %}<a class="text-link" href="/topics/{{ topic.slug }}/">{{ topic.title }}</a>{% endif %}
-        {% assign guides = site.pages | where: "layout", "guide" %}
-        {% for guide in guides %}
-          {% if guide.studies contains paper.id %}
-          <div class="digest-research-link"><h2>Research guide</h2>
-            <a href="{{ guide.url }}">{{ guide.short_title }} →</a>
-          </div>
-          {% endif %}
-        {% endfor %}
+        {% assign guides = site.pages | where: "layout", "guide" | where_exp: "g", "g.studies contains paper.id" | sort: "short_title" %}
+        {% if guides.size > 0 %}
+        <div class="digest-research-link">
+          <h2>Research guide{% if guides.size > 1 %}s{% endif %}</h2>
+          {% for guide in guides %}<a href="{{ guide.url }}">{{ guide.short_title | escape }} →</a>{% endfor %}
+        </div>
+        {% endif %}
         {% if paper.recarch_system %}
         <div class="digest-research-link">
           <h2>System architecture</h2>
@@ -116,7 +123,7 @@
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "@id": "{{ site.url }}/publication/{{ paper.id }}",
+  "@id": "{{ site.url }}{{ paper.digest_url }}#paper",
   "headline": {{ paper.title | jsonify }},
   "name": {{ paper.title | jsonify }},
   "description": {{ paper.digest_note | default: paper.selected_summary | jsonify }},
@@ -174,25 +181,19 @@
       "position": 1,
       "name": "Home",
       "item": "{{ site.url }}/"
-    }{% if topic %},
+    },
     {
       "@type": "ListItem",
       "position": 2,
-      "name": {{ topic.title | jsonify }},
-      "item": "{{ site.url }}/topics/{{ topic.slug }}/"
+      "name": "Publications",
+      "item": "{{ site.url }}/publications/"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": {{ paper.title | jsonify }},
       "item": "{{ site.url }}{{ paper.digest_url }}"
-    }{% else %},
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": {{ paper.title | jsonify }},
-      "item": "{{ site.url }}{{ paper.digest_url }}"
-    }{% endif %}
+    }
   ]
 }
 </script>

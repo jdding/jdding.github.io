@@ -1,0 +1,53 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+{%- assign guides = site.pages | where: "layout", "guide" -%}
+{%- comment -%}Build a date-first index because guide and news dates use different fields.{%- endcomment -%}
+{%- capture timeline -%}
+  {%- for item in site.data.news -%}{{ item.date }}|news|{{ forloop.index0 }};{%- endfor -%}
+  {%- for guide in guides -%}{{ guide.last_modified_at | date: "%Y-%m-%d" }}|guide|{{ forloop.index0 }};{%- endfor -%}
+{%- endcapture -%}
+{%- assign events = timeline | split: ";" | sort | reverse -%}
+{%- assign newest = events.first | split: "|" | first -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>{{ site.url }}/feed.xml</id>
+  <title>Jiandong Ding · Research guides and publications</title>
+  <link href="{{ site.url }}/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.url }}/"/>
+  <author><name>Jiandong Ding</name></author>
+  <updated>{{ newest }}T00:00:00Z</updated>
+  {% for event in events %}
+    {% assign fields = event | split: "|" %}
+    {% assign i = fields[2] | plus: 0 %}
+    {% if fields[1] == "guide" %}
+      {% assign item = guides[i] %}
+      {% assign url = item.url | absolute_url %}
+      {% assign uid = url | append: "#guide" %}
+      {% assign title = item.title %}
+      {% assign summary = item.answer %}
+    {% else %}
+      {% assign item = site.data.news[i] %}
+      {% if item.type == 'project' %}
+        {% assign url = item.url %}
+        {% assign title = item.title %}
+        {% assign summary = "Compare how recommender systems retrieve candidates, rank items and serve results." %}
+      {% else %}
+        {% assign paper = site.data.publications | where: "id", item.publication_id | first %}
+        {% assign url = paper.digest_url | absolute_url %}
+        {% capture title %}{% case item.type %}{% when 'accepted_reported' %}Acceptance announced{% when 'accepted' %}Accepted{% when 'published' %}Published{% when 'preprint' %}Preprint{% endcase %} · {{ paper.title }}{% endcapture %}
+        {% assign summary = paper.digest_note | default: paper.selected_summary %}
+      {% endif %}
+      {% capture uid %}{{ url }}#{{ item.type }}-{{ item.date }}{% endcapture %}
+    {% endif %}
+    <entry>
+      <id>{{ uid | xml_escape }}</id>
+      <title>{{ title | xml_escape }}</title>
+      <link href="{{ url | xml_escape }}"/>
+      <updated>{{ fields.first }}T00:00:00Z</updated>
+      <summary>{{ summary | xml_escape }}</summary>
+    </entry>
+  {% endfor %}
+</feed>

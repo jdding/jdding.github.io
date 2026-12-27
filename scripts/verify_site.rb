@@ -122,7 +122,7 @@ paths = %w[/ /publications/ /resources/ /collaborations/ /patents/]
 paths += programs.map { |p| p['url'] } + data.call('topics').map { |t| "/topics/#{t['slug']}/" }
 paths += papers.map { |p| p['digest_url'] }
 guides = Dir.glob(File.join(ROOT, 'research/guides/*.md')).map { |file| YAML.load_file(file) }
-check.call(guides.size == 3, 'expected three research guides')
+check.call(guides.size == 7, 'expected seven research guides')
 guide_api = JSON.parse(File.read(File.join(SITE, 'api/research.json'))).fetch('researchGuides')
 guides.each do |g|
   url = g['permalink']
@@ -156,6 +156,23 @@ entries.each do |entry|
   check.call(stamps.size == 1 && date && date <= Date.today, "#{entry.at_xpath('loc').text}: missing, invalid or future lastmod")
 end
 graph = JSON.parse(File.read(File.join(SITE, 'api/knowledge-graph.json')))['@graph']
+abstracts = JSON.parse(File.read(File.join(ROOT, '_data/author_abstracts.json')))
+check.call(abstracts.keys.sort == %w[deltagate focalswap sidinspector sidscope skillcontrast skillresolve-bench], 'unexpected abstract set')
+guides.each do |g|
+  page = html.call(g['permalink'])
+  node = page.css('script[type="application/ld+json"]').map { |s| JSON.parse(s.text) }.find { |n| n['@type'] == 'TechArticle' }
+  citations = g['studies'].map { |id| "https://jdding.github.io#{by_id.fetch(id)['digest_url']}#paper" }
+  check.call(node && page.at_css('#guide') && graph.include?(node) && node['citation'].map { |c| c['@id'] } == citations, "#{g['permalink']}: missing or inconsistent guide graph")
+end
+feed = Nokogiri::XML(File.read(File.join(SITE, 'feed.xml'))) { |config| config.strict.nonet }
+entries = feed.remove_namespaces!.xpath('/feed/entry')
+check.call(entries.size == data.call('news').size + guides.size, 'feed entries missing')
+check.call(entries.map { |e| e.at_xpath('id').text }.uniq.size == entries.size, 'duplicate feed IDs')
+dates = entries.map { |e| DateTime.iso8601(e.at_xpath('updated').text) }
+check.call(dates == dates.sort.reverse, 'feed dates out of order')
+entries.each do |entry|
+  check.call(%w[title summary].all? { |tag| !entry.at_xpath(tag).text.strip.empty? } && entry.at_xpath('link')['href'].start_with?('https://jdding.github.io/'), 'invalid feed item')
+end
 maps = File.readlines(File.join(SITE, 'robots.txt')).grep(/^Sitemap:/).map { |line| line.split.last }
 check.call(maps.sort == %w[https://jdding.github.io/sitemap.xml https://jdding.github.io/recarch/sitemap.xml].sort, 'missing or duplicate sitemap declarations')
 software = graph.select { |node| node['@type'] == 'SoftwareSourceCode' }
@@ -271,7 +288,7 @@ papers.each do |p|
     check.call(illustration && illustration['src'] == (p['image_webp'] || p['image']) && illustration['width'].to_i == p['image_width'] && illustration['height'].to_i == p['image_height'], "#{id}: digest illustration missing or incorrectly sized")
   end
   article = doc.css('script[type="application/ld+json"]').map { |el| JSON.parse(el.text) }.find { |o| o['@type'] == 'ScholarlyArticle' }
-  graph_paper = graph.find { |n| n['@id'] == "https://jdding.github.io/publication/#{id}" }
+  graph_paper = graph.find { |n| n['@id'] == "https://jdding.github.io#{p['digest_url']}#paper" }
   authors = p['authors'].split(',').map(&:strip)
   check.call(row.css('[itemprop="author"] [itemprop="name"]').map(&:text) == authors, "#{id}: list author order mismatch")
   check.call(doc.css('meta[name="citation_author"]').map { |e| e['content'] } == authors, "#{id}: citation author order mismatch")
@@ -334,7 +351,13 @@ papers.each do |p|
     check.call(doc.at_css(".digest-research-link a[href='#{program_url}']"), "#{id}: digest program absent")
     check.call(graph_paper['about'].any? { |a| a['@id'].end_with?("#program-#{p['program']}") }, "#{id}: graph program absent")
   end
-  first_heading = doc.at_css('.digest-main h2')&.text
+  check.call(doc.at_css('#paper') && row['itemid'] == article['@id'] && graph_paper['@id'] == article['@id'], "#{id}: inconsistent article identity")
+  crumbs = doc.css('script[type="application/ld+json"]').map { |el| JSON.parse(el.text) }.find { |o| o['@type'] == 'BreadcrumbList' }
+  check.call(crumbs['itemListElement'].map { |e| e['item'] } == ['https://jdding.github.io/', 'https://jdding.github.io/publications/', article['url']], "#{id}: wrong breadcrumbs")
+  original = abstracts[id]
+  check.call([article['abstract'], graph_paper['abstract'], doc.at_css('#abstract p')&.text].all? { |v| v == original&.fetch('text') }, "#{id}: inconsistent abstract")
+  check.call(doc.at_css('#abstract a')['href'] == original['source'], "#{id}: abstract source mismatch") if original
+  first_heading = doc.at_css('.digest-main .digest-block:not(.author-abstract) h2')&.text
   check.call(first_heading == (p['digest_blocks'] ? p['digest_blocks'].first['title'] : 'Bibliographic details'), "#{id}: content must precede bibliographic details")
   actions = doc.css('.hero-actions a').map { |a| a['href'] }
   check.call(actions.uniq == actions, "#{id}: duplicate resource links")

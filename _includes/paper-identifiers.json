@@ -1,4 +1,6 @@
 {%- assign work = include.paper -%}
+{%- assign original = site.data.author_abstracts[work.id] -%}
+{% if original %}, "abstract": {{ original.text | jsonify }}{% endif %}
 {%- if work.paper_url or work.doi_url -%}
 , "sameAs": [
     {{ work.paper_url | default: work.doi_url | jsonify }}

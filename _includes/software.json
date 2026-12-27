@@ -16,7 +16,7 @@
   {% endif %}
   "citation": {
     "@type": "ScholarlyArticle",
-    "@id": "{{ site.url }}/publication/{{ work.id }}",
+    "@id": "{{ site.url }}{{ work.digest_url }}#paper",
     "name": {{ work.title | jsonify }},
     "url": "{{ site.url }}{{ work.digest_url }}"
   }

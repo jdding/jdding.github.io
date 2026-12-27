@@ -2,7 +2,7 @@
 layout: research
 ---
 {% assign line = site.data.research_programs | where: 'id', page.program_id | first %}
-<article class="research-site guide">
+<article id="guide" class="research-site guide">
   <header class="research-hero">
     <div class="research-shell">
       <nav class="digest-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="{{ line.url }}">{{ line.title }}</a></nav>
@@ -29,20 +29,5 @@ layout: research
   </div>
 </article>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "@id": {{ page.url | absolute_url | append: '#guide' | jsonify }},
-  "headline": {{ page.title | jsonify }},
-  "description": {{ page.description | jsonify }},
-  "url": {{ page.url | absolute_url | jsonify }},
-  "inLanguage": "en",
-  "author": {"@type":"Person","name":"Jiandong Ding","@id":"{{ site.url }}/#person","url":"{{ site.url }}/"},
-  "citation": [
-    {% for pid in page.studies %}
-    {% assign study = site.data.publications | where: 'id', pid | first %}
-    {"@type":"ScholarlyArticle","@id":"{{ site.url }}/publication/{{ pid }}","name":{{ study.title | jsonify }},"url":{{ study.digest_url | absolute_url | jsonify }}}{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  ]
-}
+{% include guide.json guide=page %}
 </script>

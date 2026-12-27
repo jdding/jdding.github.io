@@ -17,9 +17,13 @@ In [SIDInspector’s Musical catalog comparison](https://arxiv.org/pdf/2606.1037
 
 ## Which check should come first?
 
-1. **Coverage.** Join the mapping to the eligible catalog by item ID. Count missing codes separately for new and infrequent items. Computing collisions only on mapped items can hide a coverage gap.
-2. **Collisions.** Group items by the full code. When multiple items share a code, record how the decoder chooses between them. Replay the same generated codes with each rule to isolate the effect of that choice.
-3. **Prefix quality.** Define neighbors from historical interactions and measure how many share a prefix at each depth. Report group sizes too. One huge group can retain many neighbors yet exceed the candidate budget.
+| Symptom | Measure | Next comparison |
+|---|---|---|
+| Missing codes | Share of eligible items with codes | New vs. established items |
+| Shared codes | Items per full code | Replay two tie-breaking rules on identical codes |
+| Weak prefixes | Historical neighbors retained at each depth | Compare at a fixed candidate budget |
+
+Join to the entire eligible catalog before measuring collisions. Otherwise unmapped items silently disappear. For prefixes, report group sizes alongside neighbor retention. One huge group can keep every neighbor and still exceed the serving budget.
 
 [Run SIDInspector](/resources/#sidinspector) on the bundled mapping first. In a separate virtual environment, [run SIDScope](/resources/#sidscope) and inspect `coverage_report.csv`. The two packages share an import name.
 

@@ -1,0 +1,3 @@
+{% if site.analytics.google.tracking_id %}
+<script defer src="/assets/js/research-analytics.js" data-stream="{{ site.analytics.google.tracking_id | escape }}"></script>
+{% endif %}

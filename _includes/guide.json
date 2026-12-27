@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": {{ include.guide.url | absolute_url | append: '#guide' | jsonify }},
+  "headline": {{ include.guide.title | jsonify }},
+  "description": {{ include.guide.description | jsonify }},
+  "url": {{ include.guide.url | absolute_url | jsonify }},
+  "inLanguage": "en",
+  "author": {"@type":"Person","name":"Jiandong Ding","@id":"{{ site.url }}/#person","url":"{{ site.url }}/"},
+  "dateModified": {{ include.guide.last_modified_at | date: "%Y-%m-%d" | jsonify }},
+  "about": {"@id":"{{ site.url }}/#program-{{ include.guide.program_id }}"},
+  "citation": [
+    {% for pid in include.guide.studies %}
+    {% assign study = site.data.publications | where: 'id', pid | first %}
+    {"@type":"ScholarlyArticle","@id":"{{ site.url }}{{ study.digest_url }}#paper","name":{{ study.title | jsonify }},"url":{{ study.digest_url | absolute_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}

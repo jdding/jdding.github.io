@@ -58,7 +58,7 @@ description: "Browse papers by Jiandong Ding (丁建栋) on reliable recommender
               {% if paper.contribution.label %}data-method="{{ paper.contribution.label | escape }}"{% endif %}
               {% if paper.aliases %}data-aliases="{{ paper.aliases | join: ' ' | escape }}"{% endif %}
               {% if paper.keywords %}data-keywords="{{ paper.keywords | join: ' ' | escape }}"{% endif %}
-              {% if paper.code_url %}data-with-code{% endif %} itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="{{ site.url }}/publication/{{ paper.id }}">
+              {% if paper.code_url %}data-with-code{% endif %} itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="{{ site.url }}{{ paper.digest_url }}#paper">
               <div>
                 <h3 itemprop="headline">
                   {% if paper.digest_url %}<a class="record-title-link" href="{{ paper.digest_url }}" itemprop="url">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}

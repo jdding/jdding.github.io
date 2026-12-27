@@ -14,19 +14,19 @@
       "rdfs:label": "Jiandong Ding",
       "foaf:workplaceHomepage": "https://www.huawei.com/",
       "biro:is-author-of": [
-        "https://jdding.github.io/publication/sidscope",
-        "https://jdding.github.io/publication/skillcontrast",
-        "https://jdding.github.io/publication/igpo-ai-search",
-        "https://jdding.github.io/publication/deltagate",
-        "https://jdding.github.io/publication/skillresolve-bench",
-        "https://jdding.github.io/publication/sidinspector",
-        "https://jdding.github.io/publication/task-dependency-graphs",
-        "https://jdding.github.io/publication/hpgr",
-        "https://jdding.github.io/publication/invariant-feature-learning",
-        "https://jdding.github.io/publication/rpe4rec",
-        "https://jdding.github.io/publication/dygraph",
-        "https://jdding.github.io/publication/bis-nl2sql",
-        "https://jdding.github.io/publication/unified-low-rank-compression"
+        "https://jdding.github.io/sidscope/#paper",
+        "https://jdding.github.io/skillcontrast/#paper",
+        "https://jdding.github.io/igpo-ai-search/#paper",
+        "https://jdding.github.io/deltagate/#paper",
+        "https://jdding.github.io/skillresolve-bench/#paper",
+        "https://jdding.github.io/sidinspector/#paper",
+        "https://jdding.github.io/task-dependency-graphs/#paper",
+        "https://jdding.github.io/hpgr/#paper",
+        "https://jdding.github.io/aaai-difl/#paper",
+        "https://jdding.github.io/rpe4rec/#paper",
+        "https://jdding.github.io/dygraph/#paper",
+        "https://jdding.github.io/bis-nl2sql/#paper",
+        "https://jdding.github.io/kdd-ctr/#paper"
       ]
     },
     {
@@ -54,91 +54,91 @@
       "rdfs:comment": "Weak supervision, robust learning, text mining, analytics, and field experiments."
     },
     {
-      "@id": "https://jdding.github.io/publication/sidscope",
+      "@id": "https://jdding.github.io/sidscope/#paper",
       "@type": "fabio:Preprint",
       "rdfs:label": "SIDScope: A Diagnostic Resource for Semantic-ID Interfaces in Generative Recommendation",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/skillcontrast",
+      "@id": "https://jdding.github.io/skillcontrast/#paper",
       "@type": "fabio:Preprint",
       "rdfs:label": "SkillContrast: Difference-Guided Text Selection for Agent Skill Reranking",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/igpo-ai-search",
+      "@id": "https://jdding.github.io/igpo-ai-search/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "Inventory-Grounded Policy-Level Optimization for Training-Free AI Search",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/deltagate",
+      "@id": "https://jdding.github.io/deltagate/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "Zero-Observation User Reactivation with Gap-Driven Dimensional Gating",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/skillresolve-bench",
+      "@id": "https://jdding.github.io/skillresolve-bench/#paper",
       "@type": "fabio:Preprint",
       "rdfs:label": "Right Family, Wrong Skill: Evaluating Risk Exposure in Agent Skill Retrieval",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/sidinspector",
+      "@id": "https://jdding.github.io/sidinspector/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "SIDInspector: A Mapping-First Diagnostic Resource for Semantic-ID Tokenizers",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/task-dependency-graphs",
+      "@id": "https://jdding.github.io/task-dependency-graphs/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "Personalized Task Dependency Graphs for Mitigating Signal Erosion in Multi-Task Recommendation",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/hpgr",
+      "@id": "https://jdding.github.io/hpgr/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "Beyond the Flat Sequence: Hierarchical and Preference-Aware Generative Recommendations",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/invariant-feature-learning",
+      "@id": "https://jdding.github.io/aaai-difl/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "Invariant feature learning for counterfactual watch-time prediction in video recommendation",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/rpe4rec",
+      "@id": "https://jdding.github.io/rpe4rec/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "RPE4Rec: Enhancing Dynamic Node Retrieval with Efficient Relative Position Encoding for Recommendation Systems",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/dygraph",
+      "@id": "https://jdding.github.io/dygraph/#paper",
       "@type": "fabio:JournalArticle",
       "rdfs:label": "Towards Practical Large-scale Dynamical Heterogeneous Graph Embedding: Cold-start Resilient Recommendation",
       "fabio:hasPublicationYear": "2026",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/bis-nl2sql",
+      "@id": "https://jdding.github.io/bis-nl2sql/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "BIS: NL2SQL Service Evaluation Benchmark for Business Intelligence Scenarios",
       "fabio:hasPublicationYear": "2025",
       "biro:is-authored-by": "https://jdding.github.io/person/jiandong_ding"
     },
     {
-      "@id": "https://jdding.github.io/publication/unified-low-rank-compression",
+      "@id": "https://jdding.github.io/kdd-ctr/#paper",
       "@type": "fabio:ConferenceProceeding",
       "rdfs:label": "Unified Low-rank Compression Framework for Click-through Rate Prediction",
       "fabio:hasPublicationYear": "2024",
