@@ -157,6 +157,8 @@ api_papers = JSON.parse(File.read(File.join(SITE, 'api/publications.json')))
 check.call(api_papers == papers, 'publication API differs from source')
 check.call(home.css('main').size == 1, 'homepage needs one main landmark')
 check.call(home.at_css('.skip-links a')['href'] == '#research-navigation', 'skip link targets hidden navigation')
+check.call(home.css('.research-nav a[href="/#research"], .research-nav a[href="#research"]').empty?, 'duplicate Research shortcut in primary navigation')
+check.call(home.at_css('.research-menu-panel a[href="/"][aria-current="page"]'), 'mobile Home link missing')
 check.call(home.at_css('.hero-actions a[href="#research"]')['data-scroll-ignore'] != nil, 'research link must respect sticky-navigation offset')
 shortcut = home.at_css('.hero-copy a.mobile-selected-link[href="#selected"]')
 check.call(shortcut && shortcut['data-scroll-ignore'] != nil, 'mobile selected-papers shortcut missing')
@@ -183,7 +185,7 @@ programs.each do |program|
   check.call(block && block.at_css("a[href='/publications/?line=#{program['id']}']"), 'homepage filtered publications link missing')
   check.call(block && block.css('[data-publication-id]').empty?, 'homepage repeats representative paper cards')
   page_doc = html.call(program['url'])
-  check.call(page_doc.at_css('.research-nav a[href="/#research"][aria-current="page"]'), "#{program['id']}: research nav current state missing")
+  check.call(page_doc.css('.research-nav a[aria-current="page"]').empty?, "#{program['id']}: unrelated navigation item marked current")
   check.call(page_doc.at_css('link[rel="canonical"]')['href'] == "https://jdding.github.io#{program['url']}", "#{program['id']}: research line canonical mismatch")
   expected_ids = papers.select { |p| p['program'] == program['id'] }.map { |p| p['id'] }.sort
   rendered_ids = page_doc.css('[data-program-paper-id]').map { |el| el['data-program-paper-id'] }.sort
