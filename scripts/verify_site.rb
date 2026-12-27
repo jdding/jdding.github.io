@@ -121,8 +121,10 @@ guides.each do |g|
   paths << url
   guide = html.call(url)
   line = programs_by_id.fetch(g['program_id'])
-  demo = data.call('open_source').find { |r| r['id'] == g['demo'] }
-  check.call(demo && g['studies'].include?(demo['publication_id']) && guide.at_css('.guide-demo code').text == demo['onboarding']['commands'], "#{url}: incorrect runnable example")
+  examples = data.call('open_source').select { |r| g['studies'].include?(r['publication_id']) }
+  expected_examples = examples.map { |r| "/resources/##{r['id']}" }.sort
+  check.call(guide.css('a[href^="/resources/#"]').map { |a| a['href'] }.sort == expected_examples, "#{url}: missing or repeated example links")
+  check.call(guide.css('pre, .guide-demo').empty?, "#{url}: installation commands belong in Resources")
   check.call(guide_api.any? { |entry| entry['url'] == "https://jdding.github.io#{url}" && entry['publicationIds'] == g['studies'] && entry['answer'] == g['answer'] }, "#{url}: stale research API")
   check.call(html.call(line['url']).at_css("a[href='#{url}']"), "#{url}: missing research line link")
   check.call(guide.at_css('h1').text == g['title'] && guide.css('.guide-copy h2').length >= 3, "#{url}: incomplete guide")
@@ -167,6 +169,14 @@ check.call(home.css('.news-list, .research-trajectory, .contribution-list').empt
 check.call(home.css('.paper-card h3 a').map { |a| a['href'] } == selected.map { |id| by_id.fetch(id)['digest_url'] }, 'rendered selected order changed')
 check.call(home.css('.paper-card .paper-description p:first-child').map(&:text) == featured.map { |p| p['selected_summary'] }, 'selected summaries differ from source')
 check.call(home.css('.paper-card .paper-evidence').map(&:text) == selected.map { |id| by_id.fetch(id)['selected_evidence'] }.compact, 'selected evidence differs from source')
+check.call(home.css('.paper-card .paper-context, .identity-facts, .hero-actions a[href="/publications/"]').empty?, 'redundant homepage information')
+data.call('topics').each do |topic|
+  slug = topic['slug']
+  archive = html.call("/topics/#{slug}/")
+  shown = papers.select { |p| p['topic'] == slug && p['topic_page'] != false }
+  check.call(archive.css('ul.subject-list').first.css('a').map { |a| a['href'] } == shown.map { |p| p['digest_url'] }, "#{slug}: archive records changed")
+  check.call(archive.at_css("a[href='/publications/?topic=#{slug}']"), "#{slug}: filtered topic link missing")
+end
 check.call(home.css('.paper-card img').empty?, 'selected papers should not load digest illustrations')
 check.call(home.css('.hero-copy .profile-links a').size == 4, 'homepage profile links missing')
 check.call(list.at_css('.research-nav a[href="/publications/"][aria-current="page"]'), 'publications navigation current state missing')
@@ -192,7 +202,11 @@ programs.each do |program|
   check.call(rendered_ids == expected_ids, "#{program['id']}: research line page paper set mismatch")
   page_doc.css('[data-program-paper-id]').each do |entry|
     id = entry['data-program-paper-id']
-    check.call(!!entry.at_css('.sole-author') == (by_id.fetch(id)['authors'] == 'Jiandong Ding'), "#{id}: research line author role mismatch")
+    check.call(entry.css('a').map { |a| a['href'] } == [by_id.fetch(id)['digest_url']], "#{id}: wrong paper link in research line")
+  end
+  check.call(page_doc.at_css("a[href='/publications/?line=#{program['id']}']"), "#{program['id']}: filtered full list missing")
+  program['recarch_links'].each do |item|
+    check.call(page_doc.at_css("#artifacts a[href='#{item['url']}']"), "#{item['title']}: RecArch link missing")
   end
   program['representative_publication_ids'].each do |id|
     paper = by_id.fetch(id)
@@ -218,6 +232,10 @@ papers.each do |p|
   id = p['id']
   doc = html.call(p['digest_url'])
   row = list.at_css("#publication-#{id}")
+  check.call(row.css("a[href='#{p['digest_url']}']").size == 1 && row.at_css('h3 a')['href'] == p['digest_url'], "#{id}: title must be the single record link")
+  check.call(row.css('.rank-badge').map(&:text) == [p['ccf_rank'], p['cas_tier']].compact, "#{id}: ranking changed")
+  expected_topics = p['program'] ? [] : ["/topics/#{p['topic']}/"]
+  check.call(doc.css('.digest-side a[href^="/topics/"]').map { |a| a['href'] } == expected_topics, "#{id}: duplicate or missing topic")
   check.call(row['data-topic'] == p['topic'] && row.key?('data-with-code') == !!p['code_url'], "#{id}: filter data differs from source")
   check.call(row['data-program'] == p['program'] && row['data-method'] == p.dig('contribution', 'label'), "#{id}: research line or method mismatch")
   %w[aliases keywords].each do |field|
@@ -297,7 +315,7 @@ papers.each do |p|
     check.call(row.css('.publication-status').text.include?(status), "#{id}: list status absent")
     check.call(doc.css('.digest-kicker .publication-status').text.include?(status), "#{id}: digest status absent")
     topic = html.call("/topics/#{p['topic']}/")
-    topic_row = topic.css('.record-item').find { |el| el.at_css('h3 a')&.[]('href') == p['digest_url'] }
+    topic_row = topic.css('.subject-list li').find { |el| el.at_css('a')&.[]('href') == p['digest_url'] }
     check.call(topic_row && topic_row.css('.publication-status').text.include?(status), "#{id}: topic status absent") unless p['topic_page'] == false
   end
   if p['program']
@@ -315,6 +333,10 @@ Dir.glob(File.join(SITE, '**/*.json')).each { |path| JSON.parse(File.read(path))
 Dir.glob(File.join(SITE, '**/*.html')).each do |path|
   doc = Nokogiri::HTML(File.read(path))
   doc.css('script[type="application/ld+json"]').each { |s| JSON.parse(s.text) }
+  doc.css('.paper-card, .program-evidence-card').each do |card|
+    link = card.at_css('h3 a')['href']
+    check.call(card.css("a[href='#{link}']").size == 1, "#{path}: duplicate link to #{link}")
+  end
   ids = doc.css('[id]').map { |el| el['id'] }
   check.call(ids.uniq == ids, "#{path}: duplicate IDs")
   doc.css('a[href^="/"]').each do |link|

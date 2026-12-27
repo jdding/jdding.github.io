@@ -92,7 +92,7 @@ CIKM DOI availability must be checked against current publisher records before c
 
 ## Research guides and social previews
 
-Guide sources live in `research/guides/`. A guide sets its permanent URL, research program, question, short navigation title, answer, ordered paper IDs and one CPU demo ID. The research page and related paper pages link back automatically. The example uses the exact commands from `_data/open_source.yml`. Check the evidence links, the guide's rendered copy and the corresponding entry in `/api/research.json` together.
+Guide sources live in `research/guides/`. A guide sets its permanent URL, research program, question, short navigation title, answer and ordered paper IDs. The research page and related paper pages link back automatically. Link each example in the guide text to its `/resources/#<id>` section. Keep commands and setup instructions in `_data/open_source.yml` for Resources. Check the evidence links, the guide's rendered copy and the corresponding entry in `/api/research.json` together.
 
 Each paper shell references its own PNG under `assets/images/social/`. Use `header.og_image`, a descriptive `header.og_image_alt` and a matching `image`. The default size is 1200 × 630. Four existing illustrated cards use 627px height and set `header.og_image_height`. Keep those originals.
 

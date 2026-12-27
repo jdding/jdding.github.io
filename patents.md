@@ -1,5 +1,5 @@
 ---
-last_modified_at: "2026-12-22"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
 title: "Patents"
@@ -22,7 +22,6 @@ description: "Granted patents by Jiandong Ding spanning mobility intelligence, d
     <div class="research-shell hero-layout">
       <div>
         <h1>Patents</h1>
-        <p class="lede">Granted patents across mobility and spatial intelligence, data platforms, interactive media, bioinformatics, and applied predictive systems.</p>
         <div class="hero-actions">
           <a class="button primary" href="#patent-record" data-scroll-ignore>View records</a>
         </div>
@@ -39,7 +38,6 @@ description: "Granted patents by Jiandong Ding spanning mobility intelligence, d
     <div class="research-shell">
       <div class="section-head">
         <h2>Applied areas</h2>
-        <p>The {{ patents.size }} granted patents span five applied areas, from industrial mobility, platform, and media systems to earlier bioinformatics work.</p>
       </div>
       <div class="topic-overview">
         <article class="topic-card"><h3>Mobility and spatial intelligence ({{ mobility_count }})</h3><p>Road network generation, traffic analysis, spatial object identification, region clustering, trajectory reconstruction, and candidate path search.</p></article>

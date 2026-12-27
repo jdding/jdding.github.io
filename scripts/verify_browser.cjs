@@ -97,11 +97,19 @@ async function verify(browser) {
 
   for (const width of [320, 375, 768, 1360]) {
     await page.setViewportSize({ width, height: 812 });
+    await go('/');
+    assert.equal(await find('.paper-card h3 a').count(), 6);
+    for (const slug of ['recommender-systems', 'llm-agents', 'data-mining']) {
+      await go('/topics/' + slug + '/');
+      await find('.subject-index .research-hero a').click();
+      await page.waitForURL(origin + '/publications/?topic=' + slug);
+      assert.deepEqual(await visible(), papers.filter(p => p.topic === slug).map(p => p.id).sort());
+    }
     for (const path of ['/research/adaptive-recommendation/', '/research/auditable-retrieval/',
-      '/topics/recommender-systems/', '/patents/']) {
+      '/patents/']) {
       await go(path);
-      const links = find('.hero-actions a[href^="#"], .program-subtrack-pills a');
-      assert.ok(await links.count() >= (path.startsWith('/research/') ? 6 : 1));
+      const links = find('.hero-actions a[href^="#"]');
+      assert.equal(await links.count(), path.startsWith('/research/') ? 4 : 1);
       for (const link of await links.all()) {
         const hash = await link.getAttribute('href');
         await link.click();

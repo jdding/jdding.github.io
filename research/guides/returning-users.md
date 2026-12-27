@@ -1,6 +1,5 @@
 ---
 layout: guide
-demo: onhc
 program_id: adaptive-recommendation
 permalink: /research/returning-users/
 studies: [deltagate, onhc]

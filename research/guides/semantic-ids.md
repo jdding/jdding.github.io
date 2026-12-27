@@ -1,6 +1,5 @@
 ---
 layout: guide
-demo: sidinspector
 program_id: adaptive-recommendation
 permalink: /research/semantic-ids/
 studies: [sidinspector, sidscope, hpgr]

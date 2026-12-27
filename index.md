@@ -9,7 +9,6 @@ classes: wide
 
 {% include research-nav.html %}
 
-{% assign topics = site.data.topics | sort: "order" %}
 {% assign programs = site.data.research_programs | sort: "order" %}
 {% assign all_public_papers = site.data.publications | where_exp: "item", "item.hidden != true" %}
 {% assign selected_papers = all_public_papers | where: "selected", true | sort: "selected_order" %}
@@ -32,15 +31,8 @@ classes: wide
           {% endfor %}
         </nav>
         <p class="lede">Which signals can recommender systems and AI agents rely on? I test how user history, item codes and search results affect ranking and use those findings to improve retrieval.</p>
-        <div class="identity-facts" aria-label="Professional profile">
-          <div>
-            <span>Track record</span>
-            <p>IBM · Bosch · Alibaba DAMO · Huawei</p>
-          </div>
-        </div>
         <div class="hero-actions" aria-label="Primary actions">
           <a class="button primary" href="#research" data-scroll-ignore>Explore research</a>
-          <a class="text-link" href="/publications/">Publications</a>
           <a class="mobile-selected-link" href="#selected" data-scroll-ignore>Selected papers →</a>
         </div>
       </div>
@@ -52,7 +44,6 @@ classes: wide
       <span id="trajectory" class="anchor-alias" aria-hidden="true"></span>
       <div class="section-head section-head-row">
         <h2>Research</h2>
-        <a class="text-link" href="/resources/">Open-source examples →</a>
       </div>
       <div class="research-program-stack">
         {% for program in programs %}
@@ -64,7 +55,6 @@ classes: wide
             <p>{{ program.hero_short }}</p>
             <div class="program-card-foot">
               <span class="program-metrics"><a href="/publications/?line={{ program.id }}">{{ line_papers.size }} papers</a> · <a href="{{ program.url }}#artifacts">{{ line_code.size }} code repos</a></span>
-              <a class="text-link" href="{{ program.url }}">Explore line →</a>
             </div>
           </div>
         </article>
@@ -78,7 +68,6 @@ classes: wide
         <div class="recarch-banner-actions">
           <a class="text-link" href="https://jdding.github.io/recarch/en/">Explore RecArch →</a>
           <a class="text-link" href="https://jdding.github.io/recarch/" lang="zh-Hans">中文版</a>
-          <a class="pill link" href="https://jdding.github.io/recarch/en/ai/">AI / llms.txt</a>
         </div>
       </div>
     </div>
@@ -96,14 +85,11 @@ classes: wide
       </div>
       <div class="paper-grid">
         {% for paper in selected_papers %}
-        {% assign topic = topics | where: "slug", paper.topic | first %}
-        {% if paper.program %}{% assign program = programs | where: "id", paper.program | first %}{% else %}{% assign program = nil %}{% endif %}
         <article class="paper-card" data-program="{{ paper.program | default: 'other' }}">
           <div class="paper-body">
             <div class="paper-meta">
               <span class="paper-venue">{% include publication-venue.html paper=paper %}</span>
               {% include publication-status.html paper=paper %}
-              <span class="paper-context">{{ program.hero_title | default: paper.research_context | default: topic.title }}</span>
             </div>
             <h3><a class="paper-title-link" href="{{ paper.digest_url }}">{{ paper.title }}</a></h3>
             <div class="paper-description">
@@ -111,7 +97,6 @@ classes: wide
               {% if paper.selected_evidence %}<p class="paper-evidence">{{ paper.selected_evidence | escape }}</p>{% endif %}
             </div>
             <div class="record-actions">
-              {% if paper.digest_url %}<a class="pill digest" href="{{ paper.digest_url }}">Digest</a>{% endif %}
               {% include publication-links.html paper=paper prefer_paper=true %}
             </div>
           </div>

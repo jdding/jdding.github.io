@@ -27,7 +27,7 @@
 | --- | --- |
 | `papers/` | 单篇论文的 Jekyll 路由文件；通过显式 `permalink` 保持现有公开 URL |
 | `_data/publications.yml` | 论文元数据、发表状态、日期、阅读链接及 Digest 正文的主要数据源 |
-| `_data/research_programs.yml`、`_data/topics.yml` | 研究主线与主题页内容；主题页展示统计在 `topics.yml` 中维护 |
+| `_data/research_programs.yml`、`_data/topics.yml` | 研究主线、子方向和学科索引 |
 | `_data/open_source.yml`、`_data/internships.yml` | 公开资源说明及实习信息 |
 | `_data/research.json`、`_data/news.yml`、`_data/projects.yml`、`_data/patents.yml` | 个人资料、合作与动态、项目和专利数据 |
 | `_includes/`、`_layouts/` | 共享 Liquid 组件与页面布局 |
@@ -74,7 +74,7 @@ NODE_PATH="$tools_dir/node_modules" node scripts/verify_browser.cjs http://127.0
 
 - 论文事实以 `_data/publications.yml` 为准；修改论文时核对作者顺序、发表状态、日期、DOI 与阅读链接，并同步维护对应的 `papers/<slug>.md` 路由文件。
 - 区分预印本、已录用和正式发表；日期、指标与研究结论应有可核查的公开来源支持。Digest 的来源记录维护在 `digest_sources`。
-- 主题页文字和展示统计维护在 `_data/topics.yml`。论文数量变化后，应核对该文件中的统计口径。
+- 学科索引从 `_data/publications.yml` 按主题筛选论文，尊重 `topic_page: false`，并链接到 Publications 中该学科的全部记录。
 - 保持既有论文 URL 稳定。作者个人贡献应依据明确材料表述，不从作者顺序推断。
 - 修改后先在本地构建并运行站点检查，再审阅变更并发布。发布后确认 GitHub Pages 部署结果和关键线上页面；搜索引擎收录状态需另行检查。
 

@@ -17,6 +17,7 @@ description: "Browse papers by Jiandong Ding (丁建栋) on reliable recommender
   <section class="research-hero">
     <div class="research-shell">
       <h1>Full publications</h1>
+      <p class="record-meta">Select a title to read the research digest or bibliographic record.</p>
       <form class="publication-filters" role="search" aria-label="Filter publications" data-owner="{{ site.author.name | escape }}" hidden>
         <label>Search papers <input type="search" name="query" placeholder="Title, author, venue, status, DOI…" aria-controls="all-publications"></label>
         <label>Research line <select name="line" aria-controls="all-publications">
@@ -70,14 +71,14 @@ description: "Browse papers by Jiandong Ding (丁建栋) on reliable recommender
                   <meta itemprop="creativeWorkStatus" content="{{ paper.status }}">
                 </div>
               </div>
-              <div class="record-actions">
-                {% if paper.list_links %}
+              {% capture actions %}
                 {% for link in paper.list_links %}
                 <a class="pill link" href="{{ link.url }}">{{ link.label }}</a>
                 {% endfor %}
-                {% endif %}
-                {% include publication-links.html paper=paper digest=true %}
-              </div>
+                {% include publication-links.html paper=paper %}
+              {% endcapture %}
+              {% assign actions = actions | strip %}
+              {% unless actions == empty %}<div class="record-actions">{{ actions }}</div>{% endunless %}
             </article>
             {% endfor %}
           </div>

@@ -1,6 +1,5 @@
 ---
 layout: guide
-demo: focalswap
 program_id: auditable-retrieval
 permalink: /research/retrieval-decisions/
 studies: [onsetcheck, focalswap, skillresolve-bench, skillcontrast]
