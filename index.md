@@ -125,13 +125,11 @@ classes: wide
     <div class="research-shell">
       <div class="contact-closing">
         <div class="contact-intro">
-          <h2>Contact and internships</h2>
+          <h2>Research internships</h2>
           <p>{{ site.data.internships.homepage_summary }}</p>
-          <nav class="contact-links" aria-label="Contact and opportunities">
-            <a class="text-link" href="mailto:{{ site.data.internships.email }}">{{ site.data.internships.email }}</a>
-            <a class="text-link" href="/collaborations/">Research collaboration</a>
-            <a class="text-link" href="/collaborations/#research-intern">Research internships →</a>
-          </nav>
+          <div class="contact-links">
+            <a class="text-link" href="/collaborations/#research-intern">Requirements and how to apply →</a>
+          </div>
         </div>
       </div>
     </div>

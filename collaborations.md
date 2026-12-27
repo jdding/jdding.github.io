@@ -1,11 +1,11 @@
 ---
-last_modified_at: "2026-12-25"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
-title: "Collaborations"
+title: "Contact & Collaboration"
 permalink: /collaborations/
 classes: wide
-description: "Research collaboration, student research internship, invited talk, academic service, and applied AI exchange opportunities with Jiandong Ding at Huawei."
+description: "Contact Jiandong Ding at Huawei about joint research or invited talks. Find research internship requirements, application instructions, institutional collaborations and academic service."
 ---
 
 {% assign collaborations = site.data.research.collaborations %}
@@ -15,10 +15,11 @@ description: "Research collaboration, student research internship, invited talk,
 <div class="research-site">
   <section class="research-hero">
     <div class="research-shell">
-      <h1>Collaborations</h1>
-      <p class="lede">Research internships, joint research, invited talks, and academic service.</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="lede">For joint research or speaking invitations, email me at <a href="mailto:{{ internship.email }}">{{ internship.email }}</a>.</p>
       <div class="hero-actions">
-        <a class="text-link" href="mailto:dingjiandong2@huawei.com?subject=Research%20collaboration">Discuss a collaboration</a>
+        <a class="text-link" href="#research-intern" data-scroll-ignore>Research internships</a>
+        <a class="text-link" href="#institutional-collaborations" data-scroll-ignore>Institutional collaborations</a>
         <a class="text-link" href="#academic-service" data-scroll-ignore>Academic service</a>
       </div>
     </div>
@@ -44,7 +45,7 @@ description: "Research collaboration, student research internship, invited talk,
         <a class="button primary" href="mailto:{{ internship.email }}?subject={{ internship.subject | uri_escape }}&amp;body={{ internship.email_body | uri_escape }}">Draft application</a>
         <a class="button secondary" href="/resources/">Explore the code</a>
       </div>
-      <p>The button opens an editable draft in your email app. Attach your CV before sending. You can also email <a href="mailto:{{ internship.email }}">{{ internship.email }}</a> directly.</p>
+      <p>The button opens an editable draft in your email app. Attach your CV before sending.</p>
       <details class="program-more">
         <summary>Application email template</summary>
         <p><strong>Subject:</strong> {{ internship.subject }}</p>
@@ -53,11 +54,10 @@ description: "Research collaboration, student research internship, invited talk,
     </div>
   </section>
 
-  <section class="research-section">
+  <section id="institutional-collaborations" class="research-section">
     <div class="research-shell">
       <div class="section-head">
-        <h2>Institutional collaboration history</h2>
-        <p>Current and past institutional collaborations.</p>
+        <h2>Institutional collaborations</h2>
       </div>
       {% assign ongoing_collaborations = collaborations | where: "status", "Current" %}
       {% assign past_collaborations = collaborations | where: "status", "Past" %}

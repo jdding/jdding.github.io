@@ -341,11 +341,18 @@ check.call(home.text.include?(recruitment.fetch('homepage_summary')), 'homepage 
 check.call(collab.css('#research-intern .internship-directions li strong').map { |el| el.text.delete_suffix('.') } == recruitment.fetch('directions').map { |dir| dir.fetch('title') }, 'internship directions missing or out of order')
 check.call(%w[gridbd-rec lcd4ts].all? { |id| by_id.fetch(id)['status'] == 'accepted' && list.at_css("section[id='2027'] #publication-#{id}") }, '2027 accepted records missing')
 check.call(list.at_css("section[id='2024'] #publication-bis-nl2sql") && by_id.fetch('bis-nl2sql')['citation_year'] == 2025, 'BIS grouping or citation year incorrect')
-%w[.profile-links #connect].each do |section|
-  check.call(home.css("#{section} a[href^='mailto:']").map { |a| a['href'] } == ["mailto:#{recruitment['email']}"], "#{section}: missing or duplicate homepage email")
+contact_title = 'Contact & Collaboration'
+%w[.research-nav-links-desktop .research-menu-panel].each do |menu|
+  [home, collab].each do |doc|
+    links = doc.css("#{menu} a[href='/collaborations/'], #{menu} a[href='/#connect']")
+    check.call(links.map(&:text) == [contact_title] && links.first['href'] == '/collaborations/', "#{menu}: expected one combined contact link")
+  end
+  check.call(collab.at_css("#{menu} a[href='/collaborations/'][aria-current='page']"), "#{menu}: contact page not highlighted")
 end
-check.call(home.at_css('#connect a[href="/collaborations/"]'), 'missing research collaboration link')
-check.call(home.css('a[href="/collaborations/#research-intern"]').size == 1, 'duplicate homepage recruitment link')
+check.call(collab.at_css('h1')&.text == contact_title, 'contact heading mismatch')
+check.call(collab.at_css('.research-hero a[href="mailto:' + recruitment['email'] + '"]')&.text == recruitment['email'], 'contact email missing from page introduction')
+check.call(home.css('.profile-links a[href^="mailto:"]').map { |a| a['href'] } == ["mailto:#{recruitment['email']}"], 'homepage profile email missing or duplicated')
+check.call(home.css('#connect a').map { |a| a['href'] } == ['/collaborations/#research-intern'], 'homepage closing section must link directly to internships only')
 check.call(home.at_css('.research-resource-link a[href="https://jdding.github.io/recarch/"]'), 'standalone RecArch link missing')
 check.call(collab.css('[aria-labelledby="ongoing-collaborations"] h4').map(&:text) == ['Fudan University', 'Shanghai Jiao Tong University'], 'current collaborations differ from approved list')
 past = collab.at_css('details#past-collaborations')
