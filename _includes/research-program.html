@@ -46,6 +46,14 @@
     </div>
   </section>
 
+  {% assign guides = site.pages | where: "layout", "guide" | where: "program_id", program.id | sort: "short_title" %}
+  {% if guides.size > 0 %}
+  <nav class="research-shell guide-nav" aria-label="Research guides">
+    <strong>Research guides</strong>
+    {% for guide in guides %}<a class="text-link" href="{{ guide.url }}">{{ guide.short_title }} →</a>{% endfor %}
+  </nav>
+  {% endif %}
+
   <section id="evidence" class="research-section">
     <div class="research-shell">
       <div class="section-head">

@@ -113,6 +113,26 @@ check.call(home.at_css('link[rel="icon"][href="/favicon.ico"]') && File.file?(Fi
 paths = %w[/ /publications/ /resources/ /collaborations/ /patents/]
 paths += programs.map { |p| p['url'] } + data.call('topics').map { |t| "/topics/#{t['slug']}/" }
 paths += papers.map { |p| p['digest_url'] }
+guides = Dir.glob(File.join(ROOT, 'research/guides/*.md')).map { |file| YAML.load_file(file) }
+check.call(guides.size == 3, 'expected three research guides')
+guide_api = JSON.parse(File.read(File.join(SITE, 'api/research.json'))).fetch('researchGuides')
+guides.each do |g|
+  url = g['permalink']
+  paths << url
+  guide = html.call(url)
+  line = programs_by_id.fetch(g['program_id'])
+  demo = data.call('open_source').find { |r| r['id'] == g['demo'] }
+  check.call(demo && g['studies'].include?(demo['publication_id']) && guide.at_css('.guide-demo code').text == demo['onboarding']['commands'], "#{url}: incorrect runnable example")
+  check.call(guide_api.any? { |entry| entry['url'] == "https://jdding.github.io#{url}" && entry['publicationIds'] == g['studies'] && entry['answer'] == g['answer'] }, "#{url}: stale research API")
+  check.call(html.call(line['url']).at_css("a[href='#{url}']"), "#{url}: missing research line link")
+  check.call(guide.at_css('h1').text == g['title'] && guide.css('.guide-copy h2').length >= 3, "#{url}: incomplete guide")
+  check.call(guide.at_css('link[rel="canonical"]')['href'] == "https://jdding.github.io#{url}", "#{url}: canonical mismatch")
+  check.call(File.read(File.join(SITE, 'llms.txt')).include?("https://jdding.github.io#{url}"), "#{url}: missing guide in text index")
+  g['studies'].each do |id|
+    digest = by_id.fetch(id)['digest_url']
+    check.call(guide.at_css("a[href='#{digest}']") && html.call(digest).at_css("a[href='#{url}']"), "#{id}: guide should link both ways")
+  end
+end
 sitemap = Nokogiri::XML(File.read(File.join(SITE, 'sitemap.xml'))) { |cfg| cfg.strict.nonet }
 entries = sitemap.remove_namespaces!.xpath('/urlset/url')
 check.call(entries.map { |e| e.at_xpath('loc').text }.sort == paths.map { |p| "https://jdding.github.io#{p}" }.sort, 'sitemap URLs differ from public pages')
@@ -252,6 +272,14 @@ papers.each do |p|
     check.call(row.text.include?(label) && doc.at_css('title').text.include?(label), "#{id}: missing visible method name")
     check.call(home.at_css(".paper-card a[href='#{p['digest_url']}']").ancestors('article').first.text.include?(label), "#{id}: method missing from homepage card") if p['selected']
   end
+  image = doc.at_css('meta[property="og:image"]')['content']
+  check.call(image == "https://jdding.github.io/assets/images/social/#{id}-og.png" &&
+             doc.at_css('meta[name="twitter:image"]')['content'] == image &&
+             doc.at_css('meta[name="twitter:card"]')['content'] == 'summary_large_image', "#{id}: wrong share image")
+  check.call(doc.at_css('meta[property="og:image:alt"]')&.[]('content')&.include?(p['title']), "#{id}: missing image description")
+  dims = %w[width height].map { |axis| doc.at_css("meta[property='og:image:#{axis}']")['content'].to_i }
+  png = File.join(SITE, URI(image).path)
+  check.call(File.file?(png) && File.binread(png, 24)[16, 8].unpack('NN') == dims && dims.first == 1200, "#{id}: image size metadata mismatch")
   citation = doc.at_css('meta[name="citation_publication_date"]')&.[]('content')
   micro = row.at_css('[itemprop="datePublished"]')&.[]('content')
   dates = [article['datePublished'], graph_paper['datePublished'], citation, micro]

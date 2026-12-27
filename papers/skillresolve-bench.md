@@ -10,6 +10,8 @@ description: "SameCapRisk-Bench tests whether an agent retrieves the right skill
 image: "/assets/images/social/skillresolve-bench-og.png"
 header:
   og_image: "/assets/images/social/skillresolve-bench-og.png"
+  og_image_height: 627
+  og_image_alt: "Right Family, Wrong Skill: Evaluating Risk Exposure in Agent Skill Retrieval — Jiandong Ding"
 ---
 
 {% include paper-digest.html %}

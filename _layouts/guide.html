@@ -1,0 +1,59 @@
+---
+layout: research
+---
+{% assign line = site.data.research_programs | where: 'id', page.program_id | first %}
+<article class="research-site guide">
+  <header class="research-hero">
+    <div class="research-shell">
+      <nav class="digest-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="{{ line.url }}">{{ line.title }}</a></nav>
+      <div class="digest-kicker">Research guide · Jiandong Ding</div>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="lede">{{ page.answer | escape }}</p>
+    </div>
+  </header>
+  <div class="research-shell guide-layout">
+    <div class="guide-copy">
+      {{ content }}
+      {% assign demo = site.data.open_source | where: "id", page.demo | first %}
+      {% if demo %}
+      <details class="guide-demo">
+        <summary>Try {{ demo.title }} on CPU · Show commands</summary>
+        <p>{{ demo.onboarding.requirements | escape }}</p>
+        <pre><code>{{ demo.onboarding.commands | escape }}</code></pre>
+        <p><strong>Expected output.</strong> {{ demo.onboarding.output | escape }}</p>
+        <a href="/resources/#{{ demo.id }}">Inputs, setup and interpretation →</a>
+      </details>
+      {% endif %}
+    </div>
+    <aside aria-label="Papers and working examples">
+      <h2>Explore the studies</h2>
+      {% for pid in page.studies %}
+        {% assign study = site.data.publications | where: 'id', pid | first %}
+        {% assign example = site.data.open_source | where: 'publication_id', pid | first %}
+        <div class="guide-study">
+          <a href="{{ study.digest_url }}"><strong>{{ study.contribution.label | default: example.title | default: study.aliases.first | default: study.title | escape }}</strong> →</a>
+          <span>{% include publication-venue.html paper=study %}{% if study.status == 'accepted' %} · Accepted{% endif %}</span>
+          {% if example %}<a href="/resources/#{{ example.id }}">Run the example</a>{% endif %}
+        </div>
+      {% endfor %}
+    </aside>
+  </div>
+</article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": {{ page.url | absolute_url | append: '#guide' | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": "en",
+  "author": {"@type":"Person","name":"Jiandong Ding","@id":"{{ site.url }}/#person","url":"{{ site.url }}/"},
+  "citation": [
+    {% for pid in page.studies %}
+    {% assign study = site.data.publications | where: 'id', pid | first %}
+    {"@type":"ScholarlyArticle","@id":"{{ site.url }}/publication/{{ pid }}","name":{{ study.title | jsonify }},"url":{{ study.digest_url | absolute_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

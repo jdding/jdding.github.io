@@ -1,3 +1,7 @@
+---
+layout: null
+sitemap: false
+---
 # Jiandong Ding Research Site
 
 This is the personal research site of Jiandong Ding, Principal Algorithm Expert at Huawei Technologies Co. Ltd., Shanghai, China.
@@ -25,6 +29,10 @@ Primary human-readable pages:
 - Recommender Systems topic (discipline archive): https://jdding.github.io/topics/recommender-systems/
 - Data Mining topic (discipline archive): https://jdding.github.io/topics/data-mining/
 
+Research guides:
+{% assign guides = site.pages | where: "layout", "guide" | sort: "short_title" %}
+{% for guide in guides %}- {{ guide.title }} — {{ guide.url | absolute_url }}
+{% endfor %}
 Machine-readable resources:
 
 - Research data: https://jdding.github.io/api/research.json

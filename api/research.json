@@ -3,6 +3,7 @@ layout: null
 permalink: /api/research.json
 ---
 {% assign topics = site.data.topics | sort: "order" %}
+{% assign guides = site.pages | where: "layout", "guide" | sort: "short_title" %}
 {% assign programs = site.data.research_programs | sort: "order" %}
 {% assign projects = site.data.projects | sort: "order" %}
 {% assign publications = site.data.publications | where_exp: "item", "item.hidden != true" %}
@@ -30,6 +31,7 @@ permalink: /api/research.json
     }
   },
   "counts": {
+    "researchGuides": {{ guides | size }},
     "researchPrograms": {{ programs | size }},
     "topics": {{ topics | size }},
     "projects": {{ projects | size }},
@@ -39,6 +41,17 @@ permalink: /api/research.json
   },
   "profile": {{ site.data.research.profile | jsonify }},
   "researchPrograms": {{ programs | jsonify }},
+  "researchGuides": [
+    {% for guide in guides %}
+    {
+      "title": {{ guide.title | jsonify }},
+      "url": {{ guide.url | absolute_url | jsonify }},
+      "program": {{ guide.program_id | jsonify }},
+      "answer": {{ guide.answer | jsonify }},
+      "publicationIds": {{ guide.studies | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
   "openSource": {{ site.data.open_source | jsonify }},
   "researchTrajectory": {{ site.data.research_trajectory | jsonify }},
   "newsEvents": {{ site.data.news | jsonify }},

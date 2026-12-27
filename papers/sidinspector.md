@@ -10,6 +10,8 @@ description: "SIDInspector checks for collisions and tests whether similar items
 image: "/assets/images/social/sidinspector-og.png"
 header:
   og_image: "/assets/images/social/sidinspector-og.png"
+  og_image_height: 627
+  og_image_alt: "SIDInspector: A Mapping-First Diagnostic Resource for Semantic-ID Tokenizers — Jiandong Ding"
 ---
 
 {% include paper-digest.html %}

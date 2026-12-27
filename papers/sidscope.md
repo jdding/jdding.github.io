@@ -10,6 +10,8 @@ description: "SIDScope checks whether Semantic IDs preserve item identity across
 image: "/assets/images/social/sidscope-og.png"
 header:
   og_image: "/assets/images/social/sidscope-og.png"
+  og_image_height: 627
+  og_image_alt: "SIDScope: A Diagnostic Resource for Semantic-ID Interfaces in Generative Recommendation — Jiandong Ding"
 ---
 
 {% include paper-digest.html %}

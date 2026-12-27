@@ -89,3 +89,11 @@ The old manual `_data/knowledge-graph.json` copy remains pending an external-con
 Eleven historical paper records still lack extended Digest bodies after the four priority additions. They are labeled honestly and can be expanded from primary evidence later. Personal role descriptions remain absent until the author supplies or confirms them.
 
 CIKM DOI availability must be checked against current publisher records before changing status or removing an identifier; an old pending-registration note is not current verification.
+
+## Research guides and social previews
+
+Guide sources live in `research/guides/`. A guide sets its permanent URL, research program, question, short navigation title, answer, ordered paper IDs and one CPU demo ID. The research page and related paper pages link back automatically. The example uses the exact commands from `_data/open_source.yml`. Check the evidence links, the guide's rendered copy and the corresponding entry in `/api/research.json` together.
+
+Each paper shell references its own PNG under `assets/images/social/`. Use `header.og_image`, a descriptive `header.og_image_alt` and a matching `image`. The default size is 1200 × 630. Four existing illustrated cards use 627px height and set `header.og_image_height`. Keep those originals.
+
+After a paper's title, venue, or publication status changes, build the site and run `node scripts/asset-tools/paper-cards.cjs _site` with Chrome and playwright-core available. The generator reads the built publication API and skips the four original cards. Rebuild and run the site verifier before release. Check the card text visually as well as the markup.

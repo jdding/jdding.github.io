@@ -82,6 +82,14 @@
         <div class="digest-research-link"><h2>Research context</h2><p>{{ paper.research_context }}</p></div>
         {% endif %}
         {% if topic %}<a class="text-link" href="/topics/{{ topic.slug }}/">{{ topic.title }}</a>{% endif %}
+        {% assign guides = site.pages | where: "layout", "guide" %}
+        {% for guide in guides %}
+          {% if guide.studies contains paper.id %}
+          <div class="digest-research-link"><h2>Research guide</h2>
+            <a href="{{ guide.url }}">{{ guide.short_title }} →</a>
+          </div>
+          {% endif %}
+        {% endfor %}
         {% if paper.recarch_system %}
         <div class="digest-research-link">
           <h2>System architecture</h2>

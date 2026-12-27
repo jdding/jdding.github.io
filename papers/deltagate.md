@@ -10,6 +10,8 @@ description: "DeltaGate adapts a frozen recommender for returning users. See the
 image: "/assets/images/social/deltagate-og.png"
 header:
   og_image: "/assets/images/social/deltagate-og.png"
+  og_image_height: 627
+  og_image_alt: "Zero-Observation User Reactivation with Gap-Driven Dimensional Gating — Jiandong Ding"
 ---
 
 {% include paper-digest.html %}

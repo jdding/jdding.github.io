@@ -1721,3 +1721,47 @@ a.meta-topic:hover {
     gap: 4px;
   }
 }
+
+/* Question-led guides within the two research lines. */
+.guide-nav {
+  display: flex;
+  gap: .6rem 1.6rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding-block: 1.2rem;
+  font-size: .96rem;
+  border-bottom: 1px solid var(--line);
+}
+.guide .research-shell { max-width: 1080px; }
+.guide .research-hero { padding-block: 36px; }
+.guide .lede { max-width: 78ch; margin: 18px 0 0; }
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 27%);
+  gap: clamp(30px, 6vw, 90px);
+  padding-block: 44px 72px;
+}
+.guide-copy { min-width: 0; font-size: 1.07rem; line-height: 1.7; }
+.guide-copy h2 { font-size: 1.42rem; line-height: 1.28; margin: 2em 0 .65em; }
+.guide-copy h2:first-child { margin-top: 0; }
+.guide-copy p, .guide-copy li { margin: 0 0 1em; overflow-wrap: anywhere; }
+.guide-copy a, .guide-study a { color: var(--accent); text-underline-offset: .18em; }
+.guide-copy ol { padding-left: 1.35em; }
+.guide-copy li::marker { font-weight: 650; color: var(--accent); }
+.guide-layout aside { border-top: 2px solid var(--accent); padding-top: 16px; }
+.guide-layout aside h2 { font-size: 1.12rem; }
+.guide-study { display: grid; gap: 5px; font-size: .95rem; padding: 17px 0; border-bottom: 1px solid var(--line); }
+.guide-study span { color: var(--muted); font-size: .875rem; }
+@media (max-width: 760px) {
+  .guide-nav, .guide-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .guide-layout { padding-block: 26px 40px; }
+  .guide-copy { font-size: 1rem; }
+  .guide-copy h2 { font-size: 1.25rem; }
+  .guide .research-hero { padding-block: 24px; }
+}
+
+.guide-demo { padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--surface); font-size: .96rem; }
+.guide-demo summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+.guide-demo[open] summary { margin-bottom: 1em; }
+.guide-demo pre { padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: #172126; color: #f3f4f1; }
+.guide-demo pre code { font-size: .86rem; background: transparent; color: inherit; }
