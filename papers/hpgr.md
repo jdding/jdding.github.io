@@ -1,12 +1,12 @@
 ---
-last_modified_at: "2026-12-22"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
-title: "Beyond the Flat Sequence: Hierarchical and Preference-Aware Generative Recommendations"
+title: "HPGR — Session-aware generative recommendation"
 permalink: /hpgr/
 classes: wide
 publication_id: hpgr
-description: "A generative recommendation paper that studies hierarchical structure and preference-aware modeling beyond flat user-history sequences."
+description: "HPGR uses session structure and preference-aware attention. Compare offline AUC with a seven-day online test against the production DLRM on AppGallery."
 ---
 
 {% include paper-digest.html %}

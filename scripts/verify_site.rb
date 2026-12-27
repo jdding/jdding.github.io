@@ -126,6 +126,13 @@ entries.each do |entry|
   check.call(stamps.size == 1 && date && date <= Date.today, "#{entry.at_xpath('loc').text}: missing, invalid or future lastmod")
 end
 graph = JSON.parse(File.read(File.join(SITE, 'api/knowledge-graph.json')))['@graph']
+maps = File.readlines(File.join(SITE, 'robots.txt')).grep(/^Sitemap:/).map { |line| line.split.last }
+check.call(maps.sort == %w[https://jdding.github.io/sitemap.xml https://jdding.github.io/recarch/sitemap.xml].sort, 'missing or duplicate sitemap declarations')
+software = graph.select { |node| node['@type'] == 'SoftwareSourceCode' }
+check.call(software.map { |n| n['codeRepository'] }.sort == papers.map { |p| p['code_url'] }.compact.sort, 'software nodes differ from paper repositories')
+tools = data.call('open_source').to_h { |r| [r['publication_id'], r] }
+atlas = graph.find { |n| n['@id'] == 'https://jdding.github.io/recarch/#atlas' }
+check.call(atlas && atlas.dig('maintainer', '@id') == 'https://jdding.github.io/#person', 'RecArch maintainer missing')
 api_papers = JSON.parse(File.read(File.join(SITE, 'api/publications.json')))
 check.call(api_papers == papers, 'publication API differs from source')
 check.call(home.css('main').size == 1, 'homepage needs one main landmark')
@@ -170,6 +177,8 @@ programs.each do |program|
     card = page_doc.at_css(".program-evidence-card[data-publication-id='#{id}']")
     check.call(card && card.at_css('details')&.text&.include?(paper['contribution']['boundary']), "#{id}: representative boundary missing from study details")
     check.call(card && card.at_css('dl')&.text&.include?(paper['contribution']['finding']), "#{id}: key finding missing")
+    refs = Array(paper['digest_blocks']).map { |block| block.dig('reference', 'url') }.compact
+    check.call(card && card.css('details a').map { |a| a['href'] } == refs, "#{id}: research evidence links differ from digest")
   end
   data.call('open_source').select { |r| r['program'] == program['id'] }.each do |resource|
     check.call(page_doc.at_css("a[href='/resources/##{resource['id']}']"), "#{program['id']}: missing quickstart link for #{resource['id']}")
@@ -212,6 +221,37 @@ papers.each do |p|
   end
   article = doc.css('script[type="application/ld+json"]').map { |el| JSON.parse(el.text) }.find { |o| o['@type'] == 'ScholarlyArticle' }
   graph_paper = graph.find { |n| n['@id'] == "https://jdding.github.io/publication/#{id}" }
+  authors = p['authors'].split(',').map(&:strip)
+  check.call(row.css('[itemprop="author"] [itemprop="name"]').map(&:text) == authors, "#{id}: list author order mismatch")
+  check.call(doc.css('meta[name="citation_author"]').map { |e| e['content'] } == authors, "#{id}: citation author order mismatch")
+  check.call([article, graph_paper].all? { |rec| rec['author'].map { |a| a['name'] } == authors }, "#{id}: structured author mismatch")
+  check.call(doc.at_css('h1').text.strip == p['title'] && doc.at_css('meta[name="citation_title"]')['content'] == p['title'], "#{id}: search title leaked into official title")
+  unless p['status'] == 'preprint'
+    kind = p['venue_type']
+    check.call(%w[journal conference].include?(kind) && doc.at_css("meta[name='citation_#{kind}_title']")&.[]('content') == p['venue'], "#{id}: citation venue mismatch")
+  end
+  check.call(!doc.at_css('meta[name="description"]')['content'].match?(/\baccepted\b/i), "#{id}: stale acceptance metadata") if p['status'] == 'published'
+  check.call(Array(article['sameAs']).uniq == Array(article['sameAs']) && article['sameAs'] == graph_paper['sameAs'], "#{id}: duplicate or inconsistent identifiers")
+  if p['assigned_doi'] && !p['doi_url']
+    check.call(!doc.at_css('meta[name="citation_doi"]') && doc.css('a').none? { |a| a['href'].to_s.include?(p['assigned_doi']) }, "#{id}: inactive DOI offered as a published link")
+  end
+  if p['code_url']
+    repo = software.find { |v| v['codeRepository'] == p['code_url'] }
+    check.call(repo && repo.dig('citation', '@id') == article['@id'] && article['subjectOf'] == graph_paper['subjectOf'] && article['subjectOf'].include?({'@id' => repo['@id']}), "#{id}: code and paper not linked in both directions")
+    quickstart = tools[id] && "https://jdding.github.io/resources/##{tools[id]['id']}"
+    check.call(repo && repo.dig('subjectOf', 'url') == quickstart, "#{id}: incorrect quickstart ownership")
+  end
+  if p['recarch_system']
+    system_url = "https://jdding.github.io/recarch/en/systems/#{p['recarch_system']}/"
+    check.call(doc.at_css("a[href='#{system_url}']") && atlas.fetch('hasPart').any? { |system| system['url'] == system_url && system.dig('citation', '@id') == article['@id'] }, "#{id}: RecArch link missing")
+  end
+  if p['selected'] || p['recarch_system']
+    refs = p.fetch('digest_blocks').map { |b| b['reference'] }.compact
+    check.call(!refs.empty? && refs.all? { |r| r['url'].start_with?('https://') && doc.at_css("a.evidence-reference[href='#{r['url']}']")&.text&.include?(r['label']) }, "#{id}: missing evidence reference")
+    label = p.dig('contribution', 'label') || p.fetch('aliases').first
+    check.call(row.text.include?(label) && doc.at_css('title').text.include?(label), "#{id}: missing visible method name")
+    check.call(home.at_css(".paper-card a[href='#{p['digest_url']}']").ancestors('article').first.text.include?(label), "#{id}: method missing from homepage card") if p['selected']
+  end
   citation = doc.at_css('meta[name="citation_publication_date"]')&.[]('content')
   micro = row.at_css('[itemprop="datePublished"]')&.[]('content')
   dates = [article['datePublished'], graph_paper['datePublished'], citation, micro]

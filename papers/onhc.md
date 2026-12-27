@@ -1,12 +1,12 @@
 ---
-last_modified_at: "2026-12-26"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
-title: "Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation"
+title: "ONHC — Can old histories reach new catalog items?"
 permalink: /onhc/
 classes: wide
 publication_id: onhc
-description: "A WSDM 2027 short paper on whether reweighting recommendation signals can recover a returning shopper’s next purchase."
+description: "ONHC tests whether reweighting can bring a returning shopper’s next purchase into the top ten. Accepted as a WSDM 2027 short paper."
 ---
 
 {% include paper-digest.html %}

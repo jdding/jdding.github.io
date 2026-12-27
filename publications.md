@@ -1,11 +1,11 @@
 ---
-last_modified_at: "2026-12-26"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
 title: "Full Publications"
 permalink: /publications/
 classes: wide
-description: "Publications by Jiandong Ding (丁建栋) across recommender systems, LLM agents, data mining, AI retrieval, and applied machine learning."
+description: "Browse papers by Jiandong Ding (丁建栋) on reliable recommender systems, AI search and agent retrieval. Filter by research line or find papers with code."
 ---
 
 {% assign publications = site.data.publications | where_exp: "item", "item.hidden != true" %}
@@ -55,17 +55,16 @@ description: "Publications by Jiandong Ding (丁建栋) across recommender syste
               {% if paper.contribution.label %}data-method="{{ paper.contribution.label | escape }}"{% endif %}
               {% if paper.aliases %}data-aliases="{{ paper.aliases | join: ' ' | escape }}"{% endif %}
               {% if paper.keywords %}data-keywords="{{ paper.keywords | join: ' ' | escape }}"{% endif %}
-              {% if paper.code_url %}data-with-code{% endif %} itemscope itemtype="https://schema.org/ScholarlyArticle">
+              {% if paper.code_url %}data-with-code{% endif %} itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="{{ site.url }}/publication/{{ paper.id }}">
               <div>
                 <h3 itemprop="headline">
                   {% if paper.digest_url %}<a class="record-title-link" href="{{ paper.digest_url }}" itemprop="url">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}
                 </h3>
                 <div class="record-meta meta-lines">
                   <span>{% include author-list.html authors=paper.authors credit=true %}</span>
-                  <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="{{ site.url }}/#person">
-                    <meta itemprop="name" content="Jiandong Ding (丁建栋)">
-                  </span>
-                  <span class="record-venue"><span class="venue-name" itemprop="isPartOf" data-venue-name="{{ paper.venue | escape }}">{% include publication-venue.html paper=paper %}</span> {% include publication-status.html paper=paper published=true %}{% include publication-rankings.html paper=paper %}{% if topic_label and topic %} <a class="meta-topic" href="/topics/{{ topic.slug }}/">{{ topic_label }}</a>{% elsif topic_label %} <span class="meta-topic">{{ topic_label }}</span>{% endif %}</span>
+                  {% assign method = paper.contribution.label | default: paper.aliases.first %}
+                  {% if paper.method_label == false %}{% assign method = nil %}{% endif %}
+                  <span class="record-venue">{% if method %}{% unless paper.title contains method %}<span class="method-name" itemprop="alternateName">{{ method | escape }}</span>{% endunless %}{% endif %}<span class="venue-name" itemprop="isPartOf" data-venue-name="{{ paper.venue | escape }}">{% include publication-venue.html paper=paper %}</span> {% include publication-status.html paper=paper published=true %}{% include publication-rankings.html paper=paper %}{% if topic_label and topic %} <a class="meta-topic" href="/topics/{{ topic.slug }}/">{{ topic_label }}</a>{% elsif topic_label %} <span class="meta-topic">{{ topic_label }}</span>{% endif %}</span>
                   {% if paper.program %}{% assign paper_program = site.data.research_programs | where: "id", paper.program | first %}<a class="record-program-link" href="{{ paper_program.url }}">{{ paper_program.title }}</a>{% endif %}
                   {% if published_date != empty %}<meta itemprop="datePublished" content="{{ published_date }}">{% endif %}
                   <meta itemprop="creativeWorkStatus" content="{{ paper.status }}">

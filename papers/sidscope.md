@@ -1,12 +1,12 @@
 ---
-last_modified_at: "2026-12-26"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
-title: "SIDScope: A Diagnostic Resource for Semantic-ID Interfaces in Generative Recommendation"
+title: "SIDScope — Test Semantic IDs from item to retrieval"
 permalink: /sidscope/
 classes: wide
 publication_id: sidscope
-description: "A 2026 arXiv resource paper for auditing Semantic-ID interfaces in generative recommendation across mapping artifacts, generator traces, and path-to-item recovery."
+description: "SIDScope checks whether Semantic IDs preserve item identity across tokenization, generation, decoding and catalog updates. Includes an example and code."
 image: "/assets/images/social/sidscope-og.png"
 header:
   og_image: "/assets/images/social/sidscope-og.png"

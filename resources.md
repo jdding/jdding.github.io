@@ -1,5 +1,5 @@
 ---
-last_modified_at: "2026-12-26"
+last_modified_at: "2026-12-27"
 layout: research
 title: "Open-source quickstarts"
 permalink: /resources/
@@ -62,3 +62,15 @@ description: "Run small CPU examples for DeltaGate, SIDInspector, SIDScope, Foca
   {% endfor %}
 </div>
 <script src="/assets/js/resource-quickstarts.js?v=1" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% for artifact in site.data.open_source %}
+    {% assign resource_paper = site.data.publications | where: "id", artifact.publication_id | first %}
+    {% include software.json paper=resource_paper %}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

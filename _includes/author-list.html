@@ -2,7 +2,9 @@
 <span class="record-authors"{% if include.credit %} itemprop="creditText"{% endif %}>
 {%- for name in authors -%}
   {%- assign author_name = name | strip -%}
+  {%- if include.credit -%}<span itemprop="author" itemscope itemtype="https://schema.org/Person"{% if author_name == 'Jiandong Ding' %} itemid="{{ site.url }}/#person"{% endif %}><span itemprop="name">{%- endif -%}
   {%- if author_name == 'Jiandong Ding' -%}<strong>{{ author_name }}</strong>{%- else -%}{{ author_name | escape }}{%- endif -%}
+  {%- if include.credit -%}</span></span>{%- endif -%}
   {%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}
 {%- endfor -%}
 </span>

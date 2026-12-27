@@ -3,7 +3,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/images/brand-mark.svg">
 <link rel="apple-touch-icon" href="/assets/images/brand-mark-512.png">
 <meta name="msvalidate.01" content="9F874B0703B3BF0CC5AADD16B0A91959">
-<link rel="stylesheet" href="{{ '/assets/css/research-system.css?v=quickstarts-1' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/research-system.css?v=research-2' | relative_url }}">
 
 {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
 
@@ -23,10 +23,8 @@
     {% unless citation_paper.venue_short == "arXiv" %}
       {% if citation_paper.venue_type == "journal" %}
 <meta name="citation_journal_title" content="{{ citation_paper.venue | escape }}">
-      {% elsif citation_paper.venue_type == "conference" or citation_paper.venue contains "Proceedings" or citation_paper.venue contains "Conference" %}
+      {% elsif citation_paper.venue_type == "conference" %}
 <meta name="citation_conference_title" content="{{ citation_paper.venue | escape }}">
-      {% else %}
-<meta name="citation_journal_title" content="{{ citation_paper.venue | escape }}">
       {% endif %}
     {% endunless %}
     {% if citation_paper.doi_url %}

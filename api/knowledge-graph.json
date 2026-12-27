@@ -15,21 +15,38 @@ permalink: /api/knowledge-graph.json
       "@id": "{{ site.url }}/#person",
       "@type": "Person",
       "name": {{ profile.name | jsonify }},
-      "alternateName": "Jiandong Ding",
+      "alternateName": "丁建栋",
       "givenName": {{ profile.givenName | jsonify }},
       "familyName": {{ profile.familyName | jsonify }},
       "jobTitle": {{ profile.title | jsonify }},
       "url": "{{ site.url }}/",
       "email": {{ profile.email | jsonify }},
-      "worksFor": {
-        "@type": "Organization",
-        "name": {{ profile.organization | jsonify }}
-      },
+      "worksFor": { "@id": "{{ site.url }}/#huawei" },
       "knowsAbout": {{ profile.researchAreas | jsonify }},
-      "sameAs": [
-        "https://www.linkedin.com/in/jiandong-ding-60498833/",
-        "https://github.com/jdding",
-        "https://scholar.google.com/citations?user=5-e7wi4AAAAJ"
+      "sameAs": {{ site.social.links | jsonify }}
+    },
+    {
+      "@id": "{{ site.url }}/#huawei",
+      "@type": "Organization",
+      "name": {{ profile.organization | jsonify }},
+      "url": "https://www.huawei.com/"
+    },
+    {
+      "@id": "{{ site.url }}/recarch/#atlas",
+      "@type": "WebSite",
+      "name": "RecArch",
+      "url": "{{ site.url }}/recarch/",
+      "inLanguage": ["zh-Hans", "en"],
+      "maintainer": { "@id": "{{ site.url }}/#person" },
+      "hasPart": [
+        {% assign systems = publications | where_exp: "p", "p.recarch_system" %}
+        {% for p in systems %}{
+          "@id": "{{ site.url }}/recarch/en/systems/{{ p.recarch_system }}/",
+          "@type": "TechArticle",
+          "url": "{{ site.url }}/recarch/en/systems/{{ p.recarch_system }}/",
+          "name": {{ p.contribution.label | jsonify }},
+          "citation": { "@id": "{{ site.url }}/publication/{{ p.id }}" }
+        }{% unless forloop.last %},{% endunless %}{% endfor %}
       ]
     },
     {
@@ -115,11 +132,10 @@ permalink: /api/knowledge-graph.json
       ]{% if paper.digest_url %},
       "url": "{{ site.url }}{{ paper.digest_url }}",
       "mainEntityOfPage": "{{ site.url }}{{ paper.digest_url }}"{% elsif paper.paper_url %},
-      "url": {{ paper.paper_url | jsonify }}{% endif %}{% if paper.paper_url %},
-      "sameAs": {{ paper.paper_url | jsonify }}{% endif %}{% if paper.doi_url %},
-      "identifier": {{ paper.doi_url | jsonify }}{% endif %}{% if paper.code_url %},
-      "codeRepository": {{ paper.code_url | jsonify }}{% endif %}
-    }{% endfor %}{% for patent in patents %}{% assign patent_year = patent.year | append: "" %},
+      "url": {{ paper.paper_url | jsonify }}{% endif %}
+      {% include paper-identifiers.json paper=paper %}
+    }{% if paper.code_url %},
+    {% include software.json paper=paper %}{% endif %}{% endfor %}{% for patent in patents %}{% assign patent_year = patent.year | append: "" %},
     {
       "@id": "{{ site.url }}/patent/{{ patent.id }}",
       "@type": "CreativeWork",

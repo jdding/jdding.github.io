@@ -19,7 +19,8 @@ Primary human-readable pages:
 - Open-source quickstarts: https://jdding.github.io/resources/
 - Collaborations and research internships: https://jdding.github.io/collaborations/
 - Patents: https://jdding.github.io/patents/
-- Companion industrial architecture atlas (RecArch): https://jdding.github.io/recarch/ (LLM index: https://jdding.github.io/recarch/llms.txt)
+- RecArch industrial architecture atlas, English: https://jdding.github.io/recarch/en/ (LLM index: https://jdding.github.io/recarch/en/llms.txt)
+- RecArch industrial architecture atlas, Chinese: https://jdding.github.io/recarch/ (LLM index: https://jdding.github.io/recarch/llms.txt)
 - LLM Agents topic (discipline archive): https://jdding.github.io/topics/llm-agents/
 - Recommender Systems topic (discipline archive): https://jdding.github.io/topics/recommender-systems/
 - Data Mining topic (discipline archive): https://jdding.github.io/topics/data-mining/

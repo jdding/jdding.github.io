@@ -163,7 +163,7 @@
     author_role: Sole author
     problem: Aggregate gains from search-augmented recommendation do not establish whether the latest search episode, earlier searches, or an input change explains the result.
     mechanism: Hold the target, candidates, recommendation history, and trained scorer fixed while comparing neutral masking with matched observed-search replacements.
-    evidence: Across three UniSAR checkpoints, all-search estimates depended on the control used; primary neutral-mask and category-matched tests did not establish a positive latest-search contribution for SESRec or UniSAR.
+    evidence: On 66,139 shared requests across three UniSAR checkpoints, the full-history estimate changed sign between masking and matched replacements.
     boundary: Results concern the evaluated SESRec and UniSAR checkpoints and controls, not every search-augmented recommender.
   title: Do Search-Augmented Recommenders Use the Latest Search Episode?
   year: 2027
@@ -178,11 +178,12 @@
   level: a
   selected: true
   selected_order: 1
-  selected_summary: 'Holds the recommendation target, candidates, history, and trained scorer fixed while masking or replacing search inputs to test whether the latest search episode contributes to a recommendation.'
-  selected_evidence: 'Across three UniSAR checkpoints, all-search estimates depended on the control used; primary neutral-mask and category-matched tests did not establish a positive latest-search contribution for SESRec or UniSAR.'
+  selected_summary: "FocalSwap masks or replaces a search episode while keeping the recommender, target and candidates fixed."
+  selected_evidence: "The primary tests found no clear ranking gain from the latest search alone in SESRec or UniSAR. For the full history, the choice of control mattered."
   status: accepted
   acceptance_reported_date: "2026-11-03"
   preprint_date: "2026-11-04"
+  assigned_doi: 10.1145/3862322.3863570
   paper_url: https://arxiv.org/abs/2611.06044
   paper_label: arXiv
   code_url: https://github.com/jdding/focalswap
@@ -209,7 +210,10 @@
     - title: Approach
       text: FocalSwap holds the recommendation target, candidate set, each model’s recommendation-history input, and trained scorer fixed while masking or replacing the latest search episode or the full search history. It compares neutral masking with matched observed-search replacements and measures ranking changes and reciprocal-rank differences.
     - title: Public evidence
-      text: Across three UniSAR checkpoints, estimates for all-search contribution depended on the control used. The primary neutral-mask and category-matched tests did not establish a positive contribution from the latest search slot for SESRec or UniSAR. These results concern the evaluated checkpoints and controls.
+      text: "The primary masking and category-matched tests found no detectable positive gain in reciprocal rank from the latest search alone in SESRec or UniSAR. The full-history comparison used 66,139 shared requests from 2,170 users. Across three UniSAR checkpoints, masking gave positive estimates while matched replacements gave negative point estimates."
+      reference:
+        label: "FocalSwap v3 · Figure 4 and Table 3, pp. 7–8"
+        url: "https://arxiv.org/pdf/2611.06044v3#page=7"
     - title: Takeaway
       text: Comparing masking with matched observed-search replacements helps distinguish sensitivity to the intervention from evidence that a specific search episode contributes to a recommendation.
 - id: skillcontrast
@@ -245,14 +249,17 @@
   paper_label: arXiv
   digest_url: "/skillcontrast/"
   digest_label: Digest
-  digest_note: A training-free selector for agent skill reranking that feeds a pretrained reranker the text that differs among retrieved candidate skills, keeping the conditions of use that query-based selection drops.
+  digest_note: "SkillContrast selects the passages that explain when similar skills can be used, then passes them to a frozen reranker."
   digest_blocks:
     - title: Problem
       text: Similar agent skills can share nearly identical instructions while differing in their conditions of use. Standard query-based text selection tends to keep the shared parts and drop these distinguishing details, so the reranker receives text that cannot separate the candidates.
     - title: Research contribution
       text: Instead of selecting passages by query relevance alone, SkillContrast compares retrieved skill descriptions and preserves the text that distinguishes one candidate from another. It sends those passages and their local context to a frozen reranker without additional training.
     - title: Public evidence
-      text: On 1,235 SameCapRisk-Bench requests, SkillContrast yields 54 to 72 more clean hits than TF-IDF selection at equal input length across two candidate retrievers and two reranker sizes. In the SkillSight and 0.6B setting, replacing only the distinguishing passages with equally long query-relevant text drops clean hits from 1,034 to 956. A clean hit retrieves the helpful skill without its conflicting sibling in the top three.
+      text: "On 1,235 SameCapRisk-Bench requests, SkillContrast delivered 54–72 more clean hits than TF-IDF at matched text length per candidate across two retrievers and two reranker sizes. A clean hit places the useful skill in the top three without its conflicting sibling. With SkillSight and the 0.6B reranker, replacing the distinguishing text with equally long query-relevant passages reduced clean hits from 1,034 to 956."
+      reference:
+        label: "SkillContrast v1 · Tables 2–3, pp. 3–4"
+        url: "https://arxiv.org/pdf/2610.11650v1#page=3"
     - title: Takeaway
       text: At the same input length, the choice of passages affects whether the reranker can distinguish close candidates. The experiments measure retrieval, not execution safety or production latency.
 - id: tois-popularity-bias
@@ -289,20 +296,23 @@
   image_height: 900
   digest_image: true
   selected_label: ACM Transactions on Information Systems (TOIS)
-  selected_summary: Global listwise learning with progressive bi-weighting to mitigate popularity bias in recommendation.
-  selected_evidence: 'Evaluated on real-world recommendation datasets against debiasing baselines (journal abstract reports no numeric metrics).'
+  selected_summary: "Mult-BiW gradually corrects for popularity bias as a recommender learns to rank items."
+  selected_evidence: "With matrix factorization, Mult-BiW achieved the highest Recall@10 on five of six datasets. CPR led on Google Local."
   paper_url: https://doi.org/10.1145/3856798
   paper_label: Publisher
   digest_url: "/tois-popularity-bias/"
   digest_label: Digest
-  digest_note: An ACM Transactions on Information Systems article studying popularity-bias mitigation through global listwise learning and progressive bi-weighting.
+  digest_note: "Mult-BiW learns item representations first, then gradually increases the correction for popularity bias in the ranking objective."
   digest_blocks:
     - title: Problem
       text: User feedback follows a long-tail distribution, and models trained on it disproportionately favor popular items. Inverse propensity scoring reweights interactions, but IPS-based objectives are locally unbiased at best and depend on propensity estimates that are themselves inaccurate.
     - title: Approach
       text: The paper proposes Mult-BiW. Mult-IPS integrates multinomial likelihood with IPS so that the listwise objective captures global, unbiased preference over the entire item set. Bi-Weighting jointly uses propensity scores and a collection model with a smoothing mechanism, supported by an upper bound on empirical bias and a characterization of the optimal collection model. Progressive Bi-Weighting gradually transitions from discriminative representation learning to popularity debiasing, because aggressive reweighting can harm representation learning.
     - title: Public evidence
-      text: Experiments on real-world datasets report that Mult-BiW consistently outperforms state-of-the-art debiasing baselines. The journal abstract does not give numeric metrics.
+      text: "In the authors’ offline comparison using matrix factorization, Mult-BiW achieved the highest mean Recall@10 on five of six datasets over five runs. On Amazon Books it scored 0.0807 versus 0.0637 for CPR. On Google Local, CPR led with 0.1471 versus 0.1441 for Mult-BiW."
+      reference:
+        label: "Author manuscript v1 · Table 3, pp. 13–14"
+        url: "https://arxiv.org/pdf/2609.35041v1#page=13"
     - title: Takeaway
       text: Mult-BiW adjusts the training objective gradually so the model can learn item representations before applying stronger corrections for popularity bias.
 - id: sidscope
@@ -331,7 +341,7 @@
   digest_url: "/sidscope/"
   digest_label: Digest
   doi_url: https://doi.org/10.48550/arXiv.2608.18779
-  digest_note: A 2026 arXiv resource paper for auditing Semantic-ID interfaces in generative recommendation before downstream training, refresh, or model reuse.
+  digest_note: "SIDScope follows Semantic IDs from the item mapping through generation and decoding to check whether the intended item can still be retrieved."
   digest_blocks:
     - title: Problem
       text: Semantic-ID mappings are reusable interfaces between item tokenizers and generative recommenders, but released mappings often omit whether they are coherent, traceable, or safe to reuse after refresh.
@@ -354,6 +364,7 @@
   year: 2026
   venue: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track (EMNLP '26)"
   venue_short: EMNLP
+  venue_type: conference
   ccf_rank: CCF-B
   display_venue: EMNLP 2026 Industry Track
   authors: Wei Zhou, Tiandeng Wu, Jiandong Ding, Zhufeng Fan, Yi Cao
@@ -375,21 +386,24 @@
   image_height: 894
   digest_image: true
   selected_label: EMNLP 2026 Industry Track
-  selected_summary: Uses catalog evidence to optimize search policies without model training, so query behavior can adapt to the inventory that is actually available.
-  selected_evidence: '14-day online A/B test of the full system: 3.17% relative CTR lift and 38.9% fewer audited bad cases.'
+  selected_summary: "IGPO checks the current inventory and adjusts the search policy without retraining the model."
+  selected_evidence: "In a 14-day online test, the full system lifted relative CTR by 3.17%. Bad cases fell by 38.9% across 1,000 audited queries."
   paper_url: https://aclanthology.org/2026.emnlp-industry.7/
   paper_label: ACL Anthology
   doi_url: https://doi.org/10.18653/2026.emnlp-industry.7
   digest_url: "/igpo-ai-search/"
   digest_label: Digest
-  digest_note: An EMNLP 2026 Industry Track paper on training-free AI search, using inventory-grounded policy-level optimization to keep search behavior aligned with changing catalog and inventory conditions.
+  digest_note: "IGPO checks which items are available and updates search guidelines from replayed queries. The underlying language model stays fixed."
   digest_blocks:
     - title: Problem
       text: AI search systems must reason over changing inventories, where a static prompt or fixed search policy can become stale as available items, attributes, and user intent patterns shift.
     - title: Approach
       text: The work frames search behavior as a policy-level optimization problem grounded in inventory evidence, improving the search procedure without retraining the underlying foundation model.
     - title: Public evidence
-      text: The public paper reports deployment in a commercial smart-assistant search system since May 2026. In a 14-day online A/B test, the complete IGPO treatment produced a 3.17% relative CTR lift and reduced audited bad cases by 38.9%.
+      text: "A 14-day randomized test in a commercial assistant compared 100,400 control users with 99,800 treatment users. The full IGPO system lifted relative CTR by 3.17%. Across 1,000 audited queries, bad cases fell by 38.9% relative to control. The test measured inventory probing and updated guidelines together."
+      reference:
+        label: "ACL Anthology · Table 4, PDF p. 7"
+        url: "https://aclanthology.org/2026.emnlp-industry.7.pdf#page=7"
     - title: Takeaway
       text: Grounding the search policy in current inventory lets the system adapt its queries as the catalog changes.
 - id: dygraph
@@ -443,6 +457,7 @@
   year: 2026
   venue: Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM '26)
   venue_short: CIKM
+  venue_type: conference
   ccf_rank: CCF-B
   authors: Fuyuan Liu, Tiandeng Wu, Yaqun Fang, Wei Zhou, Zehao Zhou, Wenping Chen, Qishun Mei, Jiaxin Zhou, Heng Chang, Yi Cao, Jiandong Ding
   preprint_date: "2026-09-04"
@@ -462,7 +477,7 @@
       url: https://arxiv.org/abs/2609.04862
   digest_url: "/task-dependency-graphs/"
   digest_label: Digest
-  digest_note: A CIKM 2026 paper on personalized task dependency graphs for mitigating signal erosion in multi-task recommendation.
+  digest_note: "Personalized task dependency graphs (TDG) model how recommendation tasks interact for each user, including tasks with sparse conversion data."
   digest_blocks:
     - title: Problem
       text: Multi-task recommendation can suffer when learning signals from one task erode or distort the signal needed by another task.
@@ -494,6 +509,7 @@
   year: 2026
   venue: Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM '26)
   venue_short: CIKM
+  venue_type: conference
   ccf_rank: CCF-B
   authors: Jiandong Ding, Heng Chang, Huijie Qin, Tianying Liu
   preprint_date: "2026-06-09"
@@ -514,14 +530,17 @@
   code_label: Code
   digest_url: "/sidinspector/"
   digest_label: Digest
-  digest_note: A CIKM 2026 resource paper for inspecting Semantic-ID tokenizers through their mapping behavior before downstream recommendation training.
+  digest_note: "SIDInspector checks item codes before training. It measures collisions and tests whether items with similar interaction histories share a prefix."
   digest_blocks:
     - title: Problem
       text: Exported item-to-code mappings from Semantic-ID tokenizers usually lack a shared inspection interface, so coverage gaps, aliasing, weak prefixes, tail compression, and fan-out problems tend to surface only after downstream recommendation training has already paid for them.
     - title: Research contribution
       text: SIDInspector makes the exported mapping, rather than a trained recommender, the unit of comparison. A shared adapter contract lets the same probes distinguish code capacity, shared item addresses, and how well code prefixes group items with similar interaction histories.
     - title: Public evidence
-      text: On the same 23,742-item Musical catalog, the ReSID/GAOQ export and the deterministic category-prefix control both have zero full-code collisions, but their prefix-based behavioral-neighbor recovery scores are 0.154 and 0.447, respectively. This contrast calibrates the diagnostic; it does not compare end-to-end recommendation quality.
+      text: "On 23,742 Musical items, ReSID/GAOQ and a category-prefix control both had zero full-code collisions. Their first-level behavioral neighbor recall scores were 0.154 and 0.447, respectively. This test measures grouping within the mapping. Downstream ranking quality requires a separate evaluation."
+      reference:
+        label: "SIDInspector v2 · Table 2, p. 3"
+        url: "https://arxiv.org/pdf/2606.10375v2#page=3"
     - title: Takeaway
       text: Capacity, addressability, and prefix alignment are distinct, measurable properties of a Semantic-ID interface. Checking them before method-level evaluation or reuse avoids attributing downstream failures to the wrong layer.
 - id: deltagate
@@ -535,6 +554,8 @@
     evidence: In offline Amazon Video Games tests for gaps over 365 days, Hit@10 rises from 0.025 to 0.046 on BERT4Rec.
     boundary: Full retraining can achieve higher accuracy; the plugin trades that ceiling for a small adaptation budget and zero backbone drift.
   digest_sources:
+    - label: DeltaGate v1 · parameter overhead, p. 5
+      url: "https://arxiv.org/pdf/2607.19802v1#page=5"
     - label: arXiv v1 · evaluation protocol and experiments
       url: https://arxiv.org/html/2607.19802v1
   related_work:
@@ -546,6 +567,7 @@
   year: 2026
   venue: Proceedings of the 20th ACM Conference on Recommender Systems (RecSys '26)
   venue_short: RecSys
+  venue_type: conference
   ccf_rank: CCF-B
   authors: Jiandong Ding, Tianying Liu, Fuyuan Liu, Huijie Qin, Tiandeng Wu
   published_date: "2026-09-27"
@@ -561,8 +583,8 @@
   image_height: 626
   digest_image: true
   selected_label: RecSys 2026
-  selected_summary: Gates dimensions between stale personal history and a global prior for returning users with no new observations. The sequential backbone stays frozen.
-  selected_evidence: At embedding dimension 128, the gate and prior add 66,304 trainable parameters, or 2–4% of the tested backbone sizes.
+  selected_summary: "DeltaGate blends a returning user’s history with a learned prior after a long absence. The underlying recommender stays frozen."
+  selected_evidence: "On Amazon Video Games after gaps over a year, mean Hit@10 rose from 0.025 for BERT4Rec to 0.046 with DeltaGate across five seeds."
   code_url: https://github.com/jdding/DeltaGate
   code_label: Code
   doi_url: https://doi.org/10.1145/3773078.3831771
@@ -575,9 +597,12 @@
     - title: Research contribution
       text: The paper separates returning users with stale histories from new users with no history. Gap-Synthesize evaluates the first prediction after a period with no observed interactions. DeltaGate then adapts the frozen backbone's output, blending each dimension of the user's history with a learned global prior based on the elapsed gap and the user representation.
     - title: Findings
-      text: In Gap-Synthesize experiments on Amazon Video Games, DG-BERT4Rec reaches 0.046 Hit@10 versus 0.025 for the matched backbone on gaps longer than 365 days. A separate diagnostic varies the gap while holding the user representation fixed to show how the gate responds.
+      text: "In the offline Gap-Synthesize test on Amazon Video Games, gaps exceeded 365 days. Mean Hit@10 across five seeds was 0.025 for BERT4Rec and 0.046 for the same backbone with DeltaGate."
+      reference:
+        label: "DeltaGate v1 · Table 3, p. 6"
+        url: "https://arxiv.org/pdf/2607.19802v1#page=6"
     - title: Deployment boundary
-      text: Full retraining can achieve higher accuracy. DeltaGate leaves the backbone unchanged and adds about 66,000 trainable parameters at embedding dimension 128. The reported ranking scores are descriptive offline estimates under the paper's checkpoint selection protocol.
+      text: Full retraining can achieve higher accuracy. DeltaGate leaves the backbone unchanged and adds 66,304 trainable parameters with embedding dimension 128 and hidden dimension 256. The reported ranking scores are descriptive offline estimates under the paper's checkpoint selection protocol.
 - id: skillresolve-bench
   aliases: [SameCapRisk, SameCapRisk-Bench, SkillResolve-Bench]
   keywords: [agent skill retrieval, sibling risk]
@@ -605,7 +630,7 @@
   code_label: Benchmark
   digest_url: "/skillresolve-bench/"
   digest_label: Digest
-  digest_note: A study of same-capability risk exposure in agent skill retrieval, measuring when systems surface a risky sibling despite finding the right capability family.
+  digest_note: "SameCapRisk-Bench tests whether a retrieval system returns a helpful skill alongside a similar one with conflicting conditions of use."
   digest_blocks:
     - title: Problem
       text: In agent skill libraries, many skills expose similar capability descriptions. A retrieval system can pick the correct capability family and still surface a sibling skill that differs on execution-controlling contracts such as resources, preconditions, procedures, or artifacts. The paper names this failure mode same-capability risk-exposure retrieval.
@@ -622,11 +647,9 @@
     finding: HPGR outperformed MTGR on AUC in the offline AppGallery evaluation.
     problem: Flat histories obscure session structure and spend attention on irrelevant interactions.
     mechanism: Combine session-aware masked-item pretraining with preference-guided sparse attention during fine-tuning.
-    evidence: On the full APPGallery offline test set, HPGR reached 0.89288 AUC (0.01139 higher than MTGR), alongside an online A/B evaluation.
+    evidence: On AppGallery, HPGR improved offline AUC by 0.01139 over MTGR. In a separate seven-day A/B test, eCPM rose by 1.99% relative to the production DLRM.
     boundary: The industrial evaluation does not establish the same effect in every catalog or user population.
-  digest_sources:
-    - label: arXiv v1 · abstract and method
-      url: https://arxiv.org/abs/2603.00980v1
+  recarch_system: huawei-hpgr-2026
   related_work:
     - publication_id: deltagate
       relationship: A complementary treatment of user-history reliability when no new observations are available.
@@ -634,6 +657,7 @@
   year: 2026
   venue: Proceedings of the ACM Web Conference (WWW '26)
   venue_short: WWW
+  venue_type: conference
   ccf_rank: CCF-A
   authors: Zerui Chen, Heng Chang, Tianying Liu, Chuantian Zhou, Yi Cao, Jiandong Ding, Ming Liu, Bing Qin
   topic: recommender-systems
@@ -647,11 +671,11 @@
   digest_image: true
   selected_label: WWW 2026
   selected_summary: Combines session-aware masked-item pretraining with preference-guided sparse attention, preserving history structure while limiting irrelevant computation.
-  selected_evidence: On the full APPGallery offline test set, HPGR reached 0.89288 AUC, 0.01139 higher than MTGR.
+  selected_evidence: On the full AppGallery offline test set, HPGR reached 0.89288 AUC, 0.01139 higher than MTGR.
   digest_url: "/hpgr/"
   digest_label: Digest
   doi_url: https://doi.org/10.1145/3774904.3792790
-  digest_note: A generative recommendation paper that studies hierarchical structure and preference-aware modeling beyond flat user-history sequences.
+  digest_note: "HPGR models sessions within a user’s history and focuses attention on items relevant to their preferences."
   paper_url: https://arxiv.org/abs/2603.00980
   paper_label: arXiv
   digest_blocks:
@@ -659,8 +683,16 @@
       text: Flat interaction sequences hide session structure. Dense attention can also spend computation on irrelevant history, weakening useful preference signals.
     - title: Approach
       text: HPGR first learns hierarchical item representations through session-based masked-item pretraining. Preference-aware fine-tuning then uses sparse attention to focus on relevant historical items.
-    - title: Public evidence
-      text: Offline comparisons on proprietary APPGallery data include HSTU and MTGR. A separate seven-day online A/B test reports a 1.99% eCPM lift against the production DLRM. The two evaluations use different baselines.
+    - title: Offline evaluation
+      text: "On the full AppGallery test set, HPGR achieved an AUC of 0.89288, an absolute gain of 0.01139 over MTGR."
+      reference:
+        label: "HPGR v1 · Section 4.3, p. 6"
+        url: "https://arxiv.org/pdf/2603.00980v1#page=6"
+    - title: Online evaluation
+      text: "In a seven-day AppGallery A/B test, traffic was split evenly between HPGR and the production DLRM. HPGR raised eCPM by 1.99% relative to DLRM."
+      reference:
+        label: "HPGR v1 · Table 3, p. 8"
+        url: "https://arxiv.org/pdf/2603.00980v1#page=8"
     - title: Takeaway
       text: Session structure and selective attention provide complementary controls over what a generative recommender learns from its history. Generalization beyond the reported industrial setting requires evaluation.
 - id: invariant-feature-learning
@@ -670,6 +702,7 @@
   year: 2026
   venue: Proceedings of the AAAI Conference on Artificial Intelligence (AAAI '26)
   venue_short: AAAI
+  venue_type: conference
   ccf_rank: CCF-A
   authors: Chenghou Jin, Yixin Ren, Hongxu Ma, Yewei Xia, Yi Guan, Hao Zhang, Jiandong Ding, Jihong Guan, Shuigeng Zhou
   topic: recommender-systems
@@ -703,6 +736,7 @@
   year: 2026
   venue: Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining (WSDM '26)
   venue_short: WSDM
+  venue_type: conference
   ccf_rank: CCF-B
   authors: Ke Cheng, Heng Chang, Pengyang Wang, Liang Gu, Jiandong Ding, Yi Cao, Junchen Ye, Bowen Du
   topic: recommender-systems
@@ -758,8 +792,9 @@
   citation_year: 2025
   venue: International Conference on Service-Oriented Computing (ICSOC '24), Lecture Notes in Computer Science 15405, 357-372
   venue_short: ICSOC
+  venue_type: conference
   ccf_rank: CCF-B
-  venue_year: "2024"
+  venue_year: 2024
   authors: Bora Caglayan, Mingxue Wang, John D. Kelleher, Shen Fei, Gui Tong, Jiandong Ding, Puchao Zhang
   topic: llm-agents
   level: b
@@ -776,6 +811,7 @@
   digest_note: A benchmark and evaluation study for NL2SQL services in business intelligence scenarios, connecting language interfaces with service-oriented data systems.
 - id: unified-low-rank-compression
   aliases: [CTR]
+  method_label: false
   keywords: [model compression, click through rate]
   digest_sources:
     - label: arXiv v2 · abstract and compression framework
@@ -796,6 +832,7 @@
   year: 2024
   venue: Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '24)
   venue_short: KDD
+  venue_type: conference
   ccf_rank: CCF-A
   authors: Hao Yu, Minghao Fu, Jiandong Ding, Yusheng Zhou, Jianxin Wu
   topic: recommender-systems
@@ -853,6 +890,7 @@
   year: 2023
   venue: "Findings of the Association for Computational Linguistics (ACL Findings '23)"
   venue_short: ACL Findings
+  venue_type: conference
   authors: Boyu Wang, Linhai Zhang, Deyu Zhou, Yi Cao, Jiandong Ding
   topic: data-mining
   level: a
@@ -887,6 +925,7 @@
   year: 2023
   venue: Proceedings of the AAAI Conference on Artificial Intelligence (AAAI '23)
   venue_short: AAAI
+  venue_type: conference
   ccf_rank: CCF-A
   authors: Tiandeng Wu, Qijiong Liu, Yi Cao, Yao Huang, Xiao-Ming Wu, Jiandong Ding
   topic: data-mining
@@ -905,6 +944,7 @@
   year: 2022
   venue: Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics (NAACL '22)
   venue_short: NAACL
+  venue_type: conference
   ccf_rank: CCF-B
   authors: Minyi Zhao, Lu Zhang, Yi Xu, Jiandong Ding, Jihong Guan, Shuigeng Zhou
   topic: data-mining
@@ -956,6 +996,7 @@
   year: 2021
   venue: Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP '21)
   venue_short: EMNLP
+  venue_type: conference
   ccf_rank: CCF-B
   authors: Lu Zhang, Jiandong Ding, Yi Xu, Yingyao Liu, Shuigeng Zhou
   topic: data-mining
@@ -974,6 +1015,7 @@
   year: 2021
   venue: ICIS 2021 Proceedings (ICIS '21)
   venue_short: ICIS
+  venue_type: conference
   display_venue: ICIS 2021 Short Paper
   authors: Lingli Wang, Yumei He, Jiandong Ding, Nina Huang, Yili Hong, Xunhua Guo, De Liu, Guoqing Chen
   topic: data-mining
@@ -991,6 +1033,7 @@
   year: 2021
   venue: ICIS 2021 Proceedings (ICIS '21)
   venue_short: ICIS
+  venue_type: conference
   authors: Yumei He, Lingli Wang, Nina Huang, Yili Hong, Jiandong Ding, Yan Sun, Yingyao Liu
   topic: data-mining
   level: a
@@ -1086,6 +1129,7 @@
   year: 2011
   venue: IEEE International Conference on Bioinformatics and Biomedicine (BIBM '11)
   venue_short: BIBM
+  venue_type: conference
   ccf_rank: CCF-B
   authors: Jiandong Ding, Shusi Yu, Uwe Ohler, Jihong Guan, Shuigeng Zhou
   topic: data-mining

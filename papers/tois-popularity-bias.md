@@ -1,12 +1,12 @@
 ---
-last_modified_at: "2026-12-26"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
-title: "Mitigating Popularity Bias in Recommendation with Global Listwise Learning and Progressive Bi-Weighting"
+title: "Mult-BiW — Reducing popularity bias in recommendation"
 permalink: /tois-popularity-bias/
 classes: wide
 publication_id: tois-popularity-bias
-description: "An accepted ACM Transactions on Information Systems paper studying popularity-bias mitigation through global listwise learning and progressive bi-weighting."
+description: "Mult-BiW gradually corrects popularity bias during listwise training. See results across six datasets and the published ACM TOIS article."
 ---
 
 {% include paper-digest.html %}

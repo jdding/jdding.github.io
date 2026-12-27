@@ -1,0 +1,13 @@
+{%- assign work = include.paper -%}
+{%- if work.paper_url or work.doi_url -%}
+, "sameAs": [
+    {{ work.paper_url | default: work.doi_url | jsonify }}
+    {% if work.paper_url and work.doi_url and work.doi_url != work.paper_url %}, {{ work.doi_url | jsonify }}{% endif %}
+  ]
+{%- endif -%}
+{% if work.doi_url %}, "identifier": {{ work.doi_url | jsonify }}{% endif %}
+{% if work.code_url or work.recarch_system %}, "subjectOf": [
+  {% if work.code_url %}{ "@id": {{ work.code_url | append: '#software' | jsonify }} }{% endif %}
+  {% if work.code_url and work.recarch_system %},{% endif %}
+  {% if work.recarch_system %}{ "@id": "{{ site.url }}/recarch/en/systems/{{ work.recarch_system }}/" }{% endif %}
+]{% endif %}

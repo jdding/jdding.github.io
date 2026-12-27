@@ -71,7 +71,9 @@
             <summary>Study details and limitations</summary>
             <dl class="digest-record program-claim-list">
               <div><dt>Problem</dt><dd>{{ paper.contribution.problem }}</dd></div>
-              <div><dt>Evidence</dt><dd>{{ paper.contribution.evidence }}</dd></div>
+              <div><dt>Evidence</dt><dd>{{ paper.contribution.evidence }}
+                {% for block in paper.digest_blocks %}{% if block.reference %}<a class="text-link" href="{{ block.reference.url | escape }}">{{ block.reference.label | escape }} ↗</a>{% endif %}{% endfor %}
+              </dd></div>
               <div><dt>Scope</dt><dd>{{ paper.contribution.boundary }}</dd></div>
             </dl>
           </details>

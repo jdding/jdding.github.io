@@ -1,0 +1,23 @@
+{%- assign work = include.paper -%}
+{%- assign tool = site.data.open_source | where: "publication_id", work.id | first -%}
+{
+  "@type": "SoftwareSourceCode",
+  "@id": {{ work.code_url | append: '#software' | jsonify }},
+  "name": {{ tool.title | default: work.aliases.first | default: work.title | jsonify }},
+  "codeRepository": {{ work.code_url | jsonify }},
+  "url": {{ work.code_url | jsonify }},
+  {% if tool %}
+  "description": {{ tool.summary | jsonify }},
+  "subjectOf": {
+    "@type": "WebPageElement",
+    "name": {{ tool.task | jsonify }},
+    "url": "{{ site.url }}/resources/#{{ tool.id }}"
+  },
+  {% endif %}
+  "citation": {
+    "@type": "ScholarlyArticle",
+    "@id": "{{ site.url }}/publication/{{ work.id }}",
+    "name": {{ work.title | jsonify }},
+    "url": "{{ site.url }}{{ work.digest_url }}"
+  }
+}

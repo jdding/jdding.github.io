@@ -1,6 +1,6 @@
 # Publication Data & Digest Module — Maintenance Guide
 
-Updated: 2026-11-18
+Updated 2026-12-27
 
 ## Data ownership
 
@@ -39,7 +39,15 @@ Do not use the former ambiguous `publication_date` field. An accepted paper may 
 
 Journal venue labels use full name (abbreviation), with no appended year. Conferences use abbreviation + venue_year/year. `publication-status.html` adds Accepted or Preprint separately. Do not encode state in selected_label or a venue name.
 
-BIS intentionally retains proceedings grouping year 2025 and conference year 2024; its publisher gives first-online date 2024-12-07. These fields answer different questions.
+BIS appears under its conference year 2024. Its first online publication date is 2024-12-07. Springer cites the proceedings in 2025, stored separately in `citation_year`.
+
+## Search and repository links
+
+The route shell provides a short search title and description. Keep the full formal title in the publication record for the H1, citation tags and article metadata. Give each published or accepted paper an explicit `venue_type`. The publication list displays a method name from `contribution.label` or the first alias when the formal title omits it. Keep aliases specific to the paper.
+
+A Digest block can carry a `reference` with a label and a versioned URL including the page fragment. State the comparison, sample and metric next to the link. Use `assigned_doi` for an allocated identifier pending publication. Use `doi_url` after verifying the resolver and record.
+
+The website, Resources and graph reuse `_includes/software.json`. Each repository links to its paper via `citation`. Only projects in `open_source.yml` receive a local quickstart. The repository URL alone does not establish authorship or maintenance. An optional `recarch_system` names a related architecture card. Check the bilingual card and the paper link together when changing it.
 
 ## Research content
 

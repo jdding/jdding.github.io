@@ -1,12 +1,12 @@
 ---
-last_modified_at: "2026-12-26"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
-title: "Inventory-Grounded Policy-Level Optimization for Training-Free AI Search"
+title: "IGPO — Training-free AI search with live inventory"
 permalink: /igpo-ai-search/
 classes: wide
 publication_id: igpo-ai-search
-description: "An EMNLP 2026 Industry Track paper on training-free AI search using inventory-grounded policy-level optimization under changing catalogs."
+description: "IGPO adapts search policies to changing inventory. See the EMNLP 2026 Industry paper and the results of a 14-day randomized test."
 ---
 
 {% include paper-digest.html %}

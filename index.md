@@ -1,5 +1,5 @@
 ---
-last_modified_at: "2026-12-26"
+last_modified_at: "2026-12-27"
 layout: default
 author_profile: false
 title: "Jiandong Ding (丁建栋) | Recommender Systems & AI Search | Huawei"
@@ -76,7 +76,8 @@ classes: wide
           <p>A bilingual library of industrial search, ranking, and generative recommendation architectures, built for engineers and AI agents.</p>
         </div>
         <div class="recarch-banner-actions">
-          <a class="text-link" href="https://jdding.github.io/recarch/">Explore RecArch →</a>
+          <a class="text-link" href="https://jdding.github.io/recarch/en/">Explore RecArch →</a>
+          <a class="text-link" href="https://jdding.github.io/recarch/" lang="zh-Hans">中文版</a>
           <a class="pill link" href="https://jdding.github.io/recarch/en/ai/">AI / llms.txt</a>
         </div>
       </div>

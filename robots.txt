@@ -3,6 +3,7 @@ Allow: /
 Disallow: /archive/
 
 Sitemap: https://jdding.github.io/sitemap.xml
+Sitemap: https://jdding.github.io/recarch/sitemap.xml
 
 # AI-specific directives
 User-agent: GPTBot

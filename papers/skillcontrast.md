@@ -1,12 +1,12 @@
 ---
-last_modified_at: "2026-11-23"
+last_modified_at: "2026-12-27"
 layout: research
 author_profile: false
-title: "SkillContrast: Difference-Guided Text Selection for Agent Skill Reranking"
+title: "SkillContrast — Reranking similar agent skills"
 permalink: /skillcontrast/
 classes: wide
 publication_id: skillcontrast
-description: "A training-free selector for agent skill reranking that feeds a pretrained reranker the text that differs among retrieved candidate skills, keeping the conditions of use that query-based selection drops."
+description: "SkillContrast selects passages that distinguish similar skills. Compare clean hits with TF-IDF on 1,235 SameCapRisk-Bench requests."
 ---
 
 {% include paper-digest.html %}
